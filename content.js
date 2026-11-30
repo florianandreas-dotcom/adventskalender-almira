@@ -15,7 +15,7 @@ const CONFIG = {
 // Verfügbare Bausteine (beliebig kombinierbar, in beliebiger Reihenfolge):
 //  {typ:"text",      text:"..."}
 //  {typ:"brief",     text:"...", signatur:"optional"}
-//  {typ:"foto",      src:"assets/photos/x.jpg", text:"Bildunterschrift", drehung:-2}
+//  {typ:"foto",      src:"assets/photos/x.jpg", text:"Bildunterschrift", drehung:-2, verdeckt:true (erst nach Antippen sichtbar)}
 //  {typ:"galerie",   fotos:[{src:"...", text:"..."}, ...]}
 //  {typ:"video",     src:"assets/videos/x.mp4", poster:"optional.jpg"}
 //  {typ:"audio",     src:"assets/audio/x.mp3", text:"Beschriftung"}
@@ -29,8 +29,9 @@ const TUERCHEN = {
   1: { titel: "Es ersts Hallo", inhalt: [
       { typ: "brief", signatur: "Wünsch dir en schöne Tag hüt, i love you", text: "Liebi Almira,\n\nHüt gaht s erste vo 24 Türli uf. Du wirsch die nächste 24 Täg jede Tag es Türli chöne öffne und dich überrasche lah, was sich dehinder verbirgt. Mir isch die Idee während de letzte Täg in Thailand cho, dir so öpis z mache. Und woni d Idee gha han, isch mir es paar Täg später bewusst worde, dass du wohl s gliche für mich am mache bisch 🙂 Etz hemmer also beidi öpis, womer jede Tag dörfed anenand denke.\n\nIch han eusi Bilder duregluegt, und das isch glaub s erste gmeinsame Video wo vo eus existiert. Unglaublich, was mit dem Aff sit dete erlebt hesch oder 😂" },
       { typ: "video", src: "assets/videos/tuerli1.MP4" } ] },
-  2: { titel: "Es chlises Rätsel", inhalt: [
-      { typ: "raetsel", frage: "Wo hämmer üs zum erschte Mal troffe?", antworten: ["bern", "zürich"], tipp: "Es isch e Stadt.", loesung: "Genau! 🤍" } ] },
+  2: { titel: "Uf Abwege", inhalt: [
+      { typ: "brief", signatur: false, text: "Öpis, wo ich so toll a dir finde, isch dini Energie und din Entdecker-Drang. Ich liebs, mit dir uf Abwege z grate. Mir selber mach ich scho chli Gedanke, ob das no okay isch, was mer grad mached, oder ob s nöd vilicht gfährlich wird. Aber du bisch nöd z stoppe, bevor mer am Ziel sind. Es het ja schliesslich chlini Weg-Markierige, es mues ja scho zu irgend emne Ort füehre, oder?\n\nWeisch, um wele Ort sichs handlet?" },
+      { typ: "foto", src: "assets/photos/tuerli2.jpg", text: "", verdeckt: true } ] },
   3: { titel: "Es Gschänk für spöter", inhalt: [
       { typ: "gutschein", titel: "Ein Znacht nach Wahl", text: "Ich choche, du wählsch." } ] },
   4: { titel: "Erinnerige", inhalt: [

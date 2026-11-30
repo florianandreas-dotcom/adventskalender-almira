@@ -34,7 +34,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(seen)); } ca
 
 // ---- Bausteine ----
 const miss = `onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'Foti fehlt: '+this.getAttribute('src')}))"`;
-const foto = (b) => `<figure class="polaroid" style="--r:${b.drehung ?? (Math.random() * 4 - 2).toFixed(1)}deg"><img src="${esc(b.src)}" alt="${esc(b.text)}" loading="lazy" ${miss}><figcaption>${esc(b.text)}</figcaption></figure>`;
+const foto = (b) => `<figure class="polaroid${b.verdeckt ? " verdeckt" : ""}" ${b.verdeckt ? 'data-act="auf" tabindex="0" role="button"' : ""} style="--r:${b.drehung ?? (Math.random() * 4 - 2).toFixed(1)}deg"><img src="${esc(b.src)}" alt="${esc(b.text)}" loading="lazy" ${miss}><figcaption>${esc(b.text)}</figcaption>${b.verdeckt ? '<span class="tipp">Tipp druf</span>' : ""}</figure>`;
 const R = {
   text: (b) => `<p class="txt">${nl(b.text)}</p>`,
   brief: (b) => `<div class="brief">${nl(b.text)}${b.signatur === false ? "" : `<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div>`}</div>`,
@@ -71,8 +71,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); }
 
 $("#mBody").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-act]"); if (!btn) return;
-  const w = btn.closest("[data-b]"), b = cur.inhalt[w.dataset.b], fb = $(".fb", w);
   const a = btn.dataset.act;
+  if (a === "auf") return btn.classList.add("auf");
+  const w = btn.closest("[data-b]"), b = cur.inhalt[w.dataset.b], fb = $(".fb", w);
   if (a === "check") {
     const ok = (b.antworten || []).some((x) => norm(x) === norm($("input", w).value));
     fb.textContent = ok ? (b.loesung || "Richtig!") : T.falsch; fb.className = "fb " + (ok ? "ok" : "no");
