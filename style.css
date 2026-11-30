@@ -159,3 +159,37 @@ input[type=text],.box input:not([type]){width:100%;padding:.7rem;font:inherit;fo
 .testbanner{position:fixed;top:calc(6px + env(safe-area-inset-top));left:6px;z-index:30;padding:2px 9px;background:var(--wine);color:#fff;font:600 .72rem/1.6 system-ui,sans-serif;border-radius:10px;opacity:.85;pointer-events:none}
 .overlay{overscroll-behavior:contain}
 button:focus-visible,select:focus-visible,input:focus-visible,.polaroid:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+
+/* iPhone-Feinschliff */
+html{-webkit-text-size-adjust:100%}
+.overlay{-webkit-overflow-scrolling:touch}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Siegel-Karten (Türchen 7) */
+.siegel-list{display:grid;gap:10px}
+.siegel-intro{margin:0;text-align:center;color:var(--wine);font-family:var(--hand);font-size:1.45rem}
+.siegel-count{margin:0 0 .3rem;text-align:center;font-size:.82rem;color:var(--green);letter-spacing:.06em}
+.siegel-item{background:#fffaf0;border:1px solid rgba(184,147,74,.6);border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(80,55,30,.08)}
+.siegel-btn{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 14px;border:0;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.seal{flex:0 0 52px;height:52px;display:grid;place-items:center;border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 35% 30%,#b3394d,var(--wine) 60%,#4f1220);box-shadow:inset 0 0 0 3px rgba(242,217,148,.35),0 3px 6px rgba(79,18,32,.4);transition:transform .35s,filter .35s}
+.seal i{font-style:normal;font-family:var(--hand);font-size:1.6rem;color:#f2d994;line-height:1}
+.siegel-hint{font-size:.95rem;color:var(--green);font-style:italic}
+.siegel-item.gelesen .seal{filter:saturate(.55) brightness(1.1);transform:rotate(-14deg) scale(.92)}
+.siegel-item.gelesen .siegel-hint{font-family:var(--hand);font-style:normal;font-size:1.3rem;color:var(--wine)}
+.siegel-card{padding:2px 16px 16px;animation:loveReveal .5s ease both}
+.siegel-card[hidden]{display:none}
+.siegel-card h3{margin:0 0 .35rem;color:var(--wine);font-family:var(--hand);font-size:1.6rem;font-weight:400;line-height:1.2}
+.siegel-card p{margin:0;line-height:1.65}
+/* Briefbogen (Türchen 17) */
+.bogen{padding:1.4rem 1.1rem 1.2rem;background:#fffaf0;border:1px solid rgba(184,147,74,.55);border-left:3px solid var(--wine);border-radius:4px;box-shadow:0 5px 16px rgba(80,55,30,.12)}
+.bogen .siegel-intro{margin-bottom:1.2rem}
+.bogen-item{text-align:left}
+.bogen.io .bogen-item{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.bogen.io .bogen-item.in{opacity:1;transform:none}
+.bogen-nr{display:block;color:var(--gold);font-family:var(--hand);font-size:2.2rem;line-height:1}
+.bogen-item h3{margin:.1rem 0 .3rem;color:var(--green);font-family:var(--hand);font-size:1.65rem;font-weight:400;line-height:1.2}
+.bogen-item p{margin:0;line-height:1.75;font-size:1.05rem}
+.bogen-herz{margin:1.1rem 0;text-align:center;color:var(--gold);font-size:.9rem}
+/* Winter-Icons */
+.winter-date-icon,.winter-detail-icon{color:#31564a;display:flex;justify-content:center}
+.winter-date-icon svg{width:46px;height:46px}.winter-detail-icon svg{width:58px;height:58px}
+.winter-date-icon svg,.winter-detail-icon svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

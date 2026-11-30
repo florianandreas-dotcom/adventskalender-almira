@@ -30,7 +30,7 @@ const frei = (n) => H.y > CONFIG.jahr || (H.y === CONFIG.jahr && (H.m > 12 || (H
 const KEY = H.test ? "adv-test" : "adv-almira";
 let seen = [];
 try { seen = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
-const WD = KEY + "-winter", AK = KEY + "-aufgabe";
+const AK = KEY + "-aufgabe";
 const loadA = () => { try { return JSON.parse(localStorage.getItem(AK) || "{}"); } catch (e) { return {}; } };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {} };
 
@@ -38,6 +38,14 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(seen)); } ca
 const miss = `onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'Foti fehlt: '+this.getAttribute('src')}))"`;
 const foto = (b) => `<figure class="polaroid${b.verdeckt ? " verdeckt" : ""}" ${b.verdeckt ? 'data-act="auf" tabindex="0" role="button"' : ""} style="--r:${b.drehung ?? (Math.random() * 4 - 2).toFixed(1)}deg"><img src="${esc(b.src)}" alt="${esc(b.text)}" loading="lazy" ${miss}><figcaption>${esc(b.text)}</figcaption>${b.verdeckt ? '<span class="tipp">Tipp druf</span>' : ""}</figure>`;
 const shuffle = (items) => { const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SV = (p) => `<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`;
+const ICONS = {
+  hamam: SV('<path d="M10 42V30a14 14 0 0 1 28 0v12M4 42h40M20 42v-6a4 4 0 0 1 8 0v6M18 12c-3-3 3-5 0-8M24 12c-3-3 3-5 0-8M30 12c-3-3 3-5 0-8"/>'),
+  schneeschuh: SV('<g transform="rotate(22 24 24)"><ellipse cx="24" cy="24" rx="10" ry="19"/><path d="M16 14h16M14.5 19h19M14 24h20M14.5 29h19M16 34h16M24 5v38"/></g>'),
+  eislauf: SV('<path d="M14 6h10v16l12 5c3 1 4 3 4 6v3H12zM8 42h34M17 36v6M33 36v6"/>'),
+  sonnenaufgang: SV('<path d="M31 24a6 6 0 0 1 12 0M37 13v3M29 16l2 2M45 16l-2 2M4 42h40M4 42l14-18 9 11 5-6 12 13"/>')
+};
+const ico = (k) => ICONS[k] || esc(k);
 const R = {
   text: (b) => `<p class="txt">${nl(b.text)}</p>`,
   brief: (b) => `<div class="brief">${nl(b.text)}${b.signatur === false ? "" : `<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div>`}</div>`,
@@ -53,12 +61,14 @@ const R = {
   winterdate: (b) => `<div class="winter-date" data-winter-date>
     <div class="winter-scene" aria-hidden="true"><span class="winter-moon">☾</span><span class="winter-mountain mountain-back"></span><span class="winter-mountain mountain-front"></span><span class="winter-pines">♠\uFE0E　♠\uFE0E　♠\uFE0E　♠\uFE0E　♠\uFE0E</span><span class="winter-cabin">⌂</span><span class="winter-snow snow-a">✦</span><span class="winter-snow snow-b">✧</span><span class="winter-snow snow-c">✦</span></div>
     <p class="winter-date-intro">${esc(b.intro || "")}</p>
-    <div class="winter-date-count">WÄHL DIN WINTER-DATE</div>
-    <div class="winter-date-grid">${(b.dates || []).map(d => `<button type="button" class="winter-date-card" data-date-choice="${esc(d.id)}"><span class="winter-date-icon">${esc(d.icon)}</span><span class="winter-date-kicker">STATION ${esc(d.nummer)}</span><strong>${esc(d.titel)}</strong><span class="winter-date-name">${esc(d.name)}</span><span class="winter-date-more">Entdecke</span></button>`).join("")}</div>
+    <div class="winter-date-count">${esc(b.label || "WÄHL EUSES WINTER-DATE")}</div>
+    <div class="winter-date-grid">${(b.dates || []).map(d => `<button type="button" class="winter-date-card" data-date-choice="${esc(d.id)}"><span class="winter-date-icon">${ico(d.icon)}</span><span class="winter-date-kicker">${esc(b.kicker || "ERLEBNIS")} ${esc(d.nummer)}</span><strong>${esc(d.titel)}</strong><span class="winter-date-name">${esc(d.name)}</span><span class="winter-date-more">Entdecke</span></button>`).join("")}</div>
     <div class="winter-date-detail" hidden aria-live="polite"></div>
     <button type="button" class="winter-date-confirm" data-act="date-confirm" hidden>Das isch mis Date! ❤️</button>
     <div class="winter-date-result" hidden aria-live="polite"><div class="winter-ticket-stamp">✦ DEIN DATE ✦</div><p class="winter-date-final">${esc(b.bestaetigung || "")}</p><p class="winter-date-selected"></p></div>
   </div>`,
+  siegel: (b) => `<div class="siegel-list"><p class="siegel-intro">${esc(b.intro || "Es git so viel, was ich a dir liebe … ❤️")}</p><p class="siegel-count" aria-live="polite">0 vo ${b.punkte.length} entdeckt</p>${b.punkte.map((p, i) => `<article class="siegel-item"><button type="button" class="siegel-btn" data-act="siegel" aria-expanded="false"><span class="seal"><i>${i + 1}</i></span><span class="siegel-hint">Tippe zum Öffne</span></button><div class="siegel-card" hidden><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div></article>`).join("")}</div>`,
+  briefbogen: (b) => `<div class="bogen"><p class="siegel-intro">${esc(b.intro || "Es git so viel, was ich a dir liebe … ❤️")}</p>${b.punkte.map((p, i) => `<div class="bogen-item"><span class="bogen-nr">${i + 1}</span><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div>${i < b.punkte.length - 1 ? '<div class="bogen-herz">♥\uFE0E</div>' : ""}`).join("")}${b.signatur ? `<div class="sig">${esc(b.signatur)}</div>` : ""}</div>`,
   liebesliste: (b) => {
     const punkte = shuffle(b.punkte || []);
     return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
@@ -80,31 +90,11 @@ function renderQuizQuestion(w, b, step) {
 
 // ---- Modal ----
 let cur = null, curN = 0, lastBtn = null;
-function restoreWinterDate(panel, block) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(WD) || "null");
-    if (!saved || !panel) return;
-    const date = (block.dates || []).find(x => x.id === saved.id);
-    if (!date) return;
-    panel.dataset.confirmed = "true";
-    panel.querySelectorAll("[data-date-choice]").forEach(x => {
-      x.disabled = true;
-      x.classList.toggle("selected", x.dataset.dateChoice === date.id);
-    });
-    $(".winter-date-detail", panel).hidden = true;
-    $(".winter-date-confirm", panel).hidden = true;
-    const result = $(".winter-date-result", panel);
-    result.hidden = false;
-    $(".winter-date-selected", result).textContent = `${date.icon} ${date.name}`;
-  } catch (e) {}
-}
 function show(n, btn) {
   cur = TUERCHEN[n] || { titel: T.tuerli(n), inhalt: [{ typ: "text", text: T.leer }] };
   $("#mDatum").textContent = T.datum(n);
   $("#mTitel").textContent = cur.titel || T.tuerli(n);
   $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}">${(R[b.typ] || (() => H.test ? `<p class="missing">Unbekannte Baustein: ${esc(b.typ)}</p>` : ""))(b)}</section>`).join("");
-  const winterSection = $("#mBody [data-winter-date]");
-  if (winterSection) restoreWinterDate(winterSection, cur.inhalt.find(x => x.typ === "winterdate"));
   curN = n; lastBtn = btn;
   const A = loadA()[n] || {};
   document.querySelectorAll("#mBody [data-b]").forEach((w) => {
@@ -114,6 +104,12 @@ function show(n, btn) {
     if (boxes.length && boxes.every((c) => c.checked)) { $(".fb", w).textContent = b.fertig || "Gschafft!"; $(".fb", w).className = "fb ok"; }
   });
   $("#overlay").hidden = false;
+  const bg = $("#mBody .bogen");
+  if (bg && "IntersectionObserver" in window) {
+    bg.classList.add("io");
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: $("#overlay"), threshold: 0.15 });
+    bg.querySelectorAll(".bogen-item").forEach((x) => io.observe(x));
+  }
   document.body.classList.add("lock");
   $("#close").focus();
   $("#overlay").scrollTop = 0;
@@ -133,6 +129,13 @@ $("#mBody").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-act], [data-quiz-answer], [data-date-choice]"); if (!btn) return;
   const a = btn.dataset.act;
   if (a === "auf") return btn.classList.add("auf");
+  if (a === "siegel") {
+    const it = btn.closest(".siegel-item"), card = $(".siegel-card", it), list = it.parentNode, open = card.hidden;
+    card.hidden = !open; it.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open));
+    if (open) { it.classList.add("gelesen"); $(".siegel-hint", it).textContent = $("h3", card).textContent; setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60); }
+    $(".siegel-count", list).textContent = `${list.querySelectorAll(".gelesen").length} vo ${list.querySelectorAll(".siegel-item").length} entdeckt`;
+    return;
+  }
   const w = btn.closest("[data-b]"), b = cur.inhalt[w.dataset.b], fb = $(".fb", w);
   if (a === "check") {
     const ok = (b.antworten || []).some((x) => norm(x) === norm($("input", w).value));
@@ -158,7 +161,7 @@ $("#mBody").addEventListener("click", (e) => {
     const date = b.dates.find(x => x.id === btn.dataset.dateChoice);
     const detail = $(".winter-date-detail", panel);
     detail.hidden = false;
-    detail.innerHTML = `<div class="winter-detail-icon">${esc(date.icon)}</div><p class="winter-detail-kicker">DIN AUSGWÄHLTS ERLEBNIS</p><h3>${esc(date.titel)}</h3><strong>${esc(date.name)}</strong><p>${esc(date.beschreibung)}</p>`;
+    detail.innerHTML = `<div class="winter-detail-icon">${ico(date.icon)}</div><p class="winter-detail-kicker">${esc(b.detailLabel || "DIS USGWÄHLTE ERLEBNIS")}</p><h3>${esc(date.titel)}</h3><strong>${esc(date.name)}</strong><p>${esc(date.beschreibung)}</p>`;
     const confirm = $(".winter-date-confirm", panel); confirm.hidden = false; confirm.dataset.choice = date.id;
   } else if (a === "date-confirm") {
     const panel = btn.closest("[data-winter-date]");
@@ -169,8 +172,7 @@ $("#mBody").addEventListener("click", (e) => {
     $(".winter-date-detail", panel).hidden = true;
     btn.hidden = true;
     const result = $(".winter-date-result", panel); result.hidden = false;
-    $(".winter-date-selected", result).textContent = `${date.icon} ${date.name}`;
-    try { localStorage.setItem(WD, JSON.stringify({ id: date.id, name: date.name })); } catch (e) {}
+    $(".winter-date-selected", result).textContent = date.name;
   } else if (a === "love-next") {
     const list = btn.closest("[data-love-list]");
     const items = [...list.querySelectorAll(".love-item")];

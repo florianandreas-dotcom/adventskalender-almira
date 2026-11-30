@@ -55,7 +55,7 @@ const TUERCHEN = {
 
 
   7: { titel: "10 Sache, wo ich a dir liebe ❤️", inhalt: [
-    { typ: "liebesliste", punkte: [
+    { typ: "siegel", punkte: [
       { titel: "Din Muet für Neus", text: "Ich finds schön z gseh wie of du dich uf öpis neus ihlahsch. Du blibsch offe für Abentüür, probiersch Sache uns und hesch kei Angst, au mal öpis unbekannts z erlebe" },
       { titel: "Dini Zärtlichkeit und Berüehrige", text: "Ich lieb dini Art, mir Nächi zgeh. Dini Umarmige, Berüehrige und die chline Momänt, wo du mir zeigsch, dass du da bisch." },
       { titel: "Dini Stärchi im Umgang mit fremde Mensche", text: "Ich bewundere, wie unkompliziert und selbstbewusst du uf fremdi Lüüt zuegahsch. Du chasch mit ganz unterschiedliche Mensche umgah und findsch fascht immer en Zugang." },
@@ -69,7 +69,7 @@ const TUERCHEN = {
     ] }
   ] },
   17: { titel: "10 Sache, wo ich a dir liebe ❤️", inhalt: [
-    { typ: "liebesliste", punkte: [
+    { typ: "briefbogen", punkte: [
       { titel: "Dini Offenheit", text: "Ich finds schön, dass du Menschen und anderi Sichtwise nöd vorschnell beurteilsch. Du bisch offe für anderi Meinige und lahsch dich uf verschiedeni Mensche und Perspektive ii." },
       { titel: "Dini soziale Art", text: "Ich bewundere, wie du uf Mensche zuegahsch und es schaffsch, dass sich Lüüt i dinere Umgebig wohlfühled. Du bringsch Lüüt zäme und machsch es dir eifach, mit andere in Kontakt z cho." },
       { titel: "Wie ich bi dir cha sii", text: "Ich finds schön, dass ich bi dir eifach mich selber cha sii. Ich muess mich nie verstelle und chan de Mensch sii woni bin." },
@@ -82,12 +82,13 @@ const TUERCHEN = {
       { titel: "Wie du mich motiviersch", text: "Du bringsch mich dezue, Sache ahzpacke, Neues zprobiere und über mich usezwachse" }
     ] }
   ] },
-  8: { titel: "Euse Winter-Date ❄️", inhalt: [
-    { typ: "winterdate", intro: "4 Erlebniss. 1 Wunsch. Such dir s Date us, uf das du am meiste Luscht hesch. De Rest übernimm ich. ❤️", dates: [
-      { id: "hamam", nummer: "01", titel: "Wellness-Ausziit", name: "Hamam im Schweizerhof", icon: "♨️", beschreibung: "Abtauche, Wärme gnüsse und de Alltag für es paar Stunde vergesse." },
-      { id: "schneeschuh", nummer: "02", titel: "Winterabentüür", name: "Schnehschuwanderung", icon: "🥾", beschreibung: "Zäme dur verschneiti Landschaft stapfe und d Winterruäh gnüsse." },
-      { id: "eislauf", nummer: "03", titel: "Ufs Glatteis", name: "Schlittschuhlaufen bei WOW Plaza", icon: "⛸️", beschreibung: "Zäme Rundi uf em Iis dreie – und vilicht au mal uf em Füdli lande." },
-      { id: "rothorn", nummer: "04", titel: "Über de Wolke", name: "Sonnenaufgang Brunch auf Rothorn", icon: "🌅", beschreibung: "Früeh uufstah, de Sunneufgang bestaune und zäme zmörgele." }
+  8: { titel: "Euses Winter-Date", inhalt: [
+    { typ: "winterdate", intro: "4 Erlebnis - 1 Wunsch. Suech dir es Date us, uf das du am meiste Luscht hesch. De Rest übernimm ich. ❤️",
+      label: "WÄHL EUSES WINTER-DATE", kicker: "ERLEBNIS", detailLabel: "DIS USGWÄHLTE ERLEBNIS", dates: [
+      { id: "hamam", nummer: "01", titel: "Wellness-Usziit", name: "Hamam im Schweizerhof", icon: "hamam", beschreibung: "Abtauche, Wärmi gnüsse und de Alltag für es paar Stunde vergesse." },
+      { id: "schneeschuh", nummer: "02", titel: "Winterabentüür", name: "Schneeschuehwanderig", icon: "schneeschuh", beschreibung: "Zäme dur verschneiti Landschaft stapfe und d Winterrueh gnüsse." },
+      { id: "eislauf", nummer: "03", titel: "Ufs Glattiis", name: "Schlittschuehlaufe bim WOW Plaza", icon: "eislauf", beschreibung: "Zäme e Rundi uf em Iis treie – und vilicht au mal uf em Füdli lande." },
+      { id: "rothorn", nummer: "04", titel: "Über de Wolke", name: "Sunneufgangs-Brunch ufem Rothorn", icon: "sonnenaufgang", beschreibung: "Früeh uufstah, de Sunneufgang bestune und zäme zmörgele." }
     ], bestaetigung: "Sehr e tolli Wahl, ich freu mich scho jetzt! Kommunizier mir dini Wahl, und ich lueg für de rest. Und wennd ganz e liebi bisch, chömer ja vielicht au no e anderi Wahl zeme umsetze." }
   ] },
   9: { titel: "Weisch no?", inhalt: [
