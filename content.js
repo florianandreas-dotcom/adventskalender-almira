@@ -82,6 +82,14 @@ const TUERCHEN = {
       { titel: "Wie du mich motiviersch", text: "Du bringsch mich dezue, Sache ahzpacke, Neues zprobiere und über mich usezwachse" }
     ] }
   ] },
+  8: { titel: "Euse Winter-Date ❄️", inhalt: [
+    { typ: "winterdate", intro: "4 Erlebniss. 1 Wunsch. Such dir s Date us, uf das du am meiste Luscht hesch. De Rest übernimm ich. ❤️", dates: [
+      { id: "hamam", nummer: "01", titel: "Wellness-Ausziit", name: "Hamam im Schweizerhof", icon: "♨️", beschreibung: "Abtauche, Wärme gnüsse und de Alltag für es paar Stunde vergesse." },
+      { id: "schneeschuh", nummer: "02", titel: "Winterabentüür", name: "Schnehschuwanderung", icon: "🥾", beschreibung: "Zäme dur verschneiti Landschaft stapfe und d Winterruäh gnüsse." },
+      { id: "eislauf", nummer: "03", titel: "Ufs Glatteis", name: "Schlittschuhlaufen bei WOW Plaza", icon: "⛸️", beschreibung: "Zäme Rundi uf em Iis dreie – und vilicht au mal uf em Füdli lande." },
+      { id: "rothorn", nummer: "04", titel: "Über de Wolke", name: "Sonnenaufgang Brunch auf Rothorn", icon: "🌅", beschreibung: "Früeh uufstah, de Sunneufgang bestaune und zäme zmörgele." }
+    ], bestaetigung: "Sehr e tolli Wahl, ich freu mich scho jetzt! Kommunizier mir dini Wahl, und ich lueg für de rest. Und wennd ganz e liebi bisch, chömer ja vielicht au no e anderi Wahl zeme umsetze." }
+  ] },
   9: { titel: "Weisch no?", inhalt: [
       { typ: "quiz", intro: "Wie guet kennsch du euse Chatverlauf? Drü Frage, nume e Antwort stimmt.", fragen: [
         { frage: "Ich bi dir en Falafel go hole und han dich gfrögt «Mit was wetsch?» Was hesch du gantwortet?", antworten: ["Falafelbox mit Salat, Tomate und Cocktailsauce", "Falafel im Fladebrot mit scharfer Sauce", "Nume Pommes mit Mayo", "Falafelbox mit Hummus und Chnoblauchsauce"], richtig: 0, feedback: "Richtig! abartig troche 🙂" },

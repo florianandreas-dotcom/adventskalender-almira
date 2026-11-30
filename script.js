@@ -48,6 +48,15 @@ const R = {
   raetsel: (b) => `<div class="box"><p>${nl(b.frage)}</p><input placeholder="${T.antwortHier}" autocomplete="off"><div class="btns"><button data-act="check">${T.pruefe}</button>${b.tipp ? `<button class="alt" data-act="hint">${T.tipp}</button>` : ""}</div><p class="fb"></p></div>`,
   aufgabe: (b) => `<div class="box"><p>${nl(b.text)}</p>${(b.schritte || []).map((s) => `<label class="step"><input type="checkbox"> ${esc(s)}</label>`).join("")}<p class="fb"></p></div>`,
   aufdecken: (b) => `<div class="box"><button data-act="reveal">${esc(b.knopf || "Klick mich")}</button><p class="fb"></p></div>`,
+  winterdate: (b) => `<div class="winter-date" data-winter-date>
+    <div class="winter-scene" aria-hidden="true"><span class="winter-moon">☾</span><span class="winter-mountain mountain-back"></span><span class="winter-mountain mountain-front"></span><span class="winter-pines">♠　♠　♠　♠　♠</span><span class="winter-cabin">⌂</span><span class="winter-snow snow-a">✦</span><span class="winter-snow snow-b">✧</span><span class="winter-snow snow-c">✦</span></div>
+    <p class="winter-date-intro">${esc(b.intro || "")}</p>
+    <div class="winter-date-count">WÄHL DIN WINTER-DATE</div>
+    <div class="winter-date-grid">${(b.dates || []).map(d => `<button type="button" class="winter-date-card" data-date-choice="${esc(d.id)}"><span class="winter-date-icon">${esc(d.icon)}</span><span class="winter-date-kicker">STATION ${esc(d.nummer)}</span><strong>${esc(d.titel)}</strong><span class="winter-date-name">${esc(d.name)}</span><span class="winter-date-more">Entdecke</span></button>`).join("")}</div>
+    <div class="winter-date-detail" hidden aria-live="polite"></div>
+    <button type="button" class="winter-date-confirm" data-act="date-confirm" hidden>Das isch mis Date! ❤️</button>
+    <div class="winter-date-result" hidden aria-live="polite"><div class="winter-ticket-stamp">✦ DEIN DATE ✦</div><p class="winter-date-final">${esc(b.bestaetigung || "")}</p><p class="winter-date-selected"></p></div>
+  </div>`,
   liebesliste: (b) => {
     const punkte = shuffle(b.punkte || []);
     return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
@@ -69,11 +78,31 @@ function renderQuizQuestion(w, b, step) {
 
 // ---- Modal ----
 let cur = null;
+function restoreWinterDate(panel, block) {
+  try {
+    const saved = JSON.parse(localStorage.getItem("adv-almira-winter-date") || "null");
+    if (!saved || !panel) return;
+    const date = (block.dates || []).find(x => x.id === saved.id);
+    if (!date) return;
+    panel.dataset.confirmed = "true";
+    panel.querySelectorAll("[data-date-choice]").forEach(x => {
+      x.disabled = true;
+      x.classList.toggle("selected", x.dataset.dateChoice === date.id);
+    });
+    $(".winter-date-detail", panel).hidden = true;
+    $(".winter-date-confirm", panel).hidden = true;
+    const result = $(".winter-date-result", panel);
+    result.hidden = false;
+    $(".winter-date-selected", result).textContent = `${date.icon} ${date.name}`;
+  } catch (e) {}
+}
 function show(n, btn) {
   cur = TUERCHEN[n] || { titel: T.tuerli(n), inhalt: [{ typ: "text", text: T.leer }] };
   $("#mDatum").textContent = T.datum(n);
   $("#mTitel").textContent = cur.titel || T.tuerli(n);
   $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}">${(R[b.typ] || (() => ""))(b)}</section>`).join("");
+  const winterSection = $("#mBody [data-winter-date]");
+  if (winterSection) restoreWinterDate(winterSection, cur.inhalt.find(x => x.typ === "winterdate"));
   $("#overlay").hidden = false;
   document.body.classList.add("lock");
   $("#overlay").scrollTop = 0;
@@ -89,7 +118,7 @@ $("#overlay").onclick = (e) => { if (e.target.id === "overlay") close(); };
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
 $("#mBody").addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-act], [data-quiz-answer]"); if (!btn) return;
+  const btn = e.target.closest("[data-act], [data-quiz-answer], [data-date-choice]"); if (!btn) return;
   const a = btn.dataset.act;
   if (a === "auf") return btn.classList.add("auf");
   const w = btn.closest("[data-b]"), b = cur.inhalt[w.dataset.b], fb = $(".fb", w);
@@ -110,6 +139,26 @@ $("#mBody").addEventListener("click", (e) => {
       $(".quiz-next", w).hidden = false;
       $(".quiz-next", w).textContent = step === b.fragen.length - 1 ? "Abschliesse" : "Witer";
     }
+  } else if (btn.matches("[data-date-choice]")) {
+    const panel = btn.closest("[data-winter-date]");
+    if (panel.dataset.confirmed === "true") return;
+    panel.querySelectorAll("[data-date-choice]").forEach(x => x.classList.toggle("selected", x === btn));
+    const date = b.dates.find(x => x.id === btn.dataset.dateChoice);
+    const detail = $(".winter-date-detail", panel);
+    detail.hidden = false;
+    detail.innerHTML = `<div class="winter-detail-icon">${esc(date.icon)}</div><p class="winter-detail-kicker">DIN AUSGWÄHLTS ERLEBNIS</p><h3>${esc(date.titel)}</h3><strong>${esc(date.name)}</strong><p>${esc(date.beschreibung)}</p>`;
+    const confirm = $(".winter-date-confirm", panel); confirm.hidden = false; confirm.dataset.choice = date.id;
+  } else if (a === "date-confirm") {
+    const panel = btn.closest("[data-winter-date]");
+    const date = b.dates.find(x => x.id === btn.dataset.choice);
+    if (!date || panel.dataset.confirmed === "true") return;
+    panel.dataset.confirmed = "true";
+    panel.querySelectorAll("[data-date-choice]").forEach(x => { x.disabled = true; x.classList.toggle("selected", x.dataset.dateChoice === date.id); });
+    $(".winter-date-detail", panel).hidden = true;
+    btn.hidden = true;
+    const result = $(".winter-date-result", panel); result.hidden = false;
+    $(".winter-date-selected", result).textContent = `${date.icon} ${date.name}`;
+    try { localStorage.setItem("adv-almira-winter-date", JSON.stringify({ id: date.id, name: date.name })); } catch (e) {}
   } else if (a === "love-next") {
     const list = btn.closest("[data-love-list]");
     const items = [...list.querySelectorAll(".love-item")];

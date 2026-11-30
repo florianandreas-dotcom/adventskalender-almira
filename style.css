@@ -123,3 +123,34 @@ input[type=text],.box input:not([type]){width:100%;padding:.7rem;font:inherit;fo
 .love-next:active{transform:scale(.98)}
 .love-finish{margin:1rem 0 0;color:var(--wine);font-family:var(--hand);font-size:1.5rem;animation:loveReveal .7s ease both}
 @keyframes loveReveal{from{opacity:0;transform:translateY(15px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+
+
+/* Türchen 8 – interaktiver Winter-Date-Pass */
+.winter-date{max-width:520px;margin:0 auto;text-align:center;color:var(--ink)}
+.winter-scene{height:142px;position:relative;overflow:hidden;margin:0 -4px 1rem;border-radius:12px;background:linear-gradient(180deg,#1d3543 0%,#607d89 62%,#d7e3e2 100%)}
+.winter-moon{position:absolute;right:13%;top:15px;color:#fff4d5;font-size:2rem;text-shadow:0 0 18px rgba(255,244,213,.6)}
+.winter-mountain{position:absolute;bottom:0;width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent;border-bottom:110px solid #eaf0eb}
+.mountain-back{left:-55px;border-bottom-color:#b8cbd0;transform:scale(.95)}
+.mountain-front{right:-72px;border-left-width:210px;border-right-width:210px;border-bottom-width:88px;border-bottom-color:#f7f5ed}
+.winter-pines{position:absolute;bottom:13px;left:5%;color:#234638;font-size:1.65rem;letter-spacing:-5px;text-shadow:18px 0 #234638,36px 0 #234638,54px 0 #234638}
+.winter-cabin{position:absolute;bottom:17px;right:24%;font-size:2.4rem;color:#704d39;text-shadow:0 0 10px #f5dca2}
+.winter-snow{position:absolute;color:#fff;font-size:1.2rem;animation:winterTwinkle 3s ease-in-out infinite}
+.snow-a{left:22%;top:22px}.snow-b{left:52%;top:44px;animation-delay:1s}.snow-c{right:15%;top:65px;animation-delay:1.7s}
+@keyframes winterTwinkle{50%{opacity:.25;transform:translateY(9px) rotate(35deg)}}
+.winter-date-intro{margin:0 auto 1rem;max-width:390px;line-height:1.65}
+.winter-date-count,.winter-detail-kicker{font-size:.7rem;letter-spacing:.16em;font-weight:800;color:#758b8b;margin:.8rem 0}
+.winter-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.winter-date-card{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px 9px;border:1px solid #c8d5d2;border-radius:10px;background:linear-gradient(155deg,#fffefa,#edf3f1);color:#263d3b;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.winter-date-card:active{transform:scale(.98)}
+.winter-date-card.selected{border:2px solid #b99a5b;background:#fff9e9;box-shadow:0 0 0 3px rgba(185,154,91,.13),0 8px 20px rgba(35,60,55,.1);transform:translateY(-2px)}
+.winter-date-card:disabled{opacity:1;cursor:default}
+.winter-date-icon{font-size:2rem;line-height:1.2}.winter-date-kicker{font-size:.62rem;letter-spacing:.13em;color:#849594}
+.winter-date-card strong{font-family:var(--hand);font-size:1.25rem;font-weight:400;color:#31564a}
+.winter-date-name{font-size:.78rem;line-height:1.35}.winter-date-more{font-size:.7rem;color:#9a7b42;margin-top:3px}
+.winter-date-detail{margin:14px 0 0;padding:18px 16px;border-radius:10px;background:#f5f1e7;border:1px solid #d8c79e;animation:loveReveal .4s ease both}
+.winter-detail-icon{font-size:2.3rem}.winter-date-detail h3{margin:.1rem 0 .35rem;color:#31564a;font-family:var(--hand);font-size:1.8rem;font-weight:400}.winter-date-detail>strong{display:block;color:#7c6035}.winter-date-detail>p:last-child{margin:.6rem 0 0;line-height:1.55}
+.winter-date-confirm{width:100%;min-height:50px;margin:12px 0 0;padding:.8rem 1rem;border:0;border-radius:7px;background:#31564a;color:#fff;font:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(30,60,48,.18)}
+.winter-date-result{margin:16px 0 0;padding:22px 16px;border:1px solid #c9ad70;border-radius:10px;background:linear-gradient(145deg,#fffdf6,#f3ead8);animation:loveReveal .7s ease both}
+.winter-ticket-stamp{display:inline-block;padding:6px 13px;border:1px solid #b99a5b;border-radius:30px;color:#8b6b34;font-size:.7rem;letter-spacing:.18em;font-weight:800;transform:rotate(-3deg)}
+.winter-date-final{margin:1rem auto .5rem;max-width:390px;line-height:1.7}.winter-date-selected{margin:.7rem 0 0;color:#31564a;font-family:var(--hand);font-size:1.5rem}
+@media(max-width:360px){.winter-date-grid{gap:7px}.winter-date-card{padding:10px 6px;min-height:142px}.winter-date-card strong{font-size:1.12rem}.winter-date-name{font-size:.72rem}}
