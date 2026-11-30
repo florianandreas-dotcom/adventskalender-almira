@@ -107,3 +107,19 @@ input[type=text],.box input:not([type]){width:100%;padding:.7rem;font:inherit;fo
 .quiz-answer.shake{animation:shake .38s}
 .quiz-next{display:block;width:100%;margin-top:.9rem}
 .quiz-complete{margin-top:1rem;text-align:center}
+
+
+/* Türchen 7 & 17 – persönliche Liebesliste */
+.love-list{max-width:470px;margin:0 auto;text-align:center}
+.love-intro{margin:0 0 .8rem;color:var(--wine);font-family:var(--hand);font-size:1.45rem}
+.love-progress-track{height:3px;margin:0 auto .9rem;overflow:hidden;background:#eadfcd;border-radius:4px}.love-progress-fill{display:block;height:100%;background:var(--gold);transition:width .45s ease}
+.love-items{display:grid;gap:.7rem;text-align:left}
+.love-item{padding:1rem 1.05rem;background:linear-gradient(145deg,#fffdf8,#f8f0e4);border:1px solid rgba(184,147,74,.55);border-radius:8px;box-shadow:0 4px 12px rgba(80,55,30,.07)}
+.love-item[hidden]{display:none}
+.love-item.is-visible{animation:loveReveal .65s cubic-bezier(.2,.75,.25,1) both}
+.love-item h3{margin:0 0 .45rem;color:var(--wine);font-family:var(--hand);font-size:1.55rem;font-weight:400;line-height:1.2}
+.love-item p{margin:0;line-height:1.65;color:var(--ink)}
+.love-next{display:block;width:100%;min-height:48px;margin:1rem auto 0;padding:.75rem 1.1rem;border:1px solid var(--gold);border-radius:6px;background:var(--green);color:#fff;font:inherit;cursor:pointer;transition:transform .2s,background .2s}
+.love-next:active{transform:scale(.98)}
+.love-finish{margin:1rem 0 0;color:var(--wine);font-family:var(--hand);font-size:1.5rem;animation:loveReveal .7s ease both}
+@keyframes loveReveal{from{opacity:0;transform:translateY(15px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}

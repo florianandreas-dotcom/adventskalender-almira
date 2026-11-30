@@ -48,6 +48,10 @@ const R = {
   raetsel: (b) => `<div class="box"><p>${nl(b.frage)}</p><input placeholder="${T.antwortHier}" autocomplete="off"><div class="btns"><button data-act="check">${T.pruefe}</button>${b.tipp ? `<button class="alt" data-act="hint">${T.tipp}</button>` : ""}</div><p class="fb"></p></div>`,
   aufgabe: (b) => `<div class="box"><p>${nl(b.text)}</p>${(b.schritte || []).map((s) => `<label class="step"><input type="checkbox"> ${esc(s)}</label>`).join("")}<p class="fb"></p></div>`,
   aufdecken: (b) => `<div class="box"><button data-act="reveal">${esc(b.knopf || "Klick mich")}</button><p class="fb"></p></div>`,
+  liebesliste: (b) => {
+    const punkte = shuffle(b.punkte || []);
+    return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
+  },
   quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress">Frage 1 vo ${b.fragen.length}</div><h3 class="quiz-question">${esc(b.fragen[0].frage)}</h3><div class="quiz-answers">${shuffle(b.fragen[0].antworten.map((a, i) => ({ text: a, index: i }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("")}</div><p class="fb quiz-feedback" aria-live="polite"></p><button class="quiz-next" data-act="quiz-next" hidden>Witer</button><div class="quiz-complete" hidden></div></div>`,
   rangliste: (b) => `<div class="box rangliste"><p>${nl(b.frage)}</p><div class="ranking-list">${(b.orte || []).map((ort, i) => `<label class="ranking-row"><span class="ranking-ort">${esc(ort)}</span><select aria-label="Platz für ${esc(ort)}" data-ranking><option value="">Platz …</option>${[1,2,3,4].map(n => `<option value="${n}">${n}. Platz</option>`).join("")}</select></label>`).join("")}</div><button data-act="rank-check">Absende</button><p class="fb" aria-live="polite"></p></div>`
 };
@@ -105,6 +109,19 @@ $("#mBody").addEventListener("click", (e) => {
       $(".quiz-feedback", w).className = "fb quiz-feedback ok";
       $(".quiz-next", w).hidden = false;
       $(".quiz-next", w).textContent = step === b.fragen.length - 1 ? "Abschliesse" : "Witer";
+    }
+  } else if (a === "love-next") {
+    const list = btn.closest("[data-love-list]");
+    const items = [...list.querySelectorAll(".love-item")];
+    const next = items.findIndex((item) => item.hidden);
+    if (next >= 0) {
+      items[next].hidden = false;
+      items[next].classList.add("is-visible");
+      $(".love-progress-fill", list).style.width = `${(next + 1) / items.length * 100}%`;
+      if (next === items.length - 1) {
+        btn.hidden = true;
+        $(".love-finish", list).hidden = false;
+      }
     }
   } else if (a === "memo-play") {
     const audio = $("audio", w);

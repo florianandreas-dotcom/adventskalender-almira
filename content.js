@@ -53,6 +53,35 @@ const TUERCHEN = {
       ], fertig: "Alli 3 Missione gschafft! 🏆🎄" }
     ] },
 
+
+  7: { titel: "10 Sache, wo ich a dir liebe ❤️", inhalt: [
+    { typ: "liebesliste", punkte: [
+      { titel: "Din Muet für Neus", text: "Ich finds schön z gseh wie of du dich uf öpis neus ihlahsch. Du blibsch offe für Abentüür, probiersch Sache uns und hesch kei Angst, au mal öpis unbekannts z erlebe" },
+      { titel: "Dini Zärtlichkeit und Berüehrige", text: "Ich lieb dini Art, mir Nächi zgeh. Dini Umarmige, Berüehrige und die chline Momänt, wo du mir zeigsch, dass du da bisch." },
+      { titel: "Dini Stärchi im Umgang mit fremde Mensche", text: "Ich bewundere, wie unkompliziert und selbstbewusst du uf fremdi Lüüt zuegahsch. Du chasch mit ganz unterschiedliche Mensche umgah und findsch fascht immer en Zugang." },
+      { titel: "Dini Unkompliziertheit", text: "Mit dir muess nöd immer alles plant oder perfekt sii. Ich finds schön, dass mer spontan sii, Sache eifach mache und s Läbe neh chönd, wies chunnt." },
+      { titel: "Dini Energie", text: "Du bringsch so viel Energie mit. Du hesch Lust, öppis zerlebe, bisch aktiv und bringsch Bewegig is Läbe. Das steckt aa." },
+      { titel: "Dis Interesse a de Welt", text: "Ich finds schön, wie interessiert du a de Welt bisch. Du wetsch Sache verstah, Neus entdecke und bisch neugierig uf das, was um dich ume passiert." },
+      { titel: "Din Humor", text: "Ich lieb din Humor und dass du mich immer wieder zum Lache bringsch. Mit dir wirds eigentlich nie langwiilig und ich cha au über die dümmste Sache mit dir lache." },
+      { titel: "Dini ehrlichi Art", text: "Ich schätze, dass du seisch, was du dänksch. Du verstellsch dich nöd und ich weiss bi dir, woni dra bin." },
+      { titel: "Din Umgang mit schwierige Situatione", text: "Ich finds stark, wie du mit schwierige Situatione umgahsch. Au wenn nöd alles immer eifach isch, lahsch dich nöd grad unterkriege." },
+      { titel: "Dini Hilfsbereitschaft", text: "Ich finds schön, wie du für anderi da bisch. Du luegsch nöd nur uf dich, sondern hesch au es Auge für die Mensche um dich ume." }
+    ] }
+  ] },
+  17: { titel: "10 Sache, wo ich a dir liebe ❤️", inhalt: [
+    { typ: "liebesliste", punkte: [
+      { titel: "Dini Offenheit", text: "Ich finds schön, dass du Menschen und anderi Sichtwise nöd vorschnell beurteilsch. Du bisch offe für anderi Meinige und lahsch dich uf verschiedeni Mensche und Perspektive ii." },
+      { titel: "Dini soziale Art", text: "Ich bewundere, wie du uf Mensche zuegahsch und es schaffsch, dass sich Lüüt i dinere Umgebig wohlfühled. Du bringsch Lüüt zäme und machsch es dir eifach, mit andere in Kontakt z cho." },
+      { titel: "Wie ich bi dir cha sii", text: "Ich finds schön, dass ich bi dir eifach mich selber cha sii. Ich muess mich nie verstelle und chan de Mensch sii woni bin." },
+      { titel: "Dini Art, mir Sicherheit z geh", text: "Bi dir fühl ich mich wohl und ufghobe. Es git mir es guets Gfühl z wüsse, dass ich dich a minere Siite ha." },
+      { titel: "Wie mir zäme funktioniered", text: "Ich finds schön, wie mir eus ergänzed. Mir sind nöd immer gliich, aber genau das macht eus als Team us und ich finde, mir funktioniered zäme richtig guet." },
+      { titel: "Dini chline Gesten", text: "Ich lieb die chline Sache, wo du machsch, ohni gross drüber nachzdänke. Oft sind genau die Momänt, wo mir am meiste bedütet." },
+      { titel: "Wie gern du Sache erlebsch", text: "Ich finds schön, dass du nöd nume vom Läbe redsch, sondern würkli öppis drus machsch. Du wetsch öppis erlebe, Neues entdecke und Erinnerige sammle." },
+      { titel: "Dini Art, mini Welt schöner z'mache", text: "Mit dir werded au ganz gwöhnlichi Täg zu schöne Momänt. Es brucht nöd immer öppis Bsunndrigs, demit ich gern Ziit mit dir verbringe." },
+      { titel: "Dini Unterstützig", text: "Ich weiss, dass du hinter mir stahsch und mich bi mine Idee und Plän unterstützisch. Es isch schön, öpper a minere Siite zha, wo a mich glaubt." },
+      { titel: "Wie du mich motiviersch", text: "Du bringsch mich dezue, Sache ahzpacke, Neues zprobiere und über mich usezwachse" }
+    ] }
+  ] },
   9: { titel: "Weisch no?", inhalt: [
       { typ: "quiz", intro: "Wie guet kennsch du euse Chatverlauf? Drü Frage, nume e Antwort stimmt.", fragen: [
         { frage: "Ich bi dir en Falafel go hole und han dich gfrögt «Mit was wetsch?» Was hesch du gantwortet?", antworten: ["Falafelbox mit Salat, Tomate und Cocktailsauce", "Falafel im Fladebrot mit scharfer Sauce", "Nume Pommes mit Mayo", "Falafelbox mit Hummus und Chnoblauchsauce"], richtig: 0, feedback: "Richtig! abartig troche 🙂" },
