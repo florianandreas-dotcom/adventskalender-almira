@@ -23,13 +23,15 @@ function heute() {
     .formatToParts(new Date()).forEach((x) => { if (x.type !== "literal") p[x.type] = +x.value; });
   return { y: p.year, m: p.month, d: p.day };
 }
-const H = heute();
+let H = heute();
 const frei = (n) => H.y > CONFIG.jahr || (H.y === CONFIG.jahr && (H.m > 12 || (H.m === 12 && H.d >= n)));
 
 // ---- Gemerkt, welche Türchen geöffnet wurden ----
 const KEY = H.test ? "adv-test" : "adv-almira";
 let seen = [];
 try { seen = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+const WD = KEY + "-winter", AK = KEY + "-aufgabe";
+const loadA = () => { try { return JSON.parse(localStorage.getItem(AK) || "{}"); } catch (e) { return {}; } };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {} };
 
 // ---- Bausteine ----
@@ -49,7 +51,7 @@ const R = {
   aufgabe: (b) => `<div class="box"><p>${nl(b.text)}</p>${(b.schritte || []).map((s) => `<label class="step"><input type="checkbox"> ${esc(s)}</label>`).join("")}<p class="fb"></p></div>`,
   aufdecken: (b) => `<div class="box"><button data-act="reveal">${esc(b.knopf || "Klick mich")}</button><p class="fb"></p></div>`,
   winterdate: (b) => `<div class="winter-date" data-winter-date>
-    <div class="winter-scene" aria-hidden="true"><span class="winter-moon">☾</span><span class="winter-mountain mountain-back"></span><span class="winter-mountain mountain-front"></span><span class="winter-pines">♠　♠　♠　♠　♠</span><span class="winter-cabin">⌂</span><span class="winter-snow snow-a">✦</span><span class="winter-snow snow-b">✧</span><span class="winter-snow snow-c">✦</span></div>
+    <div class="winter-scene" aria-hidden="true"><span class="winter-moon">☾</span><span class="winter-mountain mountain-back"></span><span class="winter-mountain mountain-front"></span><span class="winter-pines">♠\uFE0E　♠\uFE0E　♠\uFE0E　♠\uFE0E　♠\uFE0E</span><span class="winter-cabin">⌂</span><span class="winter-snow snow-a">✦</span><span class="winter-snow snow-b">✧</span><span class="winter-snow snow-c">✦</span></div>
     <p class="winter-date-intro">${esc(b.intro || "")}</p>
     <div class="winter-date-count">WÄHL DIN WINTER-DATE</div>
     <div class="winter-date-grid">${(b.dates || []).map(d => `<button type="button" class="winter-date-card" data-date-choice="${esc(d.id)}"><span class="winter-date-icon">${esc(d.icon)}</span><span class="winter-date-kicker">STATION ${esc(d.nummer)}</span><strong>${esc(d.titel)}</strong><span class="winter-date-name">${esc(d.name)}</span><span class="winter-date-more">Entdecke</span></button>`).join("")}</div>
@@ -77,10 +79,10 @@ function renderQuizQuestion(w, b, step) {
 }
 
 // ---- Modal ----
-let cur = null;
+let cur = null, curN = 0, lastBtn = null;
 function restoreWinterDate(panel, block) {
   try {
-    const saved = JSON.parse(localStorage.getItem("adv-almira-winter-date") || "null");
+    const saved = JSON.parse(localStorage.getItem(WD) || "null");
     if (!saved || !panel) return;
     const date = (block.dates || []).find(x => x.id === saved.id);
     if (!date) return;
@@ -100,11 +102,20 @@ function show(n, btn) {
   cur = TUERCHEN[n] || { titel: T.tuerli(n), inhalt: [{ typ: "text", text: T.leer }] };
   $("#mDatum").textContent = T.datum(n);
   $("#mTitel").textContent = cur.titel || T.tuerli(n);
-  $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}">${(R[b.typ] || (() => ""))(b)}</section>`).join("");
+  $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}">${(R[b.typ] || (() => H.test ? `<p class="missing">Unbekannte Baustein: ${esc(b.typ)}</p>` : ""))(b)}</section>`).join("");
   const winterSection = $("#mBody [data-winter-date]");
   if (winterSection) restoreWinterDate(winterSection, cur.inhalt.find(x => x.typ === "winterdate"));
+  curN = n; lastBtn = btn;
+  const A = loadA()[n] || {};
+  document.querySelectorAll("#mBody [data-b]").forEach((w) => {
+    const b = cur.inhalt[w.dataset.b]; if (b.typ !== "aufgabe") return;
+    const boxes = [...w.querySelectorAll("input")];
+    boxes.forEach((c, i) => { c.checked = !!(A[w.dataset.b] || [])[i]; });
+    if (boxes.length && boxes.every((c) => c.checked)) { $(".fb", w).textContent = b.fertig || "Gschafft!"; $(".fb", w).className = "fb ok"; }
+  });
   $("#overlay").hidden = false;
   document.body.classList.add("lock");
+  $("#close").focus();
   $("#overlay").scrollTop = 0;
   if (!seen.includes(n)) { seen.push(n); save(); }
   btn.classList.remove("opening"); update();
@@ -112,6 +123,7 @@ function show(n, btn) {
 function close() {
   document.querySelectorAll("#mBody audio,#mBody video").forEach((m) => m.pause());
   $("#overlay").hidden = true; document.body.classList.remove("lock");
+  if (lastBtn) lastBtn.focus();
 }
 $("#close").onclick = close;
 $("#overlay").onclick = (e) => { if (e.target.id === "overlay") close(); };
@@ -158,7 +170,7 @@ $("#mBody").addEventListener("click", (e) => {
     btn.hidden = true;
     const result = $(".winter-date-result", panel); result.hidden = false;
     $(".winter-date-selected", result).textContent = `${date.icon} ${date.name}`;
-    try { localStorage.setItem("adv-almira-winter-date", JSON.stringify({ id: date.id, name: date.name })); } catch (e) {}
+    try { localStorage.setItem(WD, JSON.stringify({ id: date.id, name: date.name })); } catch (e) {}
   } else if (a === "love-next") {
     const list = btn.closest("[data-love-list]");
     const items = [...list.querySelectorAll(".love-item")];
@@ -205,9 +217,15 @@ $("#mBody").addEventListener("click", (e) => {
   } else if (a === "hint") { fb.textContent = b.tipp || T.noTipp; fb.className = "fb"; }
   else if (a === "reveal") { fb.textContent = b.text; fb.className = "fb ok big"; btn.hidden = true; }
 });
+$("#mBody").addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches('[data-act="auf"]')) { e.preventDefault(); e.target.classList.add("auf"); }
+});
 $("#mBody").addEventListener("change", (e) => {
   const w = e.target.closest("[data-b]"), b = cur.inhalt[w.dataset.b];
   if (b.typ !== "aufgabe") return;
+  const st = loadA(); st[curN] = st[curN] || {};
+  st[curN][w.dataset.b] = [...w.querySelectorAll("input")].map((i) => i.checked);
+  try { localStorage.setItem(AK, JSON.stringify(st)); } catch (err) {}
   const all = [...w.querySelectorAll("input")].every((i) => i.checked);
   $(".fb", w).textContent = all ? (b.fertig || "Gschafft!") : ""; $(".fb", w).className = "fb ok";
 });
@@ -217,16 +235,20 @@ let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
 
 function update() {
+  H = heute();
   document.querySelectorAll(".door").forEach((b) => {
     const n = +b.dataset.n;
     b.classList.toggle("locked", !frei(n));
     b.classList.toggle("ready", frei(n) && !seen.includes(n));
     b.classList.toggle("seen", seen.includes(n));
+    b.classList.toggle("today", H.y === CONFIG.jahr && H.m === 12 && H.d === n);
+    b.setAttribute("aria-label", T.tuerli(n) + (frei(n) ? "" : ", gsperrt"));
   });
 }
 
 function init() {
   document.title = CONFIG.titel;
+  if (H.test) document.body.appendChild(el("div", "testbanner", `Testmodus · ${H.d}.${H.m}.${H.y}`));
   $("#titel").textContent = CONFIG.titel;
   $("#untertitel").textContent = CONFIG.untertitel;
   $("#gruss").innerHTML = nl(CONFIG.gruss).replace(/♥/g, '<span class="heart">♥</span>');
@@ -254,3 +276,5 @@ function init() {
   }
 }
 init();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+setInterval(update, 60000);

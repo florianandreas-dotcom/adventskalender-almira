@@ -10,7 +10,6 @@ h1{font-family:var(--hand);font-weight:400;font-size:clamp(2.6rem,11vw,4.4rem);l
 .sub{margin:.4rem 0 1.4rem;color:var(--wine);font-style:italic;font-size:1.1rem}
 .held{display:block;width:min(100%,420px);margin:0 auto 1.4rem;padding:12px 12px 12px;background:#fff;box-shadow:0 8px 24px rgba(31,61,46,.25);transform:rotate(-1.5deg)}
 .gruss{max-width:30em;margin:0 auto;font-size:1.05rem}
-.progress{text-align:center;margin:1.6rem 0 1rem;color:var(--green);font-size:.95rem;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:.5rem 0}
 .grid{margin-top:2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(6,1fr);gap:14px}}
 .door{position:relative;aspect-ratio:1;padding:0;border:0;cursor:pointer;border-radius:6px;perspective:600px;font:inherit;
@@ -154,3 +153,9 @@ input[type=text],.box input:not([type]){width:100%;padding:.7rem;font:inherit;fo
 .winter-ticket-stamp{display:inline-block;padding:6px 13px;border:1px solid #b99a5b;border-radius:30px;color:#8b6b34;font-size:.7rem;letter-spacing:.18em;font-weight:800;transform:rotate(-3deg)}
 .winter-date-final{margin:1rem auto .5rem;max-width:390px;line-height:1.7}.winter-date-selected{margin:.7rem 0 0;color:#31564a;font-family:var(--hand);font-size:1.5rem}
 @media(max-width:360px){.winter-date-grid{gap:7px}.winter-date-card{padding:10px 6px;min-height:142px}.winter-date-card strong{font-size:1.12rem}.winter-date-name{font-size:.72rem}}
+
+/* Verbesserungen: heutiges Türchen, Testmodus, Fokus */
+.door.today::after{content:"";position:absolute;inset:-4px;border:2px solid var(--wine);border-radius:9px;pointer-events:none}
+.testbanner{position:fixed;top:calc(6px + env(safe-area-inset-top));left:6px;z-index:30;padding:2px 9px;background:var(--wine);color:#fff;font:600 .72rem/1.6 system-ui,sans-serif;border-radius:10px;opacity:.85;pointer-events:none}
+.overlay{overscroll-behavior:contain}
+button:focus-visible,select:focus-visible,input:focus-visible,.polaroid:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
