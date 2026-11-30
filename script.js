@@ -35,6 +35,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(seen)); } ca
 // ---- Bausteine ----
 const miss = `onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'Foti fehlt: '+this.getAttribute('src')}))"`;
 const foto = (b) => `<figure class="polaroid${b.verdeckt ? " verdeckt" : ""}" ${b.verdeckt ? 'data-act="auf" tabindex="0" role="button"' : ""} style="--r:${b.drehung ?? (Math.random() * 4 - 2).toFixed(1)}deg"><img src="${esc(b.src)}" alt="${esc(b.text)}" loading="lazy" ${miss}><figcaption>${esc(b.text)}</figcaption>${b.verdeckt ? '<span class="tipp">Tipp druf</span>' : ""}</figure>`;
+const shuffle = (items) => { const a = [...items]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const R = {
   text: (b) => `<p class="txt">${nl(b.text)}</p>`,
   brief: (b) => `<div class="brief">${nl(b.text)}${b.signatur === false ? "" : `<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div>`}</div>`,
@@ -42,13 +43,25 @@ const R = {
   galerie: (b) => `<div class="galerie">${(b.fotos || []).map(foto).join("")}</div>`,
   video: (b) => `<video controls playsinline preload="metadata" ${b.poster ? `poster="${esc(b.poster)}"` : ""} src="${esc(b.src)}"></video>`,
   audio: (b) => `<div class="audio"><p>${esc(b.text)}</p><audio controls preload="none" src="${esc(b.src)}"></audio></div>`,
-  memo: (b) => `<div class="memo-card"><div class="memo-icon" aria-hidden="true">♡</div><p class="memo-intro">${esc(b.text || "")}</p><button class="memo-button" data-act="memo-play">${esc(b.knopf || "Memo abspiele")}</button><audio class="memo-player" preload="none" src="${esc(b.src)}" controls hidden aria-label="Persönliches Memo"></audio><p class="memo-feedback" aria-live="polite"></p><p class="memo-signoff">${esc(b.abschluss || "")}</p></div>`,
+  memo: (b) => `<div class="memo-card"><div class="memo-icon" aria-hidden="true">♡</div><h3>${esc(b.titel || "Für dich ❤️")}</h3><p class="memo-intro">${esc(b.text || "")}</p><button class="memo-button" data-act="memo-play">${esc(b.knopf || "Memo abspiele")}</button><audio class="memo-player" preload="none" src="${esc(b.src)}" controls hidden aria-label="Persönliches Memo"></audio><p class="memo-feedback" aria-live="polite"></p><p class="memo-signoff">${esc(b.abschluss || "")}</p></div>`,
   gutschein: (b) => `<div class="gutschein"><h3>${esc(b.titel)}</h3><p>${nl(b.text)}</p><em>${esc(b.hinweis || "Ichlösbar, sobald mer üs wiedersehnd")}</em>${b.abschluss ? `<p class="gutschein-abschluss">${nl(b.abschluss)}</p>` : ""}</div>`,
   raetsel: (b) => `<div class="box"><p>${nl(b.frage)}</p><input placeholder="${T.antwortHier}" autocomplete="off"><div class="btns"><button data-act="check">${T.pruefe}</button>${b.tipp ? `<button class="alt" data-act="hint">${T.tipp}</button>` : ""}</div><p class="fb"></p></div>`,
   aufgabe: (b) => `<div class="box"><p>${nl(b.text)}</p>${(b.schritte || []).map((s) => `<label class="step"><input type="checkbox"> ${esc(s)}</label>`).join("")}<p class="fb"></p></div>`,
   aufdecken: (b) => `<div class="box"><button data-act="reveal">${esc(b.knopf || "Klick mich")}</button><p class="fb"></p></div>`,
+  quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress">Frage 1 vo ${b.fragen.length}</div><h3 class="quiz-question">${esc(b.fragen[0].frage)}</h3><div class="quiz-answers">${shuffle(b.fragen[0].antworten.map((a, i) => ({ text: a, index: i }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("")}</div><p class="fb quiz-feedback" aria-live="polite"></p><button class="quiz-next" data-act="quiz-next" hidden>Witer</button><div class="quiz-complete" hidden></div></div>`,
   rangliste: (b) => `<div class="box rangliste"><p>${nl(b.frage)}</p><div class="ranking-list">${(b.orte || []).map((ort, i) => `<label class="ranking-row"><span class="ranking-ort">${esc(ort)}</span><select aria-label="Platz für ${esc(ort)}" data-ranking><option value="">Platz …</option>${[1,2,3,4].map(n => `<option value="${n}">${n}. Platz</option>`).join("")}</select></label>`).join("")}</div><button data-act="rank-check">Absende</button><p class="fb" aria-live="polite"></p></div>`
 };
+
+function renderQuizQuestion(w, b, step) {
+  const q = b.fragen[step];
+  w.dataset.quizStep = String(step);
+  $(".quiz-progress", w).textContent = `Frage ${step + 1} vo ${b.fragen.length}`;
+  $(".quiz-question", w).textContent = q.frage;
+  $(".quiz-answers", w).innerHTML = shuffle(q.antworten.map((text, index) => ({ text, index }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("");
+  $(".quiz-feedback", w).textContent = "";
+  $(".quiz-feedback", w).className = "fb quiz-feedback";
+  $(".quiz-next", w).hidden = true;
+}
 
 // ---- Modal ----
 let cur = null;
@@ -72,13 +85,27 @@ $("#overlay").onclick = (e) => { if (e.target.id === "overlay") close(); };
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
 $("#mBody").addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-act]"); if (!btn) return;
+  const btn = e.target.closest("[data-act], [data-quiz-answer]"); if (!btn) return;
   const a = btn.dataset.act;
   if (a === "auf") return btn.classList.add("auf");
   const w = btn.closest("[data-b]"), b = cur.inhalt[w.dataset.b], fb = $(".fb", w);
   if (a === "check") {
     const ok = (b.antworten || []).some((x) => norm(x) === norm($("input", w).value));
     fb.textContent = ok ? (b.loesung || "Richtig!") : T.falsch; fb.className = "fb " + (ok ? "ok" : "no");
+  } else if (btn.matches("[data-quiz-answer]")) {
+    const step = Number(w.dataset.quizStep || 0), q = b.fragen[step];
+    const chosen = Number(btn.dataset.quizAnswer);
+    if (chosen !== q.richtig) {
+      btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+      $(".quiz-feedback", w).textContent = b.falsch || "Nöd ganz, probiers nomal.";
+      $(".quiz-feedback", w).className = "fb quiz-feedback no";
+    } else {
+      w.querySelectorAll(".quiz-answer").forEach(x => { x.disabled = true; if (Number(x.dataset.quizAnswer) === q.richtig) x.classList.add("correct"); });
+      $(".quiz-feedback", w).textContent = q.feedback || "Richtig!";
+      $(".quiz-feedback", w).className = "fb quiz-feedback ok";
+      $(".quiz-next", w).hidden = false;
+      $(".quiz-next", w).textContent = step === b.fragen.length - 1 ? "Abschliesse" : "Witer";
+    }
   } else if (a === "memo-play") {
     const audio = $("audio", w);
     audio.hidden = false;
@@ -86,6 +113,17 @@ $("#mBody").addEventListener("click", (e) => {
     const playback = audio.play();
     if (playback && typeof playback.catch === "function") {
       playback.catch(() => { $(".memo-feedback", w).textContent = "Tippe uf Play, falls s Memo nöd automatisch startet."; });
+    }
+  } else if (a === "quiz-next") {
+    const step = Number(w.dataset.quizStep || 0) + 1;
+    if (step >= b.fragen.length) {
+      $(".quiz-feedback", w).hidden = true;
+      $(".quiz-next", w).hidden = true;
+      $(".quiz-complete", w).hidden = false;
+      $(".quiz-complete", w).textContent = b.fertig || "Alles richtig! ♥";
+      $(".quiz-complete", w).className = "quiz-complete fb ok big";
+    } else {
+      renderQuizQuestion(w, b, step);
     }
   } else if (a === "rank-check") {
     const rows = [...w.querySelectorAll("[data-ranking]")];

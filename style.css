@@ -94,3 +94,16 @@ input[type=text],.box input:not([type]){width:100%;padding:.7rem;font:inherit;fo
 .memo-player{margin:1rem auto 0}
 .memo-feedback{margin:.6rem 0 0;color:var(--wine);font-size:.9rem}
 .memo-signoff{margin:1.5rem 0 0!important;font-family:var(--hand);font-size:1.45rem;color:var(--wine)}
+
+/* Türchen 9: interaktives Chat-Quiz */
+.chat-quiz .quiz-intro{margin-bottom:1rem}
+.quiz-progress{font-size:.82rem;color:var(--wine);font-weight:700;margin:.2rem 0 .65rem}
+.quiz-question{font-family:var(--hand);font-size:1.45rem;line-height:1.25;margin:.2rem 0 1rem;color:var(--ink)}
+.quiz-answers{display:grid;gap:.55rem}
+.quiz-answer{width:100%;text-align:left;padding:.8rem 1rem!important;line-height:1.35;white-space:normal;background:#fff!important;color:var(--ink)!important;border:1px solid var(--gold)!important;border-radius:8px!important;min-height:48px}
+.quiz-answer:active{transform:scale(.99)}
+.quiz-answer.correct{background:#dcebdc!important;border-color:var(--green)!important;color:#245b37!important;font-weight:700}
+.quiz-answer:disabled{opacity:1;cursor:default}
+.quiz-answer.shake{animation:shake .38s}
+.quiz-next{display:block;width:100%;margin-top:.9rem}
+.quiz-complete{margin-top:1rem;text-align:center}

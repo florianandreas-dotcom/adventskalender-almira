@@ -42,15 +42,18 @@ const TUERCHEN = {
   5: { titel: "Für dich ❤️", inhalt: [
       { typ: "memo", src: "assets/audio/Hauptstrasse.m4a",
         titel: "Für dich ❤️",
-        text: "Es git Sache womer lieber seit als schribt.",
+        text: "Es git Sache womer lieber seit als schribtg.",
         knopf: "Memo abspiele",
         abschluss: "Gnüss din hütige Tag ❤️" } ] },
-  6: { titel: "Christmas Challenge 🎄", inhalt: [
-      { typ: "aufgabe", text: "Hüt hesch 3 chliini Missione z'erledige! 🎅\nJedi erledigti Mission darfsch abhake. Schick mir zu jeder es Föteli als Beweis. ❤️", schritte: [
-        "Find Santa! 🎅 Suech en Wiehnachtsmaa und mach es Föteli mit ihm. Bonus, wenn er extra für dich posiert! 😁 📸 Föteli als Beweis a mich schicke.",
-        "Christmas Treat 🍪 Bsorg der es feins Wiehnachtsgebäck. Ob Guetzli, Lebkueche oder öppis anders – Hauptsach weihnachtlich! 📸 Föteli als Beweis a mich schicke.",
-        "Christmas Lights ✨ Find die schönschti Wiehnachtsbelüchtig i dinere Umgebig und halt sie uf eme Föteli fescht. 📸 Föteli als Beweis a mich schicke."
-      ], fertig: "Alli 3 Missione gschafft! 🏆🎄" }
+  6: { titel: "Nikolaus", inhalt: [
+      { typ: "aufgabe", text: "Es Nikolaus-Ufgab:", schritte: ["Mach der en Tee", "Schriib mir en Nachricht"], fertig: "Super gmacht! 🎅" },
+      { typ: "aufdecken", knopf: "Klick mich", text: "Überraschig!" } ] },
+  9: { titel: "Weisch no?", inhalt: [
+      { typ: "quiz", intro: "Wie guet kennsch du euse Chatverlauf? Drü Frage, nume e Antwort stimmt.", fragen: [
+        { frage: "Ich bi dir en Falafel go hole und han dich gfrögt «Mit was wetsch?» Was hesch du gantwortet?", antworten: ["Falafelbox mit Salat, Tomate und Cocktailsauce", "Falafel im Fladebrot mit scharfer Sauce", "Nume Pommes mit Mayo", "Falafelbox mit Hummus und Chnoblauchsauce"], richtig: 0, feedback: "Richtig! abartig troche 🙂" },
+        { frage: "Ich bi vor dim Huus gstande und han dir gschribe, du söllsch abechoo. Wie han ich s formuliert?", antworten: ["Kommen sie runter", "Chumm abe, ich frür", "Stahn vor der Tür", "Mach uf, ich bi da"], richtig: 0, feedback: "Genau, ganz formell 😂" },
+        { frage: "Ich han dini Wohnig über de Bar mit ere Serie vergliche und gseit «Life goal». Mit welere?", antworten: ["How I Met Your Mother", "Friends", "The Office", "Gilmore Girls"], richtig: 0, feedback: "Richtig, Life goal ♥" }
+      ], falsch: "Nöd ganz, probiers nomal.", fertig: "Alles richtig! Du hesch es guets Gedächtnis ♥" }
     ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };
