@@ -7,8 +7,8 @@ const CONFIG = {
   zeitzone: "Australia/Perth",          // Türchen öffnen um 00:00 Perth-Zeit
   titel: "Adventskalender für Almira",
   untertitel: "24 Täg voller chliner Überraschige",
-  gruss: "Liebi Almira,\nfür jede Tag im Dezember han ich es Türli für dich vorbereitet. Mach s uf wenn d Ziit hesch und gnüss es.",
-  signatur: "Mit Liebe, Florian",
+  gruss: "Liebi Almira,\nau wenn mir de Dezember nöd zeme sind, bin ich jede Tag es bitzli bi dir. Mach s Türli uf wenn d Ziit hesch ♥",
+  signatur: "Vo de Schwiz nach Australie - din Flo",
   heldFoto: "assets/photos/hero.jpg"    // optional; fehlt die Datei, wird nichts angezeigt
 };
 

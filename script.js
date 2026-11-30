@@ -1,7 +1,7 @@
 // ---- Texte der Oberfläche (Mundart, hier anpassbar) ----
 const T = {
   entdeckt: (n) => `${n} vo 24 Türli entdeckt`,
-  gsperrt: (n) => `Es gaht am ${n}. Dezember uf`,
+  gsperrt: (n) => `Nöd so ungeduldig, es gaht am ${n}. Dezember uf.`,
   leer: "Da chunnt no es Gschänk …",
   tuerli: (n) => `Türli ${n}`,
   datum: (n) => `${n}. Dezember ${CONFIG.jahr}`,
@@ -91,7 +91,6 @@ let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
 
 function update() {
-  $("#progress").textContent = T.entdeckt(seen.length);
   document.querySelectorAll(".door").forEach((b) => {
     const n = +b.dataset.n;
     b.classList.toggle("locked", !frei(n));
@@ -104,7 +103,7 @@ function init() {
   document.title = CONFIG.titel;
   $("#titel").textContent = CONFIG.titel;
   $("#untertitel").textContent = CONFIG.untertitel;
-  $("#gruss").innerHTML = nl(CONFIG.gruss);
+  $("#gruss").innerHTML = nl(CONFIG.gruss).replace(/♥/g, '<span class="heart">♥</span>');
   $("#signatur").textContent = CONFIG.signatur;
   const h = $("#heldFoto");
   if (CONFIG.heldFoto) { h.src = CONFIG.heldFoto; h.onerror = () => h.remove(); } else h.remove();
@@ -122,8 +121,8 @@ function init() {
   }
   update();
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (let i = 0; i < 18; i++) {
-      const s = el("i", "snow"); s.style.cssText = `left:${Math.random() * 100}%;--s:${2 + Math.random() * 4}px;animation-duration:${10 + Math.random() * 14}s;animation-delay:-${Math.random() * 20}s`;
+    for (let i = 0; i < 14; i++) {
+      const s = el("i", "snow"); s.style.cssText = `left:${Math.random() * 100}%;--s:${14 + Math.random() * 18}px;animation-duration:${10 + Math.random() * 14}s;animation-delay:-${Math.random() * 20}s`;
       document.body.appendChild(s);
     }
   }
