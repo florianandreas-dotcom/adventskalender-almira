@@ -26,9 +26,9 @@ const CONFIG = {
 
 const TUERCHEN = {
   // ---- BEISPIELE: ersetzen oder löschen ----
-  1: { titel: "Es erschts Hallo", inhalt: [
-      { typ: "brief", text: "Liebi Almira,\n\nda chunnt dä erscht Brief. Ersetz mi eifach mit dim eigete Text." },
-      { typ: "foto", src: "assets/photos/beispiel1.jpg", text: "Üses erschte Foti" } ] },
+  1: { titel: "Es ersts Hallo", inhalt: [
+      { typ: "brief", signatur: "Wünsch dir en schöne Tag hüt, i love you", text: "Liebi Almira,\n\nHüt gaht s erste vo 24 Türli uf. Du wirsch die nächste 24 Täg jede Tag es Türli chöne öffne und dich überrasche lah, was sich dehinder verbirgt. Mir isch die Idee während de letzte Täg in Thailand cho, dir so öpis z mache. Und woni d Idee gha han, isch mir es paar Täg später bewusst worde, dass du wohl s gliche für mich am mache bisch 🙂 Etz hemmer also beidi öpis, womer jede Tag dörfed anenand denke.\n\nIch han eusi Bilder duregluegt, und das isch glaub s erste gmeinsame Video wo vo eus existiert. Unglaublich, was mit dem Aff sit dete erlebt hesch oder 😂" },
+      { typ: "video", src: "assets/videos/tuerli1.mp4" } ] },
   2: { titel: "Es chlises Rätsel", inhalt: [
       { typ: "raetsel", frage: "Wo hämmer üs zum erschte Mal troffe?", antworten: ["bern", "zürich"], tipp: "Es isch e Stadt.", loesung: "Genau! 🤍" } ] },
   3: { titel: "Es Gschänk für spöter", inhalt: [

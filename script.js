@@ -37,7 +37,7 @@ const miss = `onerror="this.replaceWith(Object.assign(document.createElement('di
 const foto = (b) => `<figure class="polaroid" style="--r:${b.drehung ?? (Math.random() * 4 - 2).toFixed(1)}deg"><img src="${esc(b.src)}" alt="${esc(b.text)}" loading="lazy" ${miss}><figcaption>${esc(b.text)}</figcaption></figure>`;
 const R = {
   text: (b) => `<p class="txt">${nl(b.text)}</p>`,
-  brief: (b) => `<div class="brief">${nl(b.text)}<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div></div>`,
+  brief: (b) => `<div class="brief">${nl(b.text)}${b.signatur === false ? "" : `<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div>`}</div>`,
   foto,
   galerie: (b) => `<div class="galerie">${(b.fotos || []).map(foto).join("")}</div>`,
   video: (b) => `<video controls playsinline preload="metadata" ${b.poster ? `poster="${esc(b.poster)}"` : ""} src="${esc(b.src)}"></video>`,
