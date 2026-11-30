@@ -73,3 +73,4 @@ input[type=text],.box input:not([type]){width:100%;padding:.7rem;font:inherit;fo
 .polaroid.verdeckt.auf img{filter:none}
 .polaroid .tipp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:.5rem 1.1rem;font-family:var(--hand);font-size:1.6rem;color:#fff3c4;background:rgba(31,61,46,.75);border:1px solid var(--gold);border-radius:20px;white-space:nowrap;transition:opacity .5s}
 .polaroid.auf .tipp{opacity:0;pointer-events:none}
+.gutschein .gutschein-abschluss{margin:1rem 0 0;font-family:var(--hand);font-size:1.35rem;color:var(--wine)}

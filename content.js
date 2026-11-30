@@ -33,7 +33,7 @@ const TUERCHEN = {
       { typ: "brief", signatur: false, text: "Öpis, wo ich so toll a dir finde, isch dini Energie und din Entdecker-Drang. Ich liebs, mit dir uf Abwege z grate. Mir selber mach ich scho chli Gedanke, ob das no okay isch, was mer grad mached, oder ob s nöd vilicht gfährlich wird. Aber du bisch nöd z stoppe, bevor mer am Ziel sind. Es het ja schliesslich chlini Weg-Markierige, es mues ja scho zu irgend emne Ort füehre, oder?\n\nWeisch, um wele Ort sichs handlet?" },
       { typ: "foto", src: "assets/photos/tuerli2.jpg", text: "", verdeckt: true } ] },
   3: { titel: "Es Gschänk für spöter", inhalt: [
-      { typ: "gutschein", titel: "Ein Znacht nach Wahl", text: "Ich choche, du wählsch." } ] },
+      { typ: "gutschein", titel: "En Znacht nach Wahl", text: "Du wählsch – ich choche.\n\nUnd demit de Guetschii öpis Bsunderigs isch, tue ich nöd nur choche (was ich ja wahrschinlich au suscht wür 😅), sondern kümmere mich au ums Ambiente und de Abwasch.", hinweis: "Ihlösbar für de nächsti Tag.", abschluss: "Gnüss din Tag, Love youu ❤️" } ] },
   4: { titel: "Erinnerige", inhalt: [
       { typ: "galerie", fotos: [{ src: "assets/photos/a.jpg", text: "A" }, { src: "assets/photos/b.jpg", text: "B" }] } ] },
   5: { titel: "Ghör mi a", inhalt: [
