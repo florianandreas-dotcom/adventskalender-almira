@@ -42,6 +42,7 @@ const R = {
   galerie: (b) => `<div class="galerie">${(b.fotos || []).map(foto).join("")}</div>`,
   video: (b) => `<video controls playsinline preload="metadata" ${b.poster ? `poster="${esc(b.poster)}"` : ""} src="${esc(b.src)}"></video>`,
   audio: (b) => `<div class="audio"><p>${esc(b.text)}</p><audio controls preload="none" src="${esc(b.src)}"></audio></div>`,
+  memo: (b) => `<div class="memo-card"><div class="memo-icon" aria-hidden="true">♡</div><h3>${esc(b.titel || "Für dich ❤️")}</h3><p class="memo-intro">${esc(b.text || "")}</p><button class="memo-button" data-act="memo-play">${esc(b.knopf || "Memo abspiele")}</button><audio class="memo-player" preload="none" src="${esc(b.src)}" controls hidden aria-label="Persönliches Memo"></audio><p class="memo-feedback" aria-live="polite"></p><p class="memo-signoff">${esc(b.abschluss || "")}</p></div>`,
   gutschein: (b) => `<div class="gutschein"><h3>${esc(b.titel)}</h3><p>${nl(b.text)}</p><em>${esc(b.hinweis || "Ichlösbar, sobald mer üs wiedersehnd")}</em>${b.abschluss ? `<p class="gutschein-abschluss">${nl(b.abschluss)}</p>` : ""}</div>`,
   raetsel: (b) => `<div class="box"><p>${nl(b.frage)}</p><input placeholder="${T.antwortHier}" autocomplete="off"><div class="btns"><button data-act="check">${T.pruefe}</button>${b.tipp ? `<button class="alt" data-act="hint">${T.tipp}</button>` : ""}</div><p class="fb"></p></div>`,
   aufgabe: (b) => `<div class="box"><p>${nl(b.text)}</p>${(b.schritte || []).map((s) => `<label class="step"><input type="checkbox"> ${esc(s)}</label>`).join("")}<p class="fb"></p></div>`,
@@ -78,6 +79,14 @@ $("#mBody").addEventListener("click", (e) => {
   if (a === "check") {
     const ok = (b.antworten || []).some((x) => norm(x) === norm($("input", w).value));
     fb.textContent = ok ? (b.loesung || "Richtig!") : T.falsch; fb.className = "fb " + (ok ? "ok" : "no");
+  } else if (a === "memo-play") {
+    const audio = $("audio", w);
+    audio.hidden = false;
+    btn.hidden = true;
+    const playback = audio.play();
+    if (playback && typeof playback.catch === "function") {
+      playback.catch(() => { $(".memo-feedback", w).textContent = "Tippe uf Play, falls s Memo nöd automatisch startet."; });
+    }
   } else if (a === "rank-check") {
     const rows = [...w.querySelectorAll("[data-ranking]")];
     const values = rows.map((x) => x.value);

@@ -39,8 +39,12 @@ const TUERCHEN = {
         orte: ["Hostel in Kampot", "Whitsunday", "Nong Khiaw – Everest", "Züri – i de WG"],
         reihenfolge: ["Nong Khiaw – Everest", "Whitsunday", "Züri – i de WG", "Hostel in Kampot"],
         loesung: "Richtig, ergänzemer die Liste de Winter um es paar interessanti Ort? 🔥" } ] },
-  5: { titel: "Ghör mi a", inhalt: [
-      { typ: "audio", src: "assets/audio/beispiel.mp3", text: "Es paar Wort nur für dich" } ] },
+  5: { titel: "Für dich ❤️", inhalt: [
+      { typ: "memo", src: "assets/audio/Hauptstrasse.m4a",
+        titel: "Für dich ❤️",
+        text: "Es git Sache womer lieber seit als schribtg.",
+        knopf: "Memo abspiele",
+        abschluss: "Gnüss din hütige Tag ❤️" } ] },
   6: { titel: "Nikolaus", inhalt: [
       { typ: "aufgabe", text: "Es Nikolaus-Ufgab:", schritte: ["Mach der en Tee", "Schriib mir en Nachricht"], fertig: "Super gmacht! 🎅" },
       { typ: "aufdecken", knopf: "Klick mich", text: "Überraschig!" } ] },
