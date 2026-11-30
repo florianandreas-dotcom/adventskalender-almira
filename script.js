@@ -1,0 +1,131 @@
+// ---- Texte der Oberfläche (Mundart, hier anpassbar) ----
+const T = {
+  entdeckt: (n) => `${n} vo 24 Türli entdeckt`,
+  gsperrt: (n) => `Es gaht am ${n}. Dezember uf`,
+  leer: "Da chunnt no es Gschänk …",
+  tuerli: (n) => `Türli ${n}`,
+  datum: (n) => `${n}. Dezember ${CONFIG.jahr}`,
+  antwortHier: "Dini Antwort", pruefe: "Prüefe", tipp: "Tipp",
+  falsch: "Fascht! Probier s nomal.", noTipp: "Kein Tipp vorhande."
+};
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nl = (s) => esc(s).replace(/\n/g, "<br>");
+const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s.!?]/g, "");
+
+// ---- Datum in Perth (oder ?test=2026-12-15 zum Testen) ----
+function heute() {
+  const t = new URLSearchParams(location.search).get("test");
+  if (t) { const [y, m, d] = t.split("-").map(Number); return { y, m, d, test: true }; }
+  const p = {};
+  new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.zeitzone, year: "numeric", month: "numeric", day: "numeric" })
+    .formatToParts(new Date()).forEach((x) => { if (x.type !== "literal") p[x.type] = +x.value; });
+  return { y: p.year, m: p.month, d: p.day };
+}
+const H = heute();
+const frei = (n) => H.y > CONFIG.jahr || (H.y === CONFIG.jahr && (H.m > 12 || (H.m === 12 && H.d >= n)));
+
+// ---- Gemerkt, welche Türchen geöffnet wurden ----
+const KEY = H.test ? "adv-test" : "adv-almira";
+let seen = [];
+try { seen = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {} };
+
+// ---- Bausteine ----
+const miss = `onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'Foti fehlt: '+this.getAttribute('src')}))"`;
+const foto = (b) => `<figure class="polaroid" style="--r:${b.drehung ?? (Math.random() * 4 - 2).toFixed(1)}deg"><img src="${esc(b.src)}" alt="${esc(b.text)}" loading="lazy" ${miss}><figcaption>${esc(b.text)}</figcaption></figure>`;
+const R = {
+  text: (b) => `<p class="txt">${nl(b.text)}</p>`,
+  brief: (b) => `<div class="brief">${nl(b.text)}<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div></div>`,
+  foto,
+  galerie: (b) => `<div class="galerie">${(b.fotos || []).map(foto).join("")}</div>`,
+  video: (b) => `<video controls playsinline preload="metadata" ${b.poster ? `poster="${esc(b.poster)}"` : ""} src="${esc(b.src)}"></video>`,
+  audio: (b) => `<div class="audio"><p>${esc(b.text)}</p><audio controls preload="none" src="${esc(b.src)}"></audio></div>`,
+  gutschein: (b) => `<div class="gutschein"><h3>${esc(b.titel)}</h3><p>${nl(b.text)}</p><em>${esc(b.hinweis || "Ichlösbar, sobald mer üs wiedersehnd")}</em></div>`,
+  raetsel: (b) => `<div class="box"><p>${nl(b.frage)}</p><input placeholder="${T.antwortHier}" autocomplete="off"><div class="btns"><button data-act="check">${T.pruefe}</button>${b.tipp ? `<button class="alt" data-act="hint">${T.tipp}</button>` : ""}</div><p class="fb"></p></div>`,
+  aufgabe: (b) => `<div class="box"><p>${nl(b.text)}</p>${(b.schritte || []).map((s) => `<label class="step"><input type="checkbox"> ${esc(s)}</label>`).join("")}<p class="fb"></p></div>`,
+  aufdecken: (b) => `<div class="box"><button data-act="reveal">${esc(b.knopf || "Klick mich")}</button><p class="fb"></p></div>`
+};
+
+// ---- Modal ----
+let cur = null;
+function show(n, btn) {
+  cur = TUERCHEN[n] || { titel: T.tuerli(n), inhalt: [{ typ: "text", text: T.leer }] };
+  $("#mDatum").textContent = T.datum(n);
+  $("#mTitel").textContent = cur.titel || T.tuerli(n);
+  $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}">${(R[b.typ] || (() => ""))(b)}</section>`).join("");
+  $("#overlay").hidden = false;
+  document.body.classList.add("lock");
+  $("#overlay").scrollTop = 0;
+  if (!seen.includes(n)) { seen.push(n); save(); }
+  btn.classList.remove("opening"); update();
+}
+function close() {
+  document.querySelectorAll("#mBody audio,#mBody video").forEach((m) => m.pause());
+  $("#overlay").hidden = true; document.body.classList.remove("lock");
+}
+$("#close").onclick = close;
+$("#overlay").onclick = (e) => { if (e.target.id === "overlay") close(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+$("#mBody").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-act]"); if (!btn) return;
+  const w = btn.closest("[data-b]"), b = cur.inhalt[w.dataset.b], fb = $(".fb", w);
+  const a = btn.dataset.act;
+  if (a === "check") {
+    const ok = (b.antworten || []).some((x) => norm(x) === norm($("input", w).value));
+    fb.textContent = ok ? (b.loesung || "Richtig!") : T.falsch; fb.className = "fb " + (ok ? "ok" : "no");
+  } else if (a === "hint") { fb.textContent = b.tipp || T.noTipp; fb.className = "fb"; }
+  else if (a === "reveal") { fb.textContent = b.text; fb.className = "fb ok big"; btn.hidden = true; }
+});
+$("#mBody").addEventListener("change", (e) => {
+  const w = e.target.closest("[data-b]"), b = cur.inhalt[w.dataset.b];
+  if (b.typ !== "aufgabe") return;
+  const all = [...w.querySelectorAll("input")].every((i) => i.checked);
+  $(".fb", w).textContent = all ? (b.fertig || "Gschafft!") : ""; $(".fb", w).className = "fb ok";
+});
+
+// ---- Startseite ----
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
+
+function update() {
+  $("#progress").textContent = T.entdeckt(seen.length);
+  document.querySelectorAll(".door").forEach((b) => {
+    const n = +b.dataset.n;
+    b.classList.toggle("locked", !frei(n));
+    b.classList.toggle("ready", frei(n) && !seen.includes(n));
+    b.classList.toggle("seen", seen.includes(n));
+  });
+}
+
+function init() {
+  document.title = CONFIG.titel;
+  $("#titel").textContent = CONFIG.titel;
+  $("#untertitel").textContent = CONFIG.untertitel;
+  $("#gruss").innerHTML = nl(CONFIG.gruss);
+  $("#signatur").textContent = CONFIG.signatur;
+  const h = $("#heldFoto");
+  if (CONFIG.heldFoto) { h.src = CONFIG.heldFoto; h.onerror = () => h.remove(); } else h.remove();
+  const grid = $("#grid");
+  for (let n = 1; n <= 24; n++) {
+    const b = el("button", "door" + (n === 24 ? " finale" : ""), `<span class="face"><span class="num">${n}</span></span>`);
+    b.dataset.n = n;
+    b.setAttribute("aria-label", T.tuerli(n));
+    b.onclick = () => {
+      if (!frei(n)) { b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 500); return toast(T.gsperrt(n)); }
+      if (seen.includes(n)) return show(n, b);
+      b.classList.add("opening"); setTimeout(() => show(n, b), 550);
+    };
+    grid.appendChild(b);
+  }
+  update();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 18; i++) {
+      const s = el("i", "snow"); s.style.cssText = `left:${Math.random() * 100}%;--s:${2 + Math.random() * 4}px;animation-duration:${10 + Math.random() * 14}s;animation-delay:-${Math.random() * 20}s`;
+      document.body.appendChild(s);
+    }
+  }
+}
+init();

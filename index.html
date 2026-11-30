@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adventskalender für Almira</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1 id="titel"></h1>
+    <p class="sub" id="untertitel"></p>
+    <img id="heldFoto" class="held" alt="">
+    <p class="gruss" id="gruss"></p>
+  </header>
+  <p class="progress" id="progress" aria-live="polite"></p>
+  <section class="grid" id="grid" aria-label="24 Türchen"></section>
+  <footer class="signatur" id="signatur"></footer>
+</main>
+<div class="overlay" id="overlay" hidden>
+  <article class="paper" role="dialog" aria-modal="true" aria-labelledby="mTitel">
+    <button class="close" id="close" aria-label="Zuemache">&times;</button>
+    <p class="mDatum" id="mDatum"></p>
+    <h2 id="mTitel"></h2>
+    <div id="mBody"></div>
+  </article>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
