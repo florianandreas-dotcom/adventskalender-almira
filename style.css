@@ -183,8 +183,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bogen{padding:1.4rem 1.1rem 1.2rem;background:#fffaf0;border:1px solid rgba(184,147,74,.55);border-left:3px solid var(--wine);border-radius:4px;box-shadow:0 5px 16px rgba(80,55,30,.12)}
 .bogen .siegel-intro{margin-bottom:1.2rem}
 .bogen-item{text-align:left}
-.bogen.io .bogen-item{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
-.bogen.io .bogen-item.in{opacity:1;transform:none}
+.bogen.io .bogen-item,.zeit.io .zeit-item{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.bogen.io .bogen-item.in,.zeit.io .zeit-item.in{opacity:1;transform:none}
 .bogen-nr{display:block;color:var(--gold);font-family:var(--hand);font-size:2.2rem;line-height:1}
 .bogen-item h3{margin:.1rem 0 .3rem;color:var(--green);font-family:var(--hand);font-size:1.65rem;font-weight:400;line-height:1.2}
 .bogen-item p{margin:0;line-height:1.75;font-size:1.05rem}
@@ -193,3 +193,11 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .winter-date-icon,.winter-detail-icon{color:#31564a;display:flex;justify-content:center}
 .winter-date-icon svg{width:46px;height:46px}.winter-detail-icon svg{width:58px;height:58px}
 .winter-date-icon svg,.winter-detail-icon svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Zeitstrahl (Türchen 10) */
+.zeit .siegel-intro{margin-bottom:1.3rem}
+.zeit-line{position:relative;padding-left:30px}
+.zeit-line::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),rgba(184,147,74,.35))}
+.zeit-item{position:relative;margin-bottom:2.1rem}
+.zeit-item:last-child{margin-bottom:.4rem}
+.zeit-punkt{position:absolute;left:-27px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--wine);border:3px solid var(--cream);box-shadow:0 0 0 1.5px var(--gold)}
+.zeit-text{margin:.9rem .2rem 0;line-height:1.7;font-size:1.02rem}

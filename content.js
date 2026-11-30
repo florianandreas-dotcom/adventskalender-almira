@@ -22,6 +22,7 @@ const CONFIG = {
 //  {typ:"gutschein", titel:"...", text:"...", hinweis:"optional"}
 //  {typ:"raetsel",   frage:"...", antworten:["lösung1","lösung2"], tipp:"...", loesung:"Text bei richtiger Antwort"}
 //  {typ:"aufgabe",   text:"...", schritte:["...","..."], fertig:"Text, wenn alles erledigt"}
+//  {typ:"zeitstrahl", intro:"...", momente:[{src:"assets/photos/x.jpg", datum:"15. März", titel:"Ort", text:"..."}]}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -98,5 +99,16 @@ const TUERCHEN = {
         { frage: "Ich han dini Wohnig über de Bar mit ere Serie vergliche und gseit «Life goal». Mit welere?", antworten: ["How I Met Your Mother", "Friends", "The Office", "Gilmore Girls"], richtig: 0, feedback: "Richtig, Life goal ♥" }
       ], falsch: "Nöd ganz, probiers nomal.", fertig: "Alles richtig! Du hesch es guets Gedächtnis ♥" }
     ] },
+  10: { titel: "Euses Jahr in Bilder", inhalt: [
+    { typ: "zeitstrahl", intro: "Was für es Jahr, sovill isch passiert. es par gmeinsami Moment vo eus..", momente: [
+      { src: "assets/photos/tuerli10_1.jpg", datum: "15. März", titel: "Arosa Electronica", text: "Euses erste Hotelzimmer ellei – wer hätti denkt, dass mer am Schluss vom Jahr i 100 wiitere Zimmer zäme gschlafe hend." },
+      { src: "assets/photos/tuerli10_2.jpg", datum: "11. April", titel: "Erschts Date in Züri", text: "Euses erste und wohl beste Date in Zürii. Wow, was isch das für en Tag gsii mit soo vill Emotione." },
+      { src: "assets/photos/tuerli10_3.jpg", datum: "5. Juni", titel: "Wiedersehe in Australie", text: "Für dich flügi immer wieder um die ganzi Welt, wenns sie muess. Wahrschinlich isch das öpe de Tag gsii, woni gwüsst han, dass ich dich nüme los lahn." },
+      { src: "assets/photos/tuerli10_4.jpg", datum: "Juni", titel: "Irgendwo z Australie", text: "Het eus wohl beidne zeigt, wie guet mir als Team funktioniered und uf wie engem Ruum mir mitenand chöne lebe." },
+      { src: "assets/photos/tuerli10_5.jpg", datum: "9. September", titel: "Kuala Lumpur", text: "Und zack, sind die zwei Mönet uf Distanz verbii und mir sind wieder vereint. Und dasmal für richtig richtig langi Ziit. Wie toll!" },
+      { src: "assets/photos/tuerli10_6.jpg", datum: "15. Oktober", titel: "Nong Khiaw", text: "Mit dir chamer d Welt entdecke, und es macht soo unglaublich vill Spass. Was mir nöd alles gseh und erlebt hend." },
+      { src: "assets/photos/tuerli10_7.jpg", datum: "18. November", titel: "Bangkok Airport", text: "Irgendwie witzig, dass das euses letzte gmeinsame Bild vo dem Jahr isch. Chotzend und schissend eus am Flughafe verabschieded, bravo." }
+    ] }
+  ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };

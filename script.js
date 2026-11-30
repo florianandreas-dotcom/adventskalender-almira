@@ -69,6 +69,7 @@ const R = {
   </div>`,
   siegel: (b) => `<div class="siegel-list"><p class="siegel-intro">${esc(b.intro || "Es git so viel, was ich a dir liebe … ❤️")}</p><p class="siegel-count" aria-live="polite">0 vo ${b.punkte.length} entdeckt</p>${b.punkte.map((p, i) => `<article class="siegel-item"><button type="button" class="siegel-btn" data-act="siegel" aria-expanded="false"><span class="seal"><i>${i + 1}</i></span><span class="siegel-hint">Tippe zum Öffne</span></button><div class="siegel-card" hidden><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div></article>`).join("")}</div>`,
   briefbogen: (b) => `<div class="bogen"><p class="siegel-intro">${esc(b.intro || "Es git so viel, was ich a dir liebe … ❤️")}</p>${b.punkte.map((p, i) => `<div class="bogen-item"><span class="bogen-nr">${i + 1}</span><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div>${i < b.punkte.length - 1 ? '<div class="bogen-herz">♥\uFE0E</div>' : ""}`).join("")}${b.signatur ? `<div class="sig">${esc(b.signatur)}</div>` : ""}</div>`,
+  zeitstrahl: (b) => `<div class="zeit"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="zeit-line">${(b.momente || []).map((m, i) => `<article class="zeit-item"><span class="zeit-punkt"></span><figure class="polaroid" style="--r:${i % 2 ? 1.6 : -1.6}deg"><img src="${esc(m.src)}" alt="${esc(m.titel || m.datum)}" loading="lazy" ${miss}><figcaption>${esc(m.datum)}${m.titel ? " · " + esc(m.titel) : ""}</figcaption></figure><p class="zeit-text">${esc(m.text)}</p></article>`).join("")}</div></div>`,
   liebesliste: (b) => {
     const punkte = shuffle(b.punkte || []);
     return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
@@ -104,11 +105,11 @@ function show(n, btn) {
     if (boxes.length && boxes.every((c) => c.checked)) { $(".fb", w).textContent = b.fertig || "Gschafft!"; $(".fb", w).className = "fb ok"; }
   });
   $("#overlay").hidden = false;
-  const bg = $("#mBody .bogen");
+  const bg = $("#mBody .bogen, #mBody .zeit");
   if (bg && "IntersectionObserver" in window) {
     bg.classList.add("io");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: $("#overlay"), threshold: 0.15 });
-    bg.querySelectorAll(".bogen-item").forEach((x) => io.observe(x));
+    bg.querySelectorAll(".bogen-item, .zeit-item").forEach((x) => io.observe(x));
   }
   document.body.classList.add("lock");
   $("#close").focus();
