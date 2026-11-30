@@ -45,7 +45,8 @@ const R = {
   gutschein: (b) => `<div class="gutschein"><h3>${esc(b.titel)}</h3><p>${nl(b.text)}</p><em>${esc(b.hinweis || "Ichlösbar, sobald mer üs wiedersehnd")}</em>${b.abschluss ? `<p class="gutschein-abschluss">${nl(b.abschluss)}</p>` : ""}</div>`,
   raetsel: (b) => `<div class="box"><p>${nl(b.frage)}</p><input placeholder="${T.antwortHier}" autocomplete="off"><div class="btns"><button data-act="check">${T.pruefe}</button>${b.tipp ? `<button class="alt" data-act="hint">${T.tipp}</button>` : ""}</div><p class="fb"></p></div>`,
   aufgabe: (b) => `<div class="box"><p>${nl(b.text)}</p>${(b.schritte || []).map((s) => `<label class="step"><input type="checkbox"> ${esc(s)}</label>`).join("")}<p class="fb"></p></div>`,
-  aufdecken: (b) => `<div class="box"><button data-act="reveal">${esc(b.knopf || "Klick mich")}</button><p class="fb"></p></div>`
+  aufdecken: (b) => `<div class="box"><button data-act="reveal">${esc(b.knopf || "Klick mich")}</button><p class="fb"></p></div>`,
+  rangliste: (b) => `<div class="box rangliste"><p>${nl(b.frage)}</p><div class="ranking-list">${(b.orte || []).map((ort, i) => `<label class="ranking-row"><span class="ranking-ort">${esc(ort)}</span><select aria-label="Platz für ${esc(ort)}" data-ranking><option value="">Platz …</option>${[1,2,3,4].map(n => `<option value="${n}">${n}. Platz</option>`).join("")}</select></label>`).join("")}</div><button data-act="rank-check">Absende</button><p class="fb" aria-live="polite"></p></div>`
 };
 
 // ---- Modal ----
@@ -77,6 +78,17 @@ $("#mBody").addEventListener("click", (e) => {
   if (a === "check") {
     const ok = (b.antworten || []).some((x) => norm(x) === norm($("input", w).value));
     fb.textContent = ok ? (b.loesung || "Richtig!") : T.falsch; fb.className = "fb " + (ok ? "ok" : "no");
+  } else if (a === "rank-check") {
+    const rows = [...w.querySelectorAll("[data-ranking]")];
+    const values = rows.map((x) => x.value);
+    if (values.some((x) => !x) || new Set(values).size !== rows.length) {
+      fb.textContent = "Verteil alli vier Plätz je genau einisch."; fb.className = "fb no"; return;
+    }
+    const sorted = rows.map((x, i) => ({ ort: b.orte[i], platz: Number(x.value) })).sort((x, y) => x.platz - y.platz).map((x) => x.ort);
+    const ok = sorted.every((ort, i) => ort === b.reihenfolge[i]);
+    fb.textContent = ok ? b.loesung : T.falsch;
+    fb.className = "fb " + (ok ? "ok big" : "no");
+    if (ok) { rows.forEach((x) => x.disabled = true); btn.disabled = true; }
   } else if (a === "hint") { fb.textContent = b.tipp || T.noTipp; fb.className = "fb"; }
   else if (a === "reveal") { fb.textContent = b.text; fb.className = "fb ok big"; btn.hidden = true; }
 });

@@ -34,8 +34,11 @@ const TUERCHEN = {
       { typ: "foto", src: "assets/photos/tuerli2.jpg", text: "", verdeckt: true } ] },
   3: { titel: "Es Gschänk für spöter", inhalt: [
       { typ: "gutschein", titel: "En Znacht nach Wahl", text: "Du wählsch – ich choche.\n\nUnd demit de Guetschii öpis Bsunderigs isch, tue ich nöd nur choche (was ich ja wahrschinlich au suscht wür 😅), sondern kümmere mich au ums Ambiente und de Abwasch.", hinweis: "Ihlösbar für de nächsti Tag.", abschluss: "Gnüss din Tag, Love youu ❤️" } ] },
-  4: { titel: "Erinnerige", inhalt: [
-      { typ: "galerie", fotos: [{ src: "assets/photos/a.jpg", text: "A" }, { src: "assets/photos/b.jpg", text: "B" }] } ] },
+  4: { titel: "Wie guet kennsch mich?", inhalt: [
+      { typ: "rangliste", frage: "Schätz mal: A wellne 4 Ort isch Sex für mich am beschte gsi? Bring sie i die richtig Reihenfolg – vo Platz 1 bis 4.",
+        orte: ["Hostel in Kampot", "Whitsunday", "Nong Khiaw – Everest", "Züri – i de WG"],
+        reihenfolge: ["Nong Khiaw – Everest", "Whitsunday", "Züri – i de WG", "Hostel in Kampot"],
+        loesung: "Richtig, ergänzemer die Liste de Winter um es paar interessanti Ort? 🔥" } ] },
   5: { titel: "Ghör mi a", inhalt: [
       { typ: "audio", src: "assets/audio/beispiel.mp3", text: "Es paar Wort nur für dich" } ] },
   6: { titel: "Nikolaus", inhalt: [

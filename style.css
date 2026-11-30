@@ -74,3 +74,12 @@ input[type=text],.box input:not([type]){width:100%;padding:.7rem;font:inherit;fo
 .polaroid .tipp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:.5rem 1.1rem;font-family:var(--hand);font-size:1.6rem;color:#fff3c4;background:rgba(31,61,46,.75);border:1px solid var(--gold);border-radius:20px;white-space:nowrap;transition:opacity .5s}
 .polaroid.auf .tipp{opacity:0;pointer-events:none}
 .gutschein .gutschein-abschluss{margin:1rem 0 0;font-family:var(--hand);font-size:1.35rem;color:var(--wine)}
+
+/* Ranglisten-Quiz */
+.ranking-list{display:grid;gap:.55rem;margin:.9rem 0 1rem}
+.ranking-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.65rem .75rem;background:#fff;border:1px solid rgba(184,147,74,.65);border-radius:4px}
+.ranking-ort{font-weight:600}
+.ranking-row select{flex:0 0 124px;max-width:42%;padding:.55rem .4rem;font:inherit;border:1px solid var(--gold);border-radius:4px;background:#fffaf0;color:var(--ink)}
+.rangliste>button{width:100%}
+.rangliste button:disabled{opacity:.65;cursor:default}
+@media(max-width:380px){.ranking-row{align-items:flex-start;flex-direction:column}.ranking-row select{max-width:none;width:100%;flex-basis:auto}}
