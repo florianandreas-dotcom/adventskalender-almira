@@ -57,7 +57,10 @@ function countUp(root) {
     (function step(t) { const p = Math.min(1, (t - t0) / 1000); e.textContent = fmt(Math.round(n * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); })(t0);
   });
 }
+const mix = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
 const R = {
+  memory: (b) => `<div class="mem"><p class="siegel-intro">${esc(b.intro || "")}</p><p class="mem-count">${esc(b.zaehler || "Züg")}: <span>0</span></p><div class="mem-grid" style="--c:${(b.paare || []).length > 6 ? 4 : 3}">${mix((b.paare || []).flatMap((p, i) => [{ p, i }, { p, i }])).map((c) => `<button type="button" class="mem-card" data-act="mem-flip" data-pair="${c.i}" aria-label="Charte"><span class="mem-in"><span class="mem-back">✦\uFE0E</span><span class="mem-front"><img src="${esc(c.p.src)}" alt="${esc(c.p.name)}" loading="lazy" ${miss}></span></span></button>`).join("")}</div><p class="mem-cap" aria-live="polite"></p><p class="mem-win" hidden>${esc(b.schluss || "")}</p></div>`,
+  wegmarken: (b) => `<div class="weg"><p class="siegel-intro">${esc(b.titel || "")}</p>${(b.hinweise || []).map((h, i) => `<button type="button" class="weg-btn" data-act="weg" ${i ? "disabled" : ""}><span class="weg-mark"></span><span>${esc(b.knopf || "Wegmarkierig")} ${i + 1}</span></button><p class="weg-hint" hidden>${esc(h)}</p>`).join("")}<figure class="polaroid verdeckt weg-foto" style="--r:-1.5deg"><img src="${esc(b.src)}" alt="" loading="lazy" ${miss}><figcaption></figcaption></figure></div>`,
   text: (b) => `<p class="txt">${nl(b.text)}</p>`,
   brief: (b) => `<div class="brief">${nl(b.text)}${b.signatur === false ? "" : `<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div>`}</div>`,
   foto,
@@ -199,6 +202,25 @@ $("#mBody").addEventListener("click", (e) => {
         $(".love-finish", list).hidden = false;
       }
     }
+  } else if (a === "mem-flip") {
+    const g = btn.closest(".mem");
+    if (g._lock || btn.classList.contains("up")) return;
+    btn.classList.add("up");
+    const up = [...g.querySelectorAll(".mem-card.up:not(.done)")];
+    if (up.length === 2) {
+      g._lock = true; g._z = (g._z || 0) + 1; $(".mem-count span", g).textContent = g._z;
+      if (up[0].dataset.pair === up[1].dataset.pair) {
+        up.forEach((c) => c.classList.add("done"));
+        const p = b.paare[+up[0].dataset.pair];
+        $(".mem-cap", g).textContent = `${p.name} · ${p.ort}, ${p.datum}`;
+        g._lock = false;
+        if (g.querySelectorAll(".mem-card.done").length === g.querySelectorAll(".mem-card").length) $(".mem-win", g).hidden = false;
+      } else setTimeout(() => { up.forEach((c) => c.classList.remove("up")); g._lock = false; }, 900);
+    }
+  } else if (a === "weg") {
+    const wg = btn.closest(".weg"), bs = [...wg.querySelectorAll(".weg-btn")], i = bs.indexOf(btn);
+    btn.disabled = true; btn.classList.add("offen"); btn.nextElementSibling.hidden = false;
+    if (bs[i + 1]) bs[i + 1].disabled = false; else $(".weg-foto", wg).classList.add("auf");
   } else if (a === "award-next") {
     const list = btn.closest(".awards"), items = [...list.querySelectorAll(".award")];
     const i = items.findIndex((x) => x.hidden);

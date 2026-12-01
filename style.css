@@ -217,3 +217,30 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .award.gegen .award-icon svg{stroke:var(--green)}
 .award-next{display:block;width:100%;min-height:50px;margin-top:.4rem;padding:.8rem 1rem;border:0;border-radius:7px;background:var(--green);color:#fff;font:inherit;cursor:pointer}
 .awards-schluss{margin:1.2rem 0 0;font-family:var(--hand);font-size:1.6rem;color:var(--wine);animation:loveReveal .7s ease both}
+/* Tierli-Memory (Türchen 2) */
+.mem{text-align:center}
+.mem .siegel-intro{margin-bottom:.4rem}.mem .siegel-intro:empty{display:none}
+.mem{margin-top:.2rem}
+.mem-count{margin:0 0 .8rem;font-size:.85rem;letter-spacing:.06em;color:var(--green)}
+.mem-grid{display:grid;grid-template-columns:repeat(var(--c,3),1fr);gap:8px}
+.mem-card{position:relative;aspect-ratio:1;padding:0;border:0;background:none;perspective:700px;cursor:pointer}
+.mem-in{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s}
+.mem-card.up .mem-in{transform:rotateY(180deg)}
+.mem-back,.mem-front{position:absolute;inset:0;border-radius:8px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mem-back{display:grid;place-items:center;background:linear-gradient(145deg,var(--green2),var(--green));border:2px solid var(--gold);color:#f2d994;font-size:1.8rem}
+.mem-front{transform:rotateY(180deg);background:#fff;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mem-front img{width:100%;height:100%;object-fit:cover;display:block;border-radius:5px}
+.mem-card.done .mem-front{box-shadow:0 0 0 2px var(--gold),0 2px 8px rgba(0,0,0,.25)}
+.mem-cap{min-height:1.8em;margin:.9rem 0 0;font-family:var(--hand);font-size:1.5rem;color:var(--green)}
+.mem-win{margin:.4rem 0 0;font-family:var(--hand);font-size:1.7rem;color:var(--wine);animation:loveReveal .7s ease both}
+.mem-win[hidden]{display:none}
+/* Wegmarkierigen (Türchen 21) */
+.weg .siegel-intro{margin-bottom:.8rem}
+.weg-btn{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;margin-top:8px;padding:8px 14px;border:1px solid rgba(184,147,74,.6);border-radius:10px;background:#fffaf0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.weg-btn:disabled{opacity:.45;color:var(--ink)}
+.weg-btn.offen{opacity:1}
+.weg-mark{flex:0 0 46px;height:26px;border:1px solid #bbb;border-radius:3px;background:linear-gradient(#fff 0 33%,#d52b1e 33% 67%,#fff 67%)}
+.weg-hint{margin:.4rem .3rem .2rem;font-family:var(--hand);font-size:1.45rem;line-height:1.3;color:var(--wine);animation:loveReveal .5s ease both}
+.weg-hint[hidden]{display:none}
+.weg-foto{margin-top:1.1rem}
+.weg-foto img{display:block}

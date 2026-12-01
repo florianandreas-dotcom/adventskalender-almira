@@ -24,6 +24,8 @@ const CONFIG = {
 //  {typ:"aufgabe",   text:"...", schritte:["...","..."], fertig:"Text, wenn alles erledigt"}
 //  {typ:"zeitstrahl", intro:"...", momente:[{src:"assets/photos/x.jpg", datum:"15. März", titel:"Ort", text:"..."}]}
 //  {typ:"awards", intro:"...", knopf:"...", gewinnerin:"...", schluss:"...", awards:[{titel:"...", zahl:123, text:"...", gegen:true}]}
+//  {typ:"memory", intro:"...", zaehler:"Züg", schluss:"...", paare:[{src:"assets/photos/x.jpg", name:"...", ort:"...", datum:"..."}]}
+//  {typ:"wegmarken", titel:"...", knopf:"Wegmarkierig", src:"assets/photos/x.jpg", hinweise:["...","...","..."]}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -31,9 +33,19 @@ const TUERCHEN = {
   1: { titel: "Es ersts Hallo", inhalt: [
       { typ: "brief", signatur: "Wünsch dir en schöne Tag hüt, i love you", text: "Liebi Almira,\n\nHüt gaht s erste vo 24 Türli uf. Du wirsch die nächste 24 Täg jede Tag es Türli chöne öffne und dich überrasche lah, was sich dehinder verbirgt. Mir isch die Idee während de letzte Täg in Thailand cho, dir so öpis z mache. Und woni d Idee gha han, isch mir es paar Täg später bewusst worde, dass du wohl s gliche für mich am mache bisch 🙂 Etz hemmer also beidi öpis, womer jede Tag dörfed anenand denke.\n\nIch han eusi Bilder duregluegt, und das isch glaub s erste gmeinsame Video wo vo eus existiert. Unglaublich, was mit dem Aff sit dete erlebt hesch oder 😂" },
       { typ: "video", src: "assets/videos/tuerli1.MP4" } ] },
-  2: { titel: "Uf Abwege", inhalt: [
-      { typ: "brief", signatur: false, text: "Öpis, wo ich so toll a dir finde, isch dini Energie und din Entdecker-Drang. Ich liebs, mit dir uf Abwege z grate. Mir selber mach ich scho chli Gedanke, ob das no okay isch, was mer grad mached, oder ob s nöd vilicht gfährlich wird. Aber du bisch nöd z stoppe, bevor mer am Ziel sind. Es het ja schliesslich chlini Weg-Markierige, es mues ja scho zu irgend emne Ort füehre, oder?\n\nWeisch, um wele Ort sichs handlet?" },
-      { typ: "foto", src: "assets/photos/tuerli2.jpg", text: "", verdeckt: true } ] },
+  2: { titel: "Euses Tierli-Memory", inhalt: [
+    { typ: "brief", signatur: false, text: "Hello my Love, extra für de hüttig Tag han ich immer alli Tier fotografiert, wo mir zäme gseh hend. Bi jedem han ich dänkt: Das zeig ich dir mal. Findsch alli Päärli?" },
+    { typ: "memory", intro: "", zaehler: "Züg", schluss: "Alli Päärli gfunde, so wie mir zwei zäme ghöred. ♥", paare: [
+      { src: "assets/photos/tuerli2_1.jpg", name: "Wallaby", ort: "Cape Hillsborough", datum: "14. Juni" },
+      { src: "assets/photos/tuerli2_2.jpg", name: "Povel", ort: "Noosa River", datum: "26. Juni" },
+      { src: "assets/photos/tuerli2_3.jpg", name: "Kuh", ort: "Kambodscha", datum: "2. November" },
+      { src: "assets/photos/tuerli2_4.jpg", name: "Einsiedlerkrebs", ort: "Koh Kood", datum: "11. November" },
+      { src: "assets/photos/tuerli2_5.jpg", name: "Schildkröte", ort: "Koh Chang", datum: "16. November" },
+      { src: "assets/photos/tuerli2_6.jpg", name: "Riesefrosch", ort: "Kepayang Besar Cave", datum: "12. September" },
+      { src: "assets/photos/tuerli2_7.jpg", name: "Schnabeltier", ort: "Eungella", datum: "19. Juni" },
+      { src: "assets/photos/tuerli2_8.jpg", name: "Mekong Flussdelfine", ort: "Kratie", datum: "26. Oktober" }
+    ] }
+  ] },
   3: { titel: "Es Gschänk für spöter", inhalt: [
       { typ: "gutschein", titel: "En Znacht nach Wahl", text: "Du wählsch – ich choche.\n\nUnd demit de Guetschii öpis Bsunderigs isch, tue ich nöd nur choche (was ich ja wahrschinlich au suscht wür 😅), sondern kümmere mich au ums Ambiente und de Abwasch.", hinweis: "Ihlösbar für de nächsti Tag.", abschluss: "Gnüss din Tag, Love youu ❤️" } ] },
   4: { titel: "Wie guet kennsch mich?", inhalt: [
@@ -121,6 +133,14 @@ const TUERCHEN = {
       { titel: "Sorry-Meisterin", zahl: 97, text: "97 Mal „sorry“ vo dir, 32 vo mir. Meischtens für Spam, nie für öpis Schlimms." },
       { titel: "Wie-gahts-Weltmeisterin", zahl: 82, text: "82 Mal hesch du gfrägt, wie s mir gaht, 59 Mal ich dich. Ich han s immer gern ghört." },
       { titel: "Müedeste Maa vo de Schwiz", zahl: 315, gegen: true, gewinner: "Gwünner: Flo", text: "315 Nachrichte mit „schlaf“ vo mir, 176 vo dir. Ich ha mini Kategorie gfunde." }
+    ] }
+  ] },
+  21: { titel: "Uf Abwege", inhalt: [
+    { typ: "brief", signatur: false, text: "Öpis, wo ich so toll a dir finde, isch dini Energie und din Entdecker-Drang. Ich liebs, mit dir uf Abwege z grate. Mir selber mach ich scho chli Gedanke, ob das no okay isch, was mer grad mached, oder ob s nöd vilicht gfährlich wird. Aber du bisch nöd z stoppe, bevor mer am Ziel sind. Es het ja schliesslich chlini Weg-Markierige, es mues ja scho zu irgend emne Ort füehre, oder?\n\nWeisch, um wele Ort sichs handlet?" },
+    { typ: "wegmarken", titel: "Folg de Wegmarkierige …", knopf: "Wegmarkierig", src: "assets/photos/tuerli2.jpg", hinweise: [
+      "Es isch en Nationalpark, wo Regewald uf s Meer trifft.",
+      "Dört stönd bi Sunneufgang Wallabys am Strand.",
+      "Z Australie, öppe 50 Kilometer nördlich vo Mackay."
     ] }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
