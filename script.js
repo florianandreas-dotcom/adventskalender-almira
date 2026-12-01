@@ -43,9 +43,20 @@ const ICONS = {
   hamam: SV('<path d="M10 42V30a14 14 0 0 1 28 0v12M4 42h40M20 42v-6a4 4 0 0 1 8 0v6M18 12c-3-3 3-5 0-8M24 12c-3-3 3-5 0-8M30 12c-3-3 3-5 0-8"/>'),
   schneeschuh: SV('<g transform="rotate(22 24 24)"><ellipse cx="24" cy="24" rx="10" ry="19"/><path d="M16 14h16M14.5 19h19M14 24h20M14.5 29h19M16 34h16M24 5v38"/></g>'),
   eislauf: SV('<path d="M14 6h10v16l12 5c3 1 4 3 4 6v3H12zM8 42h34M17 36v6M33 36v6"/>'),
+  pokal: SV('<path d="M14 8h20v10a10 10 0 0 1-20 0zM14 12H8v3a6 6 0 0 0 6 6M34 12h6v3a6 6 0 0 1-6 6M24 28v8M16 40h16M19 36h10v4H19z"/>'),
+  mond: SV('<path d="M36 30A15 15 0 1 1 18 10a12 12 0 0 0 18 20z"/>'),
   sonnenaufgang: SV('<path d="M31 24a6 6 0 0 1 12 0M37 13v3M29 16l2 2M45 16l-2 2M4 42h40M4 42l14-18 9 11 5-6 12 13"/>')
 };
 const ico = (k) => ICONS[k] || esc(k);
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "’");
+function countUp(root) {
+  root.querySelectorAll("[data-n]").forEach((e) => {
+    const n = +e.dataset.n;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { e.textContent = fmt(n); return; }
+    const t0 = performance.now();
+    (function step(t) { const p = Math.min(1, (t - t0) / 1000); e.textContent = fmt(Math.round(n * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); })(t0);
+  });
+}
 const R = {
   text: (b) => `<p class="txt">${nl(b.text)}</p>`,
   brief: (b) => `<div class="brief">${nl(b.text)}${b.signatur === false ? "" : `<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div>`}</div>`,
@@ -70,6 +81,7 @@ const R = {
   siegel: (b) => `<div class="siegel-list"><p class="siegel-intro">${esc(b.intro || "Es git so viel, was ich a dir liebe … ❤️")}</p><p class="siegel-count" aria-live="polite">0 vo ${b.punkte.length} entdeckt</p>${b.punkte.map((p, i) => `<article class="siegel-item"><button type="button" class="siegel-btn" data-act="siegel" aria-expanded="false"><span class="seal"><i>${i + 1}</i></span><span class="siegel-hint">Tippe zum Öffne</span></button><div class="siegel-card" hidden><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div></article>`).join("")}</div>`,
   briefbogen: (b) => `<div class="bogen"><p class="siegel-intro">${esc(b.intro || "Es git so viel, was ich a dir liebe … ❤️")}</p>${b.punkte.map((p, i) => `<div class="bogen-item"><span class="bogen-nr">${i + 1}</span><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></div>${i < b.punkte.length - 1 ? '<div class="bogen-herz">♥\uFE0E</div>' : ""}`).join("")}${b.signatur ? `<div class="sig">${esc(b.signatur)}</div>` : ""}</div>`,
   zeitstrahl: (b) => `<div class="zeit"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="zeit-line">${(b.momente || []).map((m, i) => `<article class="zeit-item"><span class="zeit-punkt"></span><figure class="polaroid" style="--r:${i % 2 ? 1.6 : -1.6}deg"><img src="${esc(m.src)}" alt="${esc(m.titel || m.datum)}" loading="lazy" ${miss}><figcaption>${esc(m.datum)}${m.titel ? " · " + esc(m.titel) : ""}</figcaption></figure><p class="zeit-text">${esc(m.text)}</p></article>`).join("")}</div></div>`,
+  awards: (b) => `<div class="awards"><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.awards || []).map((a) => `<article class="award${a.gegen ? " gegen" : ""}" hidden>${a.gegen && b.gegenVor ? `<p class="award-vor">${esc(b.gegenVor)}</p>` : ""}<div class="award-icon">${ico(a.gegen ? "mond" : "pokal")}</div><h3>${esc(a.titel)}</h3><span class="award-zahl" data-n="${a.zahl}">0</span><p class="award-text">${esc(a.text)}</p><span class="award-gw">${esc(a.gegen ? (a.gewinner || "") : (b.gewinnerin || ""))}</span></article>`).join("")}<button type="button" class="award-next" data-act="award-next">${esc(b.knopf || "Nächsti Uszeichnig")}</button><p class="awards-schluss" hidden>${esc(b.schluss || "")}</p></div>`,
   liebesliste: (b) => {
     const punkte = shuffle(b.punkte || []);
     return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
@@ -186,6 +198,14 @@ $("#mBody").addEventListener("click", (e) => {
         btn.hidden = true;
         $(".love-finish", list).hidden = false;
       }
+    }
+  } else if (a === "award-next") {
+    const list = btn.closest(".awards"), items = [...list.querySelectorAll(".award")];
+    const i = items.findIndex((x) => x.hidden);
+    if (i >= 0) {
+      items[i].hidden = false; countUp(items[i]);
+      setTimeout(() => items[i].scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+      if (i === items.length - 1) { btn.hidden = true; $(".awards-schluss", list).hidden = false; }
     }
   } else if (a === "memo-play") {
     const audio = $("audio", w);

@@ -23,6 +23,7 @@ const CONFIG = {
 //  {typ:"raetsel",   frage:"...", antworten:["lösung1","lösung2"], tipp:"...", loesung:"Text bei richtiger Antwort"}
 //  {typ:"aufgabe",   text:"...", schritte:["...","..."], fertig:"Text, wenn alles erledigt"}
 //  {typ:"zeitstrahl", intro:"...", momente:[{src:"assets/photos/x.jpg", datum:"15. März", titel:"Ort", text:"..."}]}
+//  {typ:"awards", intro:"...", knopf:"...", gewinnerin:"...", schluss:"...", awards:[{titel:"...", zahl:123, text:"...", gegen:true}]}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -108,6 +109,18 @@ const TUERCHEN = {
       { src: "assets/photos/tuerli10_5.jpg", datum: "9. September", titel: "Kuala Lumpur", text: "Und zack, sind die zwei Mönet uf Distanz verbii und mir sind wieder vereint. Und dasmal für richtig richtig langi Ziit. Wie toll!" },
       { src: "assets/photos/tuerli10_6.jpg", datum: "15. Oktober", titel: "Nong Khiaw", text: "Mit dir chamer d Welt entdecke, und es macht soo unglaublich vill Spass. Was mir nöd alles gseh und erlebt hend." },
       { src: "assets/photos/tuerli10_7.jpg", datum: "18. November", titel: "Bangkok Airport", text: "Irgendwie witzig, dass das euses letzte gmeinsame Bild vo dem Jahr isch. Chotzend und schissend eus am Flughafe verabschieded, bravo." }
+    ] }
+  ] },
+  11: { titel: "Almira-Awards", inhalt: [
+    { typ: "awards", intro: "Es isch Ziit für d Priisverleihig. Alli Nominatione send uf Basis vo üsem Chat.", knopf: "Nächsti Uszeichnig",
+      gewinnerin: "Gwünnerin: Almira", gegenVor: "Und denn gits no en Gegepriis …",
+      schluss: "Das isch d Priisverleihig gsii. Merci, dass du mis Jahr so guet gmacht hesch.", awards: [
+      { titel: "Schriibmaschine vom Jahr", zahl: 9001, text: "9'001 Nachrichte hesch du gschickt, ich nume 7'205. Ich han nie e Chance gha." },
+      { titel: "Schatz-Weltrekord", zahl: 262, text: "262 Mal hesch du mich „Schatz“ gnännt, ich dich 155 Mal. Ich muess ufhole." },
+      { titel: "Träne-Preis", zahl: 70, text: "70 Mal 🥹 oder 😭 vo dir. Bi mir: 1. Ich han s Gfühl, mir hend da en Unterschied." },
+      { titel: "Sorry-Meisterin", zahl: 97, text: "97 Mal „sorry“ vo dir, 32 vo mir. Meischtens für Spam, nie für öpis Schlimms." },
+      { titel: "Wie-gahts-Weltmeisterin", zahl: 82, text: "82 Mal hesch du gfrägt, wie s mir gaht, 59 Mal ich dich. Ich han s immer gern ghört." },
+      { titel: "Müedeste Maa vo de Schwiz", zahl: 315, gegen: true, gewinner: "Gwünner: Flo", text: "315 Nachrichte mit „schlaf“ vo mir, 176 vo dir. Ich ha mini Kategorie gfunde." }
     ] }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }

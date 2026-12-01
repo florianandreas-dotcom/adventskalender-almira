@@ -201,3 +201,19 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .zeit-item:last-child{margin-bottom:.4rem}
 .zeit-punkt{position:absolute;left:-27px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--wine);border:3px solid var(--cream);box-shadow:0 0 0 1.5px var(--gold)}
 .zeit-text{margin:.9rem .2rem 0;line-height:1.7;font-size:1.02rem}
+/* Almira-Awards (Türchen 11) */
+.awards{text-align:center}
+.awards .siegel-intro{margin-bottom:1rem}
+.award{margin:0 0 14px;padding:22px 16px 20px;border:2px solid var(--gold);border-radius:12px;background:linear-gradient(160deg,#fffaf0,#f5e6c4);box-shadow:0 6px 18px rgba(120,80,20,.18);animation:loveReveal .7s ease both}
+.award[hidden],.awards-schluss[hidden]{display:none}
+.award-icon{display:flex;justify-content:center}
+.award-icon svg{width:54px;height:54px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.award h3{margin:.3rem 0 0;font-family:var(--hand);font-size:1.9rem;font-weight:400;color:var(--wine);line-height:1.15}
+.award-zahl{display:block;font-family:var(--hand);font-size:3.4rem;line-height:1.15;color:var(--green)}
+.award-text{margin:.3rem 0 .9rem;line-height:1.6}
+.award-gw{display:inline-block;padding:5px 14px;border:1px solid #b99a5b;border-radius:30px;color:#8b6b34;font-size:.76rem;letter-spacing:.12em;font-weight:800;transform:rotate(-2deg)}
+.award-vor{margin:0 0 .8rem;font-family:var(--hand);font-size:1.5rem;color:var(--wine)}
+.award.gegen{background:linear-gradient(160deg,#f1f5f2,#dbe6df);border-color:var(--green)}
+.award.gegen .award-icon svg{stroke:var(--green)}
+.award-next{display:block;width:100%;min-height:50px;margin-top:.4rem;padding:.8rem 1rem;border:0;border-radius:7px;background:var(--green);color:#fff;font:inherit;cursor:pointer}
+.awards-schluss{margin:1.2rem 0 0;font-family:var(--hand);font-size:1.6rem;color:var(--wine);animation:loveReveal .7s ease both}
