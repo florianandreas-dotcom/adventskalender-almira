@@ -28,6 +28,7 @@ const CONFIG = {
 //  {typ:"wegmarken", titel:"...", knopf:"Wegmarkierig", src:"assets/photos/x.jpg", hinweise:["...","...","..."]}
 //  {typ:"erinnerungen", intro:"...", knopf:"...", leer:"...", stempel:"BEWEISFOTO", orte:[{platz:1, ort:"...", foto:"assets/photos/x.jpg oder leer", text:"..."}]}
 //  {typ:"wunschliste", intro:"...", knopf:"...", danach:"...", orte:["...","..."]}
+//  (Türchen-Option reset:true = Türchen startet bei jedem Öffnen von vorne)
 //  (Türchen-Option look:"geheim" = dunkler Look mit Stempeln)
 //  {typ:"code", titel:"...", hinweis:"...", frage:"...", richtig:"...", antworten:["...","..."], falsch:"...", ok:"..."}  (sperrt den Rest des Türchens bis zur richtigen Antwort)
 //  {typ:"duoder", intro:"...", namen:["Flo","Almira"], weiter:"...", ende:"...", gleich:"...", nichtgleich:"...", legende:"...", auswertung:{titel:"...", listenTitel:"...", stufen:[{ab:13,text:"..."},{ab:0,text:"..."}]}, fragen:[{frage:"...", antwort:"Flo"}]}
@@ -53,7 +54,7 @@ const TUERCHEN = {
   ] },
   3: { titel: "Es Gschänk für spöter", inhalt: [
       { typ: "gutschein", titel: "En Znacht nach Wahl", text: "Du wählsch – ich choche.\n\nUnd demit de Guetschii öpis Bsunderigs isch, tue ich nöd nur choche (was ich ja wahrschinlich au suscht wür 😅), sondern kümmere mich au ums Ambiente und de Abwasch.", hinweis: "Ihlösbar für de nächsti Tag.", abschluss: "Gnüss din Tag, Love youu ❤️" } ] },
-  4: { titel: "Wie guet kennsch mich?", look: "geheim", inhalt: [
+  4: { titel: "Wie guet kennsch mich?", look: "geheim", reset: true, inhalt: [
     { typ: "code", titel: "Zugangscode", hinweis: "Nur für Almiras Auge. Beantworte d Frog, um s Türli z öffne.",
       frage: "Was han ich zu dir imene intime Moment mal gseit?", richtig: "Du dummi Sau",
       antworten: ["Du dummi Sau", "Ich han dich so unglaublich gern.", "Du bisch s Schönschte, wo mir passiert isch.", "Bliib bi mir, für immer."],
@@ -161,7 +162,7 @@ const TUERCHEN = {
       "Z Australie, öppe 50 Kilometer nördlich vo Mackay."
     ] }
   ] },
-  12: { titel: "Du oder ich?", inhalt: [
+  12: { titel: "Du oder ich?", reset: true, inhalt: [
     { typ: "duoder", intro: "Wer vo eus beidne isch eigentlich…? Ich han mini Antworte scho gä. Bisch du gliicher Meinig?",
       namen: ["Flo", "Almira"], weiter: "Wiiter", ende: "Zur Uswertig", gleich: "Gliichi Meinig ✓", nichtgleich: "Nöd ganz gliich ✗", legende: "♥ = mini Antwort",
       auswertung: { titel: "Dini Uswertig", listenTitel: "Da sind mir nöd gliicher Meinig:", stufen: [
@@ -175,7 +176,7 @@ const TUERCHEN = {
         { frage: "Wer isch schneller hungrig?", antwort: "Almira" },
         { frage: "Wer isch spontaner?", antwort: "Flo" },
         { frage: "Wer isch de besser Navigator?", antwort: "Flo" },
-        { frage: "Wer wird zerscht ungeduldig bim Warte?", antwort: "Almira" },
+        { frage: "Wer wird zerscht ungeduldig bim Warte?", antwort: "Flo" },
         { frage: "Wer cha besser choche?", antwort: "Flo" },
         { frage: "Wer lacht meh über sini eigene Witz?", antwort: "Flo" },
         { frage: "Wer isch de besser Fotograf?", antwort: "Almira" },

@@ -128,6 +128,7 @@ function show(n, btn) {
   $("#mTitel").textContent = cur.titel || T.tuerli(n);
   $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}"${b.typ === "code" ? ' class="code-sec"' : ""}>${(R[b.typ] || (() => H.test ? `<p class="missing">Unbekannte Baustein: ${esc(b.typ)}</p>` : ""))(b)}</section>`).join("");
   curN = n; lastBtn = btn;
+  if (cur.reset) { const st0 = loadA(); delete st0[n]; try { localStorage.setItem(AK, JSON.stringify(st0)); } catch (e) {} }
   const A = loadA()[n] || {};
   $("#overlay .paper").classList.toggle("geheim", cur.look === "geheim");
   const hasCode = cur.inhalt.some((x) => x.typ === "code");
