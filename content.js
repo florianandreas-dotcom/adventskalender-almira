@@ -32,6 +32,7 @@ const CONFIG = {
 //  (Türchen-Option look:"geheim" = dunkler Look mit Stempeln)
 //  {typ:"code", titel:"...", hinweis:"...", frage:"...", richtig:"...", antworten:["...","..."], falsch:"...", ok:"..."}  (sperrt den Rest des Türchens bis zur richtigen Antwort)
 //  {typ:"duoder", intro:"...", namen:["Flo","Almira"], weiter:"...", ende:"...", gleich:"...", nichtgleich:"...", legende:"...", auswertung:{titel:"...", listenTitel:"...", stufen:[{ab:13,text:"..."},{ab:0,text:"..."}]}, fragen:[{frage:"...", antwort:"Flo"}]}
+//  {typ:"schallplatte", src:"assets/audio/x.m4a", etikett:"Titel · Untertitel", knopf:"Abspile", pause:"Pause", schluss:"..."}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -187,6 +188,10 @@ const TUERCHEN = {
         { frage: "Wer lat meh Sache umeligge?", antwort: "Flo" },
         { frage: "Wer het zerscht «I love you» gseit?", antwort: "Almira" }
       ] }
+  ] },
+  13: { titel: "Es Lied für dich", inhalt: [
+    { typ: "schallplatte", src: "assets/audio/wonderwall.m4a", etikett: "Wonderwall · mit vill Liebi ufzeichnet", knopf: "Abspile", pause: "Pause",
+      schluss: "Du hesch gmeint das passt supper zu minere Stimm. immerno dere Meinig? 😄 Gnüss din Tag mini Liebi ❤️" }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };

@@ -103,6 +103,7 @@ const R = {
   },
   quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress">Frage 1 vo ${b.fragen.length}</div><h3 class="quiz-question">${esc(b.fragen[0].frage)}</h3><div class="quiz-answers">${shuffle(b.fragen[0].antworten.map((a, i) => ({ text: a, index: i }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("")}</div><p class="fb quiz-feedback" aria-live="polite"></p><button class="quiz-next" data-act="quiz-next" hidden>Witer</button><div class="quiz-complete" hidden></div></div>`,
   duoder: (b) => `<div class="duo"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="duo-box">${duoFrage(b, 0)}</div></div>`,
+  schallplatte: (b) => { const [t1, t2] = String(b.etikett || "").split(" · "); return `<div class="rec" data-knopf="${esc(b.knopf || "Abspile")}" data-pause="${esc(b.pause || "Pause")}"><div class="rec-disc"><div class="rec-label"><b>${esc(t1)}</b><span>${esc(t2 || "")}</span></div></div><audio preload="metadata" playsinline src="${esc(b.src)}"></audio><button type="button" class="rec-btn" data-act="rec-toggle">${esc(b.knopf || "Abspile")}</button><input class="rec-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><p class="rec-time">0:00</p><p class="rec-end" hidden>${nl(b.schluss || "")}</p></div>`; },
   code: (b) => `<div class="box codebox"><p class="code-kicker">${esc(b.titel || "Zugangscode")}</p><p class="code-hinweis">${esc(b.hinweis || "")}</p><p class="code-frage">${nl(b.frage)}</p><div class="code-opts">${mix(b.antworten || []).map((x) => `<button type="button" class="code-opt" data-act="code-pick">${esc(x)}</button>`).join("")}</div><p class="fb"></p></div>`,
   erinnerungen: (b) => `<div class="erin" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o, i) => `<article class="erin-item" hidden><figure class="polaroid" style="--r:${i % 2 ? 1.5 : -1.5}deg">${o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.ort)}" loading="lazy" ${miss}>` : `<div class="erin-leer">${esc(b.leer || "")}</div>`}<figcaption>Platz ${o.platz} · ${esc(o.ort)}</figcaption>${o.foto ? `<span class="erin-stempel">${esc(b.stempel || "")}</span>` : ""}</figure><p class="erin-text">${esc(o.text)}</p></article>`).join("")}<button type="button" class="erin-next" data-act="erin-next">${esc(b.knopf || "Nächschti Erinnerig")}</button></div>`,
   wunschliste: (b) => `<div class="box wunsch" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o) => `<label class="step"><input type="checkbox"> ${esc(o)}</label>`).join("")}<div class="btns"><button type="button" data-act="wunsch-ok">${esc(b.knopf || "Fertig")}</button></div><p class="fb"></p></div>`,
@@ -231,6 +232,9 @@ $("#mBody").addEventListener("click", (e) => {
         $(".love-finish", list).hidden = false;
       }
     }
+  } else if (a === "rec-toggle") {
+    const au = $("audio", w);
+    if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } else au.pause();
   } else if (a === "duo-pick") {
     const g = btn.closest(".duo"), box = btn.closest(".duo-box"); g._i = g._i || 0; g._a = g._a || [];
     const f = b.fragen[g._i], gleich = btn.dataset.n === f.antwort;
@@ -327,6 +331,20 @@ $("#mBody").addEventListener("click", (e) => {
     }
   } else if (a === "hint") { fb.textContent = b.tipp || T.noTipp; fb.className = "fb"; }
   else if (a === "reveal") { fb.textContent = b.text; fb.className = "fb ok big"; btn.hidden = true; }
+});
+const mmss = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+["timeupdate", "loadedmetadata", "play", "pause", "ended"].forEach((ev) => $("#mBody").addEventListener(ev, (e) => {
+  const au = e.target, r = au.closest && au.closest(".rec");
+  if (!r || au.tagName !== "AUDIO") return;
+  const an = !au.paused && !au.ended;
+  r.classList.toggle("spielt", an);
+  $(".rec-btn", r).textContent = an ? r.dataset.pause : r.dataset.knopf;
+  if (au.duration) { $(".rec-seek", r).value = String(Math.round(au.currentTime / au.duration * 1000)); $(".rec-time", r).textContent = `${mmss(au.currentTime)} / ${mmss(au.duration)}`; }
+  if (ev === "ended") $(".rec-end", r).hidden = false;
+}, true));
+$("#mBody").addEventListener("input", (e) => {
+  if (!e.target.matches(".rec-seek")) return;
+  const au = $("audio", e.target.closest(".rec")); if (au.duration) au.currentTime = (e.target.value / 1000) * au.duration;
 });
 $("#mBody").addEventListener("keydown", (e) => {
   if ((e.key === "Enter" || e.key === " ") && e.target.matches('[data-act="auf"]')) { e.preventDefault(); e.target.classList.add("auf"); }
