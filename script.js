@@ -54,6 +54,10 @@ function unlockErin(root, all) {
   e.hidden = false;
   if (all) { e.querySelectorAll(".erin-item").forEach((x) => { x.hidden = false; }); $(".erin-next", e).hidden = true; const w = $(".wunsch", root); if (w) w.hidden = false; }
 }
+function anrufEnde(r) {
+  r.classList.remove("im-gespraech"); r.classList.add("beendet");
+  $(".anruf-sub", r).textContent = r.dataset.text || ""; $(".anruf-schluss", r).hidden = false;
+}
 function countUp(root) {
   root.querySelectorAll("[data-n]").forEach((e) => {
     const n = +e.dataset.n;
@@ -104,6 +108,7 @@ const R = {
   quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress">Frage 1 vo ${b.fragen.length}</div><h3 class="quiz-question">${esc(b.fragen[0].frage)}</h3><div class="quiz-answers">${shuffle(b.fragen[0].antworten.map((a, i) => ({ text: a, index: i }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("")}</div><p class="fb quiz-feedback" aria-live="polite"></p><button class="quiz-next" data-act="quiz-next" hidden>Witer</button><div class="quiz-complete" hidden></div></div>`,
   duoder: (b) => `<div class="duo"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="duo-box">${duoFrage(b, 0)}</div></div>`,
   schallplatte: (b) => { const [t1, t2] = String(b.etikett || "").split(" · "); return `<div class="rec" data-knopf="${esc(b.knopf || "Abspile")}" data-pause="${esc(b.pause || "Pause")}"><div class="rec-disc"><div class="rec-label"><b>${esc(t1)}</b><span>${esc(t2 || "")}</span></div></div><audio preload="metadata" playsinline src="${esc(b.src)}"></audio><button type="button" class="rec-btn" data-act="rec-toggle">${esc(b.knopf || "Abspile")}</button><input class="rec-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><p class="rec-time">0:00</p><p class="rec-end" hidden>${nl(b.schluss || "")}</p></div>`; },
+  anruf: (b) => `<div class="anruf" data-text="${esc(b.text || "")}" data-sub="${esc(b.sub || "")}"><div class="anruf-screen"><div class="anruf-av">${esc(String(b.name || "F").charAt(0))}</div><p class="anruf-name">${esc(b.name || "")}</p><p class="anruf-sub">${esc(b.sub || "")}</p><div class="anruf-btns"><div><button type="button" class="anruf-btn rot" data-act="anruf-nein" aria-label="${esc(b.ablehnen || "Ablehnen")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span>${esc(b.ablehnen || "Ablehnen")}</span></div><div><button type="button" class="anruf-btn gruen" data-act="anruf-ja" aria-label="${esc(b.knopf || "Annehmen")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span>${esc(b.knopf || "Annehmen")}</span></div></div></div><audio preload="auto" playsinline src="${esc(b.src)}"></audio><p class="anruf-schluss" hidden>${esc(b.abschluss || "")}</p></div>`,
   code: (b) => `<div class="box codebox"><p class="code-kicker">${esc(b.titel || "Zugangscode")}</p><p class="code-hinweis">${esc(b.hinweis || "")}</p><p class="code-frage">${nl(b.frage)}</p><div class="code-opts">${mix(b.antworten || []).map((x) => `<button type="button" class="code-opt" data-act="code-pick">${esc(x)}</button>`).join("")}</div><p class="fb"></p></div>`,
   erinnerungen: (b) => `<div class="erin" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o, i) => `<article class="erin-item" hidden><figure class="polaroid" style="--r:${i % 2 ? 1.5 : -1.5}deg">${o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.ort)}" loading="lazy" ${miss}>` : `<div class="erin-leer">${esc(b.leer || "")}</div>`}<figcaption>Platz ${o.platz} · ${esc(o.ort)}</figcaption>${o.foto ? `<span class="erin-stempel">${esc(b.stempel || "")}</span>` : ""}</figure><p class="erin-text">${esc(o.text)}</p></article>`).join("")}<button type="button" class="erin-next" data-act="erin-next">${esc(b.knopf || "Nächschti Erinnerig")}</button></div>`,
   wunschliste: (b) => `<div class="box wunsch" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o) => `<label class="step"><input type="checkbox"> ${esc(o)}</label>`).join("")}<div class="btns"><button type="button" data-act="wunsch-ok">${esc(b.knopf || "Fertig")}</button></div><p class="fb"></p></div>`,
@@ -232,6 +237,15 @@ $("#mBody").addEventListener("click", (e) => {
         $(".love-finish", list).hidden = false;
       }
     }
+  } else if (a === "anruf-ja") {
+    const r = btn.closest(".anruf"), au = $("audio", r);
+    r.classList.add("im-gespraech"); $(".anruf-sub", r).textContent = "0:00";
+    const p = au.play();
+    if (p && p.catch) p.catch(() => { r.classList.remove("im-gespraech"); $(".anruf-sub", r).textContent = r.dataset.sub; });
+  } else if (a === "anruf-nein") {
+    const r = btn.closest(".anruf");
+    if (r.classList.contains("im-gespraech")) { $("audio", r).pause(); anrufEnde(r); }
+    else { btn.classList.add("shake"); setTimeout(() => btn.classList.remove("shake"), 400); }
   } else if (a === "rec-toggle") {
     const au = $("audio", w);
     if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } else au.pause();
@@ -346,6 +360,12 @@ $("#mBody").addEventListener("input", (e) => {
   if (!e.target.matches(".rec-seek")) return;
   const au = $("audio", e.target.closest(".rec")); if (au.duration) au.currentTime = (e.target.value / 1000) * au.duration;
 });
+["timeupdate", "ended"].forEach((ev) => $("#mBody").addEventListener(ev, (e) => {
+  const au = e.target, r = au.closest && au.closest(".anruf");
+  if (!r || au.tagName !== "AUDIO") return;
+  if (ev === "timeupdate" && r.classList.contains("im-gespraech")) $(".anruf-sub", r).textContent = mmss(au.currentTime);
+  if (ev === "ended") anrufEnde(r);
+}, true));
 $("#mBody").addEventListener("keydown", (e) => {
   if ((e.key === "Enter" || e.key === " ") && e.target.matches('[data-act="auf"]')) { e.preventDefault(); e.target.classList.add("auf"); }
 });

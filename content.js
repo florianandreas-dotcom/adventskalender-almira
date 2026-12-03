@@ -33,6 +33,7 @@ const CONFIG = {
 //  {typ:"code", titel:"...", hinweis:"...", frage:"...", richtig:"...", antworten:["...","..."], falsch:"...", ok:"..."}  (sperrt den Rest des Türchens bis zur richtigen Antwort)
 //  {typ:"duoder", intro:"...", namen:["Flo","Almira"], weiter:"...", ende:"...", gleich:"...", nichtgleich:"...", legende:"...", auswertung:{titel:"...", listenTitel:"...", stufen:[{ab:13,text:"..."},{ab:0,text:"..."}]}, fragen:[{frage:"...", antwort:"Flo"}]}
 //  {typ:"schallplatte", src:"assets/audio/x.m4a", etikett:"Titel · Untertitel", knopf:"Abspile", pause:"Pause", schluss:"..."}
+//  {typ:"anruf", src:"assets/audio/x.m4a", name:"Flo", sub:"mobile", knopf:"Annehmen", ablehnen:"Ablehnen", text:"Zeile nach dem Anruf", abschluss:"..."}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -74,11 +75,8 @@ const TUERCHEN = {
       orte: ["Irgendwo zmitzt im Schnee", "Cinema Top Bar", "Salon Rouge", "I de Sauna", "Im Zauberwald", "Irgendwo inere Berghütte"] }
   ] },
   5: { titel: "Für dich ❤️", inhalt: [
-      { typ: "memo", src: "assets/audio/Hauptstrasse.m4a",
-        titel: "Für dich ❤️",
-        text: "Es git Sache womer lieber seit als schribt.",
-        knopf: "Memo abspiele",
-        abschluss: "Gnüss din hütige Tag ❤️" } ] },
+    { typ: "anruf", src: "assets/audio/Hauptstrasse.m4a", name: "Florian Stoller Cinema", sub: "mobile", knopf: "Annehmen", ablehnen: "Ablehnen",
+      text: "Es git Sache womer lieber seit als schribt.", abschluss: "Gnüss din hütige Tag ❤️" } ] },
   6: { titel: "Christmas Challenge 🎄", inhalt: [
       { typ: "aufgabe", text: "Hüt hesch 3 chliini Missione z'erledige! 🎅\nJedi erledigti Mission dörfsch abhake 😘", schritte: [
         "Find Santa! 🎅 Suech en Wiehnachtsmaa und mach es Föteli mit ihm. Bonus, wenn er extra für dich posiert! 😁 📸 Föteli als Bewis a mich schicke.",

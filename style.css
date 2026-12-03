@@ -312,3 +312,22 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .rec-time{margin:.2rem 0 0;font-size:.85rem;color:#8b6b34}
 .rec-end{margin:1.2rem .2rem 0;font-family:var(--hand);font-size:1.5rem;line-height:1.3;color:var(--wine);animation:loveReveal .7s ease both}
 .rec-end[hidden]{display:none}
+/* Anruf (Türchen 5) */
+.anruf-screen{display:flex;flex-direction:column;align-items:center;min-height:440px;padding:2.4rem 1rem 1.7rem;border-radius:26px;background:linear-gradient(170deg,#24493a,#0e1d16);color:#f6eddc;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.anruf-av{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:linear-gradient(145deg,#c9a85c,#8b6b34);font-family:var(--hand);font-size:3rem;color:#fff}
+.anruf-name{margin:.9rem 0 0;padding:0 .4rem;text-align:center;font-size:1.75rem;font-weight:500;line-height:1.2}
+.anruf-sub{margin:.25rem 0 0;min-height:1.4em;padding:0 .6rem;text-align:center;font-size:1.05rem;line-height:1.35;color:#cdd8d0}
+.anruf-btns{display:flex;justify-content:space-around;width:100%;margin-top:auto;padding-top:2.4rem}
+.anruf-btns>div{display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.85rem}
+.anruf-btn{display:grid;place-items:center;width:68px;height:68px;border:0;border-radius:50%;color:#fff;cursor:pointer}
+.anruf-btn svg{width:30px;height:30px}
+.anruf-btn.rot{background:#ff453a}.anruf-btn.rot svg{transform:rotate(135deg)}
+.anruf-btn.gruen{background:#30d158;animation:anrufpuls 1.4s ease-out infinite}
+@keyframes anrufpuls{0%{box-shadow:0 0 0 0 rgba(48,209,88,.6)}100%{box-shadow:0 0 0 22px rgba(48,209,88,0)}}
+.anruf-btn.shake{animation:shake .4s}
+.anruf.im-gespraech .anruf-btns{justify-content:center}
+.anruf.im-gespraech .anruf-btns>div:last-child,.anruf.im-gespraech .anruf-btns>div:first-child span{display:none}
+.anruf.beendet .anruf-btns{display:none}
+.anruf.beendet .anruf-screen{min-height:0;padding-bottom:2.2rem}
+.anruf-schluss{margin:1.3rem 0 0;text-align:center;font-family:var(--hand);font-size:1.6rem;line-height:1.3;color:var(--wine);animation:loveReveal .7s ease both}
+.anruf-schluss[hidden]{display:none}
