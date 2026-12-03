@@ -30,6 +30,7 @@ const CONFIG = {
 //  {typ:"wunschliste", intro:"...", knopf:"...", danach:"...", orte:["...","..."]}
 //  (Türchen-Option look:"geheim" = dunkler Look mit Stempeln)
 //  {typ:"code", titel:"...", hinweis:"...", frage:"...", richtig:"...", antworten:["...","..."], falsch:"...", ok:"..."}  (sperrt den Rest des Türchens bis zur richtigen Antwort)
+//  {typ:"duoder", intro:"...", namen:["Flo","Almira"], weiter:"...", ende:"...", gleich:"...", nichtgleich:"...", legende:"...", auswertung:{titel:"...", listenTitel:"...", stufen:[{ab:13,text:"..."},{ab:0,text:"..."}]}, fragen:[{frage:"...", antwort:"Flo"}]}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -159,6 +160,32 @@ const TUERCHEN = {
       "Dört stönd bi Sunneufgang Wallabys am Strand.",
       "Z Australie, öppe 50 Kilometer nördlich vo Mackay."
     ] }
+  ] },
+  12: { titel: "Du oder ich?", inhalt: [
+    { typ: "duoder", intro: "Wer vo eus beidne isch eigentlich…? Ich han mini Antworte scho gä. Bisch du gliicher Meinig?",
+      namen: ["Flo", "Almira"], weiter: "Wiiter", ende: "Zur Uswertig", gleich: "Gliichi Meinig ✓", nichtgleich: "Nöd ganz gliich ✗", legende: "♥ = mini Antwort",
+      auswertung: { titel: "Dini Uswertig", listenTitel: "Da sind mir nöd gliicher Meinig:", stufen: [
+        { ab: 13, text: "Wahnsinn, mir ticked fast gliich. ♥" },
+        { ab: 9, text: "Mir kenned eus guet, und de Rest isch Spass" },
+        { ab: 5, text: "Mir hend no ordentlich z entdecke anenand. Zum Glück bliibt gnueg Ziit." },
+        { ab: 0, text: "Mir send wohl zwei ganz unterschiedlichi Mänsche, drum passed mir so guet zäme." } ] },
+      fragen: [
+        { frage: "Wer isch am Morge meh de Morgemuffel?", antwort: "Flo" },
+        { frage: "Wer verlüürt öfter s Handy oder d Schlüssel?", antwort: "Almira" },
+        { frage: "Wer isch schneller hungrig?", antwort: "Almira" },
+        { frage: "Wer isch spontaner?", antwort: "Flo" },
+        { frage: "Wer isch de besser Navigator?", antwort: "Flo" },
+        { frage: "Wer wird zerscht ungeduldig bim Warte?", antwort: "Almira" },
+        { frage: "Wer cha besser choche?", antwort: "Flo" },
+        { frage: "Wer lacht meh über sini eigene Witz?", antwort: "Flo" },
+        { frage: "Wer isch de besser Fotograf?", antwort: "Almira" },
+        { frage: "Wer packt de Rucksack besser?", antwort: "Flo" },
+        { frage: "Wer schlaft schneller ii?", antwort: "Flo" },
+        { frage: "Wer chan nöd gnueg Sex becho?", antwort: "Almira" },
+        { frage: "Wer wött jedes Tier streichle, wo mir träffed?", antwort: "Flo" },
+        { frage: "Wer lat meh Sache umeligge?", antwort: "Flo" },
+        { frage: "Wer het zerscht «I love you» gseit?", antwort: "Almira" }
+      ] }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };

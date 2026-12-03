@@ -63,6 +63,13 @@ function countUp(root) {
   });
 }
 const mix = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+const duoFrage = (b, i) => `<p class="duo-z">Frag ${i + 1} vo ${b.fragen.length}</p><p class="duo-f">${esc(b.fragen[i].frage)}</p><div class="duo-opts">${b.namen.map((n) => `<button type="button" class="duo-opt" data-act="duo-pick" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div><p class="duo-res" aria-live="polite"></p><p class="duo-leg" hidden>${esc(b.legende || "")}</p><button type="button" class="duo-next" data-act="duo-next" hidden>${esc(i === b.fragen.length - 1 ? (b.ende || "Zur Uswertig") : (b.weiter || "Wiiter"))}</button>`;
+const duoAuswertung = (b, antw) => {
+  const n = b.fragen.length, g = b.fragen.filter((f, i) => antw[i] === f.antwort).length;
+  const st = [...b.auswertung.stufen].sort((x, y) => y.ab - x.ab).find((x) => g >= x.ab);
+  const diff = b.fragen.map((f, i) => ({ f, a: antw[i] })).filter((x) => x.a !== x.f.antwort);
+  return `<p class="duo-ueb">${esc(b.auswertung.titel)}</p><p class="duo-zahl">${g} <small>vo ${n} gliich</small></p><p class="duo-txt">${esc(st ? st.text : "")}</p>${diff.length ? `<p class="duo-lt">${esc(b.auswertung.listenTitel)}</p><ul class="duo-liste">${diff.map((x) => `<li>${esc(x.f.frage)}<b>${esc(b.namen[0])}: ${esc(x.f.antwort)} · Du: ${esc(x.a)}</b></li>`).join("")}</ul>` : ""}`;
+};
 const R = {
   memory: (b) => `<div class="mem"><p class="siegel-intro">${esc(b.intro || "")}</p><p class="mem-count">${esc(b.zaehler || "Züg")}: <span>0</span></p><div class="mem-grid" style="--c:${(b.paare || []).length > 6 ? 4 : 3}">${mix((b.paare || []).flatMap((p, i) => [{ p, i }, { p, i }])).map((c) => `<button type="button" class="mem-card" data-act="mem-flip" data-pair="${c.i}" aria-label="Charte"><span class="mem-in"><span class="mem-back">✦\uFE0E</span><span class="mem-front"><img src="${esc(c.p.src)}" alt="${esc(c.p.name)}" loading="lazy" ${miss}></span></span></button>`).join("")}</div><p class="mem-cap" aria-live="polite"></p><p class="mem-win" hidden>${esc(b.schluss || "")}</p></div>`,
   wegmarken: (b) => `<div class="weg"><p class="siegel-intro">${esc(b.titel || "")}</p>${(b.hinweise || []).map((h, i) => `<button type="button" class="weg-btn" data-act="weg" ${i ? "disabled" : ""}><span class="weg-mark"></span><span>${esc(b.knopf || "Wegmarkierig")} ${i + 1}</span></button><p class="weg-hint" hidden>${esc(h)}</p>`).join("")}<figure class="polaroid verdeckt weg-foto" style="--r:-1.5deg"><img src="${esc(b.src)}" alt="" loading="lazy" ${miss}><figcaption></figcaption></figure></div>`,
@@ -95,6 +102,7 @@ const R = {
     return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
   },
   quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress">Frage 1 vo ${b.fragen.length}</div><h3 class="quiz-question">${esc(b.fragen[0].frage)}</h3><div class="quiz-answers">${shuffle(b.fragen[0].antworten.map((a, i) => ({ text: a, index: i }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("")}</div><p class="fb quiz-feedback" aria-live="polite"></p><button class="quiz-next" data-act="quiz-next" hidden>Witer</button><div class="quiz-complete" hidden></div></div>`,
+  duoder: (b) => `<div class="duo"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="duo-box">${duoFrage(b, 0)}</div></div>`,
   code: (b) => `<div class="box codebox"><p class="code-kicker">${esc(b.titel || "Zugangscode")}</p><p class="code-hinweis">${esc(b.hinweis || "")}</p><p class="code-frage">${nl(b.frage)}</p><div class="code-opts">${mix(b.antworten || []).map((x) => `<button type="button" class="code-opt" data-act="code-pick">${esc(x)}</button>`).join("")}</div><p class="fb"></p></div>`,
   erinnerungen: (b) => `<div class="erin" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o, i) => `<article class="erin-item" hidden><figure class="polaroid" style="--r:${i % 2 ? 1.5 : -1.5}deg">${o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.ort)}" loading="lazy" ${miss}>` : `<div class="erin-leer">${esc(b.leer || "")}</div>`}<figcaption>Platz ${o.platz} · ${esc(o.ort)}</figcaption>${o.foto ? `<span class="erin-stempel">${esc(b.stempel || "")}</span>` : ""}</figure><p class="erin-text">${esc(o.text)}</p></article>`).join("")}<button type="button" class="erin-next" data-act="erin-next">${esc(b.knopf || "Nächschti Erinnerig")}</button></div>`,
   wunschliste: (b) => `<div class="box wunsch" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o) => `<label class="step"><input type="checkbox"> ${esc(o)}</label>`).join("")}<div class="btns"><button type="button" data-act="wunsch-ok">${esc(b.knopf || "Fertig")}</button></div><p class="fb"></p></div>`,
@@ -125,6 +133,8 @@ function show(n, btn) {
   const hasCode = cur.inhalt.some((x) => x.typ === "code");
   $("#mBody").classList.toggle("gesperrt", hasCode && !A.code);
   if (hasCode && A.code) $("#mBody .code-sec").classList.add("fertig");
+  const dg = $("#mBody .duo"), db = cur.inhalt.find((x) => x.typ === "duoder");
+  if (dg && db && A.duo) { dg._a = A.duo; dg._i = db.fragen.length; $(".duo-box", dg).innerHTML = duoAuswertung(db, A.duo); }
   if (A.geloest) {
     unlockErin($("#mBody"), true);
     const rb = $("#mBody .rangliste .fb"), rl = cur.inhalt.find((x) => x.typ === "rangliste");
@@ -219,6 +229,21 @@ $("#mBody").addEventListener("click", (e) => {
         btn.hidden = true;
         $(".love-finish", list).hidden = false;
       }
+    }
+  } else if (a === "duo-pick") {
+    const g = btn.closest(".duo"), box = btn.closest(".duo-box"); g._i = g._i || 0; g._a = g._a || [];
+    const f = b.fragen[g._i], gleich = btn.dataset.n === f.antwort;
+    g._a[g._i] = btn.dataset.n;
+    box.querySelectorAll(".duo-opt").forEach((x) => { x.disabled = true; if (x.dataset.n === f.antwort) x.classList.add("flo"); if (x === btn) x.classList.add("gewaehlt"); });
+    const rs = $(".duo-res", box); rs.textContent = gleich ? b.gleich : b.nichtgleich; rs.className = "duo-res" + (gleich ? "" : " no");
+    $(".duo-leg", box).hidden = false; $(".duo-next", box).hidden = false;
+  } else if (a === "duo-next") {
+    const g = btn.closest(".duo"), box = $(".duo-box", g); g._i = (g._i || 0) + 1;
+    if (g._i < b.fragen.length) box.innerHTML = duoFrage(b, g._i);
+    else {
+      box.innerHTML = duoAuswertung(b, g._a);
+      const st = loadA(); st[curN] = st[curN] || {}; st[curN].duo = g._a;
+      try { localStorage.setItem(AK, JSON.stringify(st)); } catch (err) {}
     }
   } else if (a === "code-pick") {
     if (btn.textContent === b.richtig) {

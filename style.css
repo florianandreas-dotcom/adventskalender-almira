@@ -273,3 +273,27 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .geheim .box .code-opt{min-height:52px;padding:.7rem 1rem;border:1px solid rgba(217,181,101,.6);border-radius:8px;background:rgba(255,250,240,.1);color:#f3e6d0;text-align:center}
 .geheim .box .code-opt:disabled{opacity:.6}
 .code-opt.shake{animation:shake .4s}
+/* Du oder ich? (Türchen 12) */
+.duo{text-align:center}
+.duo .siegel-intro{margin-bottom:1rem}
+.duo-box{padding:1.1rem 1rem;background:#fffaf0;border:1px solid rgba(184,147,74,.6);border-radius:10px}
+.duo-z{margin:0 0 .5rem;font-size:.8rem;letter-spacing:.1em;color:#8b6b34}
+.duo-f{margin:0 0 1.1rem;font-family:var(--hand);font-size:1.8rem;line-height:1.2;color:var(--green)}
+.duo-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-opt{position:relative;min-height:64px;padding:.7rem;border:2px solid var(--gold);border-radius:10px;background:#fff;color:var(--green);font:inherit;font-size:1.15rem;cursor:pointer}
+.duo-opt:disabled{opacity:1;color:var(--green);cursor:default}
+.duo-opt.gewaehlt{background:var(--green);border-color:var(--green);color:#fff}
+.duo-opt.flo::after{content:"\2665\FE0E";position:absolute;top:-10px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff;font-size:.85rem;line-height:26px}
+.duo-res{min-height:1.5em;margin:1rem 0 0;font-weight:700;color:var(--green)}
+.duo-res.no{color:var(--wine)}
+.duo-leg{margin:.2rem 0 0;font-size:.8rem;color:#8b6b34}
+.duo-leg[hidden],.duo-next[hidden]{display:none}
+.duo-next{display:block;width:100%;min-height:50px;margin-top:.9rem;padding:.8rem 1rem;border:0;border-radius:7px;background:var(--green);color:#fff;font:inherit;cursor:pointer}
+.duo-ueb{margin:0;font-size:.78rem;letter-spacing:.2em;font-weight:800;color:#8b6b34;text-transform:uppercase}
+.duo-zahl{margin:.2rem 0 0;font-family:var(--hand);font-size:4rem;line-height:1.1;color:var(--wine)}
+.duo-zahl small{font-size:1.4rem;color:var(--green)}
+.duo-txt{margin:.4rem 0 1rem;font-family:var(--hand);font-size:1.6rem;line-height:1.25;color:var(--green)}
+.duo-lt{margin:1rem 0 .4rem;font-weight:700;color:var(--wine)}
+.duo-liste{margin:0;padding:0;list-style:none;text-align:left}
+.duo-liste li{padding:.55rem 0;border-top:1px solid rgba(184,147,74,.4);font-size:.95rem}
+.duo-liste li b{display:block;margin-top:.15rem;font-weight:600;color:var(--green)}
