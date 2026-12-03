@@ -244,3 +244,32 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .weg-hint[hidden]{display:none}
 .weg-foto{margin-top:1.1rem}
 .weg-foto img{display:block}
+/* Türchen 4: geheimer Look, Erinnerungen, Wunschliste */
+.paper.geheim{background:linear-gradient(160deg,#4a1824,#2c0e16);color:#f3e6d0;border-color:var(--gold)}
+.geheim h2{color:#f2d994}.geheim .mDatum{color:#d9b565}.geheim .close{color:#f2d994}
+.geheim h2::before{content:"NUR FÜR ALMIRAS AUGE";display:block;margin-bottom:.45rem;font:700 .66rem/1 system-ui,sans-serif;letter-spacing:.24em;color:#d9b565}
+.geheim h2::after{content:"STRENG VERTRAULICH";display:block;width:max-content;margin:.7rem auto 0;padding:6px 10px;border:2px solid #d4566a;border-radius:4px;transform:rotate(-3deg);font:800 .7rem/1 system-ui,sans-serif;letter-spacing:.18em;color:#e8808f}
+.geheim .box{background:rgba(255,250,240,.07);border-color:rgba(217,181,101,.5);color:#f3e6d0}
+.geheim .ranking-row{background:rgba(255,250,240,.1);border-color:rgba(217,181,101,.5)}
+.geheim .ranking-ort,.geheim .step,.geheim .erin-text{color:#f3e6d0}
+.geheim .box button{background:#9b2c3f}
+.geheim .fb.ok{color:#f2d994}.geheim .fb.no{color:#ff9aa6}
+.geheim .siegel-intro{color:#f2d994}
+.erin[hidden],.erin-item[hidden],.wunsch[hidden]{display:none}
+.erin-item{margin:0 0 1.5rem;text-align:center;animation:loveReveal .7s ease both}
+.erin-item .polaroid{margin:0 auto;max-width:300px}
+.erin-leer{display:grid;place-items:center;aspect-ratio:1;padding:1rem;border:2px dashed var(--gold);background:rgba(0,0,0,.05);font-family:var(--hand);font-size:1.5rem;color:#8b6b34}
+.erin-stempel{position:absolute;right:-6px;top:18px;padding:4px 8px;border:2px solid #c8485a;border-radius:3px;transform:rotate(9deg);font:800 .66rem/1 system-ui,sans-serif;letter-spacing:.16em;color:#c8485a;background:rgba(255,255,255,.75)}
+.erin-text{margin:.9rem .2rem 0;line-height:1.7;font-size:1.02rem;text-align:left}
+.erin-next{display:block;width:100%;min-height:50px;padding:.8rem 1rem;border:0;border-radius:7px;background:#9b2c3f;color:#fff;font:inherit;cursor:pointer}
+.wunsch{margin-top:.4rem}.wunsch .siegel-intro{margin-bottom:.6rem}
+/* Zugangscode */
+#mBody.gesperrt > section:not(.code-sec){display:none}
+.code-sec.fertig{display:none}
+.code-kicker{margin:0 0 .3rem;text-align:center;font:800 .72rem/1 system-ui,sans-serif;letter-spacing:.22em;color:#d9b565}
+.code-hinweis{margin:0 0 .9rem;text-align:center;font-size:.92rem;color:#e6d3b0}
+.code-frage{margin:0;text-align:center;font-family:var(--hand);font-size:1.65rem;line-height:1.25;color:#f2d994}
+.code-opts{display:grid;gap:8px;margin-top:.9rem}
+.geheim .box .code-opt{min-height:52px;padding:.7rem 1rem;border:1px solid rgba(217,181,101,.6);border-radius:8px;background:rgba(255,250,240,.1);color:#f3e6d0;text-align:center}
+.geheim .box .code-opt:disabled{opacity:.6}
+.code-opt.shake{animation:shake .4s}

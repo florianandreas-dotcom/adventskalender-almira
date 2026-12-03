@@ -26,6 +26,10 @@ const CONFIG = {
 //  {typ:"awards", intro:"...", knopf:"...", gewinnerin:"...", schluss:"...", awards:[{titel:"...", zahl:123, text:"...", gegen:true}]}
 //  {typ:"memory", intro:"...", zaehler:"Züg", schluss:"...", paare:[{src:"assets/photos/x.jpg", name:"...", ort:"...", datum:"..."}]}
 //  {typ:"wegmarken", titel:"...", knopf:"Wegmarkierig", src:"assets/photos/x.jpg", hinweise:["...","...","..."]}
+//  {typ:"erinnerungen", intro:"...", knopf:"...", leer:"...", stempel:"BEWEISFOTO", orte:[{platz:1, ort:"...", foto:"assets/photos/x.jpg oder leer", text:"..."}]}
+//  {typ:"wunschliste", intro:"...", knopf:"...", danach:"...", orte:["...","..."]}
+//  (Türchen-Option look:"geheim" = dunkler Look mit Stempeln)
+//  {typ:"code", titel:"...", hinweis:"...", frage:"...", richtig:"...", antworten:["...","..."], falsch:"...", ok:"..."}  (sperrt den Rest des Türchens bis zur richtigen Antwort)
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -48,11 +52,24 @@ const TUERCHEN = {
   ] },
   3: { titel: "Es Gschänk für spöter", inhalt: [
       { typ: "gutschein", titel: "En Znacht nach Wahl", text: "Du wählsch – ich choche.\n\nUnd demit de Guetschii öpis Bsunderigs isch, tue ich nöd nur choche (was ich ja wahrschinlich au suscht wür 😅), sondern kümmere mich au ums Ambiente und de Abwasch.", hinweis: "Ihlösbar für de nächsti Tag.", abschluss: "Gnüss din Tag, Love youu ❤️" } ] },
-  4: { titel: "Wie guet kennsch mich?", inhalt: [
-      { typ: "rangliste", frage: "Schätz mal: A wellne 4 Ort isch Sex für mich am beschte gsi? Bring sie i die richtig Reihenfolg – vo Platz 1 bis 4.",
+  4: { titel: "Wie guet kennsch mich?", look: "geheim", inhalt: [
+    { typ: "code", titel: "Zugangscode", hinweis: "Nur für Almiras Auge. Beantworte d Frog, um s Türli z öffne.",
+      frage: "Was han ich zu dir imene intime Moment mal gseit?", richtig: "Du dummi Sau",
+      antworten: ["Du dummi Sau", "Ich han dich so unglaublich gern.", "Du bisch s Schönschte, wo mir passiert isch.", "Bliib bi mir, für immer."],
+      falsch: "Falsche Code. Probier s nomal.", ok: "Code akzeptiert. Willkomme." },
+    { typ: "rangliste", frage: "Schätz mal: A wellne 4 Ort isch Sex für mich am beschte gsi? Bring sie i die richtig Reihenfolg – vo Platz 1 bis 4.",
         orte: ["Hostel in Kampot", "Whitsunday", "Nong Khiaw – Everest", "Züri – i de WG"],
         reihenfolge: ["Nong Khiaw – Everest", "Whitsunday", "Züri – i de WG", "Hostel in Kampot"],
-        loesung: "Richtig, ergänzemer die Liste de Winter um es paar interessanti Ort? 🔥" } ] },
+        loesung: "Richtig, ergänzemer die Liste de Winter um es paar interessanti Ort? 🔥" },
+    { typ: "erinnerungen", intro: "Beweisfotos, nur für de Gebruuch vo de Almira.", knopf: "Nächschti Erinnerig", leer: "Kei Foti, nur Erinnerig.", stempel: "BEWEISFOTO", orte: [
+        { platz: 4, ort: "Hostel in Kampot", foto: "", text: "Ich glaub, wieso ich das ufschriebe han, isch, wills au en öffentliche Ort gsii isch, wo jeder Ziit öper het chöne dur d Tüüre cho. Das het mir gfalle." },
+        { platz: 3, ort: "Züri – i de WG", foto: "", text: "Unglaublich emotionale Sex gsii, womer eus soo näch hend welle sii. Es letzts Mal Sex für e langi Ziit." },
+        { platz: 2, ort: "Whitsunday", foto: "assets/photos/tuerli4_whitsunday.jpg", text: "Das isch wohl de schönsti Ort gsii, womer bis jetzt zeme Sex gha hend. Mit dene Farbe vom Wasser und Strand. Und denn die Kajakfahrer. Was für e schöni Erinnerig." },
+        { platz: 1, ort: "Nong Khiaw – Everest", foto: "assets/photos/tuerli4_nongkhiaw.jpg", text: "Direkt unterem Sternehimmel mit Blick uf das herzige Dörfli abe, unfassbare Moment!" }
+    ] },
+    { typ: "wunschliste", intro: "Für de Winter hani no e chlini Liste. Tipp a, wo du Luscht druf hesch.", knopf: "Das sind mini Favorite", danach: "Kommunizier mir dini Favorite, ich lueg für de Rest.",
+      orte: ["Irgendwo zmitzt im Schnee", "Cinema Top Bar", "Salon Rouge", "I de Sauna", "Im Zauberwald", "Irgendwo inere Berghütte"] }
+  ] },
   5: { titel: "Für dich ❤️", inhalt: [
       { typ: "memo", src: "assets/audio/Hauptstrasse.m4a",
         titel: "Für dich ❤️",

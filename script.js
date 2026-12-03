@@ -49,6 +49,11 @@ const ICONS = {
 };
 const ico = (k) => ICONS[k] || esc(k);
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "’");
+function unlockErin(root, all) {
+  const e = $(".erin", root); if (!e) return;
+  e.hidden = false;
+  if (all) { e.querySelectorAll(".erin-item").forEach((x) => { x.hidden = false; }); $(".erin-next", e).hidden = true; const w = $(".wunsch", root); if (w) w.hidden = false; }
+}
 function countUp(root) {
   root.querySelectorAll("[data-n]").forEach((e) => {
     const n = +e.dataset.n;
@@ -90,6 +95,9 @@ const R = {
     return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
   },
   quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress">Frage 1 vo ${b.fragen.length}</div><h3 class="quiz-question">${esc(b.fragen[0].frage)}</h3><div class="quiz-answers">${shuffle(b.fragen[0].antworten.map((a, i) => ({ text: a, index: i }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("")}</div><p class="fb quiz-feedback" aria-live="polite"></p><button class="quiz-next" data-act="quiz-next" hidden>Witer</button><div class="quiz-complete" hidden></div></div>`,
+  code: (b) => `<div class="box codebox"><p class="code-kicker">${esc(b.titel || "Zugangscode")}</p><p class="code-hinweis">${esc(b.hinweis || "")}</p><p class="code-frage">${nl(b.frage)}</p><div class="code-opts">${mix(b.antworten || []).map((x) => `<button type="button" class="code-opt" data-act="code-pick">${esc(x)}</button>`).join("")}</div><p class="fb"></p></div>`,
+  erinnerungen: (b) => `<div class="erin" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o, i) => `<article class="erin-item" hidden><figure class="polaroid" style="--r:${i % 2 ? 1.5 : -1.5}deg">${o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.ort)}" loading="lazy" ${miss}>` : `<div class="erin-leer">${esc(b.leer || "")}</div>`}<figcaption>Platz ${o.platz} · ${esc(o.ort)}</figcaption>${o.foto ? `<span class="erin-stempel">${esc(b.stempel || "")}</span>` : ""}</figure><p class="erin-text">${esc(o.text)}</p></article>`).join("")}<button type="button" class="erin-next" data-act="erin-next">${esc(b.knopf || "Nächschti Erinnerig")}</button></div>`,
+  wunschliste: (b) => `<div class="box wunsch" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o) => `<label class="step"><input type="checkbox"> ${esc(o)}</label>`).join("")}<div class="btns"><button type="button" data-act="wunsch-ok">${esc(b.knopf || "Fertig")}</button></div><p class="fb"></p></div>`,
   rangliste: (b) => `<div class="box rangliste"><p>${nl(b.frage)}</p><div class="ranking-list">${(b.orte || []).map((ort, i) => `<label class="ranking-row"><span class="ranking-ort">${esc(ort)}</span><select aria-label="Platz für ${esc(ort)}" data-ranking><option value="">Platz …</option>${[1,2,3,4].map(n => `<option value="${n}">${n}. Platz</option>`).join("")}</select></label>`).join("")}</div><button data-act="rank-check">Absende</button><p class="fb" aria-live="polite"></p></div>`
 };
 
@@ -110,9 +118,19 @@ function show(n, btn) {
   cur = TUERCHEN[n] || { titel: T.tuerli(n), inhalt: [{ typ: "text", text: T.leer }] };
   $("#mDatum").textContent = T.datum(n);
   $("#mTitel").textContent = cur.titel || T.tuerli(n);
-  $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}">${(R[b.typ] || (() => H.test ? `<p class="missing">Unbekannte Baustein: ${esc(b.typ)}</p>` : ""))(b)}</section>`).join("");
+  $("#mBody").innerHTML = cur.inhalt.map((b, i) => `<section data-b="${i}"${b.typ === "code" ? ' class="code-sec"' : ""}>${(R[b.typ] || (() => H.test ? `<p class="missing">Unbekannte Baustein: ${esc(b.typ)}</p>` : ""))(b)}</section>`).join("");
   curN = n; lastBtn = btn;
   const A = loadA()[n] || {};
+  $("#overlay .paper").classList.toggle("geheim", cur.look === "geheim");
+  const hasCode = cur.inhalt.some((x) => x.typ === "code");
+  $("#mBody").classList.toggle("gesperrt", hasCode && !A.code);
+  if (hasCode && A.code) $("#mBody .code-sec").classList.add("fertig");
+  if (A.geloest) {
+    unlockErin($("#mBody"), true);
+    const rb = $("#mBody .rangliste .fb"), rl = cur.inhalt.find((x) => x.typ === "rangliste");
+    if (rb && rl) { rb.textContent = rl.loesung; rb.className = "fb ok big"; }
+    document.querySelectorAll("#mBody .rangliste select, #mBody .rangliste > button").forEach((x) => { x.disabled = true; });
+  }
   document.querySelectorAll("#mBody [data-b]").forEach((w) => {
     const b = cur.inhalt[w.dataset.b]; if (b.typ !== "aufgabe") return;
     const boxes = [...w.querySelectorAll("input")];
@@ -202,6 +220,23 @@ $("#mBody").addEventListener("click", (e) => {
         $(".love-finish", list).hidden = false;
       }
     }
+  } else if (a === "code-pick") {
+    if (btn.textContent === b.richtig) {
+      fb.textContent = b.ok || ""; fb.className = "fb ok big";
+      w.querySelectorAll(".code-opt").forEach((x) => { x.disabled = true; });
+      const st = loadA(); st[curN] = st[curN] || {}; st[curN].code = true;
+      try { localStorage.setItem(AK, JSON.stringify(st)); } catch (err) {}
+      setTimeout(() => { $("#mBody").classList.remove("gesperrt"); w.classList.add("fertig"); }, 1100);
+    } else {
+      fb.textContent = b.falsch || ""; fb.className = "fb no";
+      btn.classList.add("shake"); setTimeout(() => btn.classList.remove("shake"), 400);
+    }
+  } else if (a === "erin-next") {
+    const e = btn.closest(".erin"), nxt = [...e.querySelectorAll(".erin-item")].find((x) => x.hidden);
+    if (nxt) { nxt.hidden = false; setTimeout(() => nxt.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60); }
+    if (![...e.querySelectorAll(".erin-item")].some((x) => x.hidden)) { btn.hidden = true; const wu = $("#mBody .wunsch"); if (wu) wu.hidden = false; }
+  } else if (a === "wunsch-ok") {
+    fb.textContent = b.danach || ""; fb.className = "fb ok big";
   } else if (a === "mem-flip") {
     const g = btn.closest(".mem");
     if (g._lock || btn.classList.contains("up")) return;
@@ -258,7 +293,12 @@ $("#mBody").addEventListener("click", (e) => {
     const ok = sorted.every((ort, i) => ort === b.reihenfolge[i]);
     fb.textContent = ok ? b.loesung : T.falsch;
     fb.className = "fb " + (ok ? "ok big" : "no");
-    if (ok) { rows.forEach((x) => x.disabled = true); btn.disabled = true; }
+    if (ok) {
+      rows.forEach((x) => x.disabled = true); btn.disabled = true;
+      unlockErin($("#mBody"), false);
+      const st = loadA(); st[curN] = st[curN] || {}; st[curN].geloest = true;
+      try { localStorage.setItem(AK, JSON.stringify(st)); } catch (err) {}
+    }
   } else if (a === "hint") { fb.textContent = b.tipp || T.noTipp; fb.className = "fb"; }
   else if (a === "reveal") { fb.textContent = b.text; fb.className = "fb ok big"; btn.hidden = true; }
 });
