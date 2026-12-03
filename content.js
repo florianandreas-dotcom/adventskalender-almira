@@ -180,7 +180,7 @@ const TUERCHEN = {
         { frage: "Wer lacht meh über sini eigene Witz?", antwort: "Flo" },
         { frage: "Wer isch de besser Fotograf?", antwort: "Almira" },
         { frage: "Wer packt de Rucksack besser?", antwort: "Flo" },
-        { frage: "Wer schlaft schneller ii?", antwort: "Flo" },
+        { frage: "Wer schlaft schneller ii?", antwort: "Almira" },
         { frage: "Wer chan nöd gnueg Sex becho?", antwort: "Almira" },
         { frage: "Wer wött jedes Tier streichle, wo mir träffed?", antwort: "Flo" },
         { frage: "Wer lat meh Sache umeligge?", antwort: "Flo" },
