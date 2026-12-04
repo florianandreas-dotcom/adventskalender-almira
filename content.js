@@ -34,6 +34,7 @@ const CONFIG = {
 //  {typ:"duoder", intro:"...", namen:["Flo","Almira"], weiter:"...", ende:"...", gleich:"...", nichtgleich:"...", legende:"...", auswertung:{titel:"...", listenTitel:"...", stufen:[{ab:13,text:"..."},{ab:0,text:"..."}]}, fragen:[{frage:"...", antwort:"Flo"}]}
 //  {typ:"schallplatte", src:"assets/audio/x.m4a", etikett:"Titel · Untertitel", knopf:"Abspile", pause:"Pause", schluss:"..."}
 //  {typ:"anruf", src:"assets/audio/x.m4a", name:"Flo", sub:"mobile", knopf:"Annehmen", ablehnen:"Ablehnen", text:"Zeile nach dem Anruf", abschluss:"..."}
+//  {typ:"zahlen", untertitel:"...", karten:[{zahl:123 oder live:"JJJJ-MM-TT" oder teile:[1,2,3], text:"...", extra:"optional", gold:true}]}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -190,6 +191,19 @@ const TUERCHEN = {
   13: { titel: "Es Lied für dich", inhalt: [
     { typ: "schallplatte", src: "assets/audio/wonderwall.m4a", etikett: "Wonderwall · mit vill Liebi ufzeichnet", knopf: "Abspile", pause: "Pause",
       schluss: "Du hesch gmeint das passt supper zu minere Stimm. immerno dere Meinig? 😄 Gnüss din Tag mini Liebi ❤️" }
+  ] },
+  15: { titel: "Euses Jahr i Zahle", inhalt: [
+    { typ: "zahlen", untertitel: "Zwüsched em 16. Januar und em 30. November", karten: [
+      { live: "2025-12-31", text: "Täg sit mir eus kenned" },
+      { live: "2026-01-16", text: "Täg sit eusere erschte Nachricht (16. Januar)" },
+      { zahl: 16206, text: "Nachrichte zäme gschribe. Im Schnitt 51 pro Tag." },
+      { zahl: 110000, text: "Wörter zäme gschribe. Meh als es dicks Buech." },
+      { zahl: 89, text: "Täg am Stuck hemmer eus gschribe, vom 14. März bis 10. Juni durchgehend." },
+      { teile: [691, 224, 94], text: "Föteli, Videos und Sprachnachrichte, wo mir eus gschickt hend." },
+      { zahl: 136, text: "Aarüef, de längsti zwei Stund" },
+      { zahl: 837, text: "Nachrichte mit emne Herz drin." },
+      { zahl: 329, gold: true, text: "Mal hemmer eus ich lieb dich gschribe.", extra: "Da bin mal ich vorne" }
+    ] }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };
