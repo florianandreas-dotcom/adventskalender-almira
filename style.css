@@ -341,3 +341,33 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .zahl-x{margin:.7rem 0 0;font-family:var(--hand);font-size:1.6rem;color:var(--green)}
 .zahlen.io .zahl-karte{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .zahlen.io .zahl-karte.in{opacity:1;transform:none}
+/* Sicherheitsprüefig (Türchen 16) */
+.cap-box{padding:1.1rem 1rem;text-align:center;background:#fff;border:1px solid #d6cfc0;border-radius:10px;box-shadow:0 3px 10px rgba(80,55,30,.08)}
+.cap-intro{margin:0 0 .8rem;font-family:var(--hand);font-size:1.5rem;line-height:1.25;color:var(--green)}
+.cap-frage{margin:0 0 .8rem;font-weight:700;line-height:1.35;color:var(--ink)}
+.cap-field{position:relative;height:96px;border:1px solid #d3d3d3;border-radius:6px;background:#f9f9f9}
+.cap-check{position:absolute;left:12px;top:calc(50% - 15px);width:30px;height:30px;padding:0;border:2px solid #b9b9b9;border-radius:4px;background:#fff;cursor:pointer;transition:left .35s,top .35s}
+.cap-check.ok::after{content:"";position:absolute;left:8px;top:2px;width:7px;height:14px;border:solid #1e9e52;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.cap-lbl{position:absolute;left:56px;top:50%;transform:translateY(-50%);font-size:1rem;text-align:left}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cap-cell{position:relative;aspect-ratio:4/3;padding:0;border:3px solid transparent;border-radius:4px;background:#000;overflow:hidden;cursor:pointer}
+.cap-cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cap-cell.sel{border-color:var(--green)}
+.cap-cell.sel::after{content:"✓";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:.85rem;line-height:22px}
+.cap-btns{display:flex;gap:8px;margin-top:.9rem}
+.cap-ok,.cap-skip{flex:1;min-height:48px;padding:.7rem 1rem;border:0;border-radius:7px;background:var(--green);color:#fff;font:inherit;cursor:pointer}
+.cap-skip{background:#e5ddcb;color:var(--ink)}
+.cap-ok:disabled{opacity:.6}
+.cap-track{position:relative;height:44px;margin:.4rem 0;border-radius:22px;background:#e8e0cf;touch-action:none;user-select:none;-webkit-user-select:none}
+.cap-thumb{position:absolute;top:0;width:44px;height:44px;border-radius:50%;background:var(--green);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.cap-thumb::after{content:"›";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.6rem;font-style:normal}
+.cap-nein{margin:0;font-weight:800;line-height:1.3;color:#c1272d}
+.cap-sub{margin:.5rem 0 0;font-family:var(--hand);font-size:1.5rem;color:var(--green)}
+.cap-flo{display:flex;align-items:center;gap:10px;margin-top:.9rem}
+.cap-flo[hidden]{display:none}
+.cap-av{flex:0 0 54px;width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.cap-bubble{margin:0;padding:.6rem .9rem;text-align:left;font-family:var(--hand);font-size:1.35rem;line-height:1.2;color:var(--green);background:#fffaf0;border:1px solid var(--gold);border-radius:14px}
+.cap-bubble.pop{animation:loveReveal .4s ease both}
+.cap-z{margin:0 0 .6rem;font-size:.85rem;letter-spacing:.08em;color:#8b6b34}
+.cap-gross{display:block;width:100%;height:auto;margin-bottom:1rem;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cap-schluss{margin:0;text-align:left;line-height:1.75;font-size:1.06rem;color:var(--ink);animation:loveReveal .7s ease both}

@@ -58,6 +58,42 @@ function anrufEnde(r) {
   r.classList.remove("im-gespraech"); r.classList.add("beendet");
   $(".anruf-sub", r).textContent = r.dataset.text || ""; $(".anruf-schluss", r).hidden = false;
 }
+function capSay(g, t) {
+  const f = $(".cap-flo", g), p = $(".cap-bubble", g);
+  f.hidden = false; p.textContent = t; p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop");
+}
+function capSlider(g, b) {
+  const tr = $(".cap-track", g), th = $(".cap-thumb", g); let p = 0.5, sx = 0, sp = 0, on = false; g._f = 0;
+  const set = (v) => { p = Math.max(0, Math.min(1, v)); th.style.left = `calc((100% - 44px) * ${p})`; };
+  set(0.5);
+  tr.addEventListener("pointerdown", (e) => { on = true; sx = e.clientX; sp = p; tr.setPointerCapture(e.pointerId); });
+  tr.addEventListener("pointermove", (e) => {
+    if (!on) return;
+    set(sp - (e.clientX - sx) / tr.clientWidth);
+    if (p >= 0.97) { on = false; setTimeout(() => capStage(g, b, "ergebnis"), 400); }
+  });
+  const up = () => { if (!on) return; on = false; g._f++; capSay(g, b.slider.falsch); if (g._f >= 3) $(".cap-hilfe", g).hidden = false; };
+  tr.addEventListener("pointerup", up); tr.addEventListener("pointercancel", up);
+}
+function capBild(g, b) {
+  const n = b.bilder.length, i = g._b;
+  $(".cap-box", g).innerHTML = `<p class="cap-z">${esc(b.zaehler)} ${i + 1} vo ${n}</p><img class="cap-gross" src="${esc(b.bilder[i])}" alt="">${i < n - 1 ? `<button type="button" class="cap-ok" data-act="cap-next">${esc(b.naechstes)}</button>` : `<p class="cap-schluss">${nl(b.schluss)}</p>`}`;
+}
+function capStage(g, b, st) {
+  const box = $(".cap-box", g); $(".cap-flo", g).hidden = true;
+  if (st === "check") {
+    g._try = 0; g._q = 0;
+    box.innerHTML = `<p class="cap-intro">${esc(b.intro)}</p><div class="cap-field"><button type="button" class="cap-check" data-act="cap-check" aria-label="${esc(b.checkLabel)}"></button><span class="cap-lbl">${esc(b.checkLabel)}</span></div>`;
+  } else if (st === "grid") {
+    const f = b.fragen[g._q];
+    box.innerHTML = `<p class="cap-frage">${esc(f.frage)}</p><div class="cap-grid">${b.bilder.map((s, i) => `<button type="button" class="cap-cell" data-act="cap-cell" data-i="${i}"><img src="${esc(s)}" alt=""></button>`).join("")}</div><div class="cap-btns"><button type="button" class="cap-ok" data-act="cap-ok">${esc(b.bestaetige)}</button><button type="button" class="cap-skip" data-act="cap-skip">${esc(b.ueberspringe)}</button></div>`;
+  } else if (st === "slide") {
+    box.innerHTML = `<p class="cap-frage">${esc(b.slider.aufforderung)}</p><div class="cap-track"><i class="cap-thumb"></i></div><div class="cap-btns"><button type="button" class="cap-ok cap-hilfe" data-act="cap-hilfe" hidden>${esc(b.hilfe.knopf)}</button></div>`;
+    capSlider(g, b);
+  } else if (st === "ergebnis") {
+    box.innerHTML = `<p class="cap-nein">${esc(b.ergebnis.titel)}</p><p class="cap-sub">${esc(b.ergebnis.unter)}</p><div class="cap-btns"><button type="button" class="cap-ok" data-act="cap-weiter">${esc(b.ergebnis.knopf)}</button></div>`;
+  } else { g._b = 0; capBild(g, b); }
+}
 function countUp(root) {
   root.querySelectorAll("[data-n]").forEach((e) => {
     const n = +e.dataset.n;
@@ -113,6 +149,7 @@ const R = {
     const tage = (d) => { const [y, m, dd] = d.split("-").map(Number); return Math.max(0, Math.round((Date.UTC(H.y, H.m - 1, H.d) - Date.UTC(y, m - 1, dd)) / 864e5)); };
     return `<div class="zahlen"><p class="siegel-intro">${esc(b.untertitel || "")}</p>${(b.karten || []).map((k) => `<article class="zahl-karte${k.gold ? " gold" : ""}"><span class="zahl-n${k.teile ? " mehr" : ""}">${k.teile ? k.teile.map((n) => `<span data-n="${n}">0</span>`).join(" · ") : `<span data-n="${k.live ? tage(k.live) : k.zahl}">0</span>`}</span><p class="zahl-t">${esc(k.text)}</p>${k.extra ? `<p class="zahl-x">${esc(k.extra)}</p>` : ""}</article>`).join("")}</div>`;
   },
+  captcha: (b) => `<div class="cap"><div class="cap-box"></div><div class="cap-flo" hidden><img class="cap-av" src="${esc(b.kopf)}" alt=""><p class="cap-bubble"></p></div></div>`,
   code: (b) => `<div class="box codebox"><p class="code-kicker">${esc(b.titel || "Zugangscode")}</p><p class="code-hinweis">${esc(b.hinweis || "")}</p><p class="code-frage">${nl(b.frage)}</p><div class="code-opts">${mix(b.antworten || []).map((x) => `<button type="button" class="code-opt" data-act="code-pick">${esc(x)}</button>`).join("")}</div><p class="fb"></p></div>`,
   erinnerungen: (b) => `<div class="erin" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o, i) => `<article class="erin-item" hidden><figure class="polaroid" style="--r:${i % 2 ? 1.5 : -1.5}deg">${o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.ort)}" loading="lazy" ${miss}>` : `<div class="erin-leer">${esc(b.leer || "")}</div>`}<figcaption>Platz ${o.platz} · ${esc(o.ort)}</figcaption>${o.foto ? `<span class="erin-stempel">${esc(b.stempel || "")}</span>` : ""}</figure><p class="erin-text">${esc(o.text)}</p></article>`).join("")}<button type="button" class="erin-next" data-act="erin-next">${esc(b.knopf || "Nächschti Erinnerig")}</button></div>`,
   wunschliste: (b) => `<div class="box wunsch" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o) => `<label class="step"><input type="checkbox"> ${esc(o)}</label>`).join("")}<div class="btns"><button type="button" data-act="wunsch-ok">${esc(b.knopf || "Fertig")}</button></div><p class="fb"></p></div>`,
@@ -145,6 +182,8 @@ function show(n, btn) {
   $("#mBody").classList.toggle("gesperrt", hasCode && !A.code);
   if (hasCode && A.code) $("#mBody .code-sec").classList.add("fertig");
   const dg = $("#mBody .duo"), db = cur.inhalt.find((x) => x.typ === "duoder");
+  const cg = $("#mBody .cap"), cb = cur.inhalt.find((x) => x.typ === "captcha");
+  if (cg && cb) capStage(cg, cb, "check");
   if (dg && db && A.duo) { dg._a = A.duo; dg._i = db.fragen.length; $(".duo-box", dg).innerHTML = duoAuswertung(db, A.duo); }
   if (A.geloest) {
     unlockErin($("#mBody"), true);
@@ -249,6 +288,32 @@ $("#mBody").addEventListener("click", (e) => {
         $(".love-finish", list).hidden = false;
       }
     }
+  } else if (a === "cap-check") {
+    const g = btn.closest(".cap"); g._try = (g._try || 0) + 1;
+    if (g._try < 3) {
+      btn.style.left = "calc(100% - 42px)"; btn.style.top = g._try === 1 ? "6px" : "calc(100% - 36px)";
+      capSay(g, b.dodge[g._try - 1]);
+    } else {
+      btn.style.left = "12px"; btn.style.top = "calc(50% - 15px)"; btn.classList.add("ok"); btn.disabled = true;
+      capSay(g, b.dodge[2]); setTimeout(() => capStage(g, b, "grid"), 1200);
+    }
+  } else if (a === "cap-cell") {
+    btn.classList.toggle("sel");
+  } else if (a === "cap-ok") {
+    const g = btn.closest(".cap"), f = b.fragen[g._q];
+    const sel = [...g.querySelectorAll(".cap-cell.sel")].map((x) => +x.dataset.i);
+    capSay(g, f.spinne !== undefined && sel.includes(f.spinne) ? f.treffer : f.falsch);
+    g.querySelectorAll(".cap-cell").forEach((x) => x.classList.remove("sel")); btn.disabled = true;
+    setTimeout(() => { g._q++; capStage(g, b, g._q < b.fragen.length ? "grid" : "slide"); }, 1800);
+  } else if (a === "cap-skip") {
+    capSay(btn.closest(".cap"), b.skipMsg || "");
+  } else if (a === "cap-hilfe") {
+    const g = btn.closest(".cap"); capSay(g, b.hilfe.msg); btn.disabled = true;
+    setTimeout(() => capStage(g, b, "ergebnis"), 1500);
+  } else if (a === "cap-weiter") {
+    capStage(btn.closest(".cap"), b, "finale");
+  } else if (a === "cap-next") {
+    const g = btn.closest(".cap"); g._b++; capBild(g, b); g.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (a === "anruf-ja") {
     const r = btn.closest(".anruf"), au = $("audio", r);
     r.classList.add("im-gespraech"); $(".anruf-sub", r).textContent = "0:00";

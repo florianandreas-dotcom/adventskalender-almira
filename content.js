@@ -35,6 +35,7 @@ const CONFIG = {
 //  {typ:"schallplatte", src:"assets/audio/x.m4a", etikett:"Titel · Untertitel", knopf:"Abspile", pause:"Pause", schluss:"..."}
 //  {typ:"anruf", src:"assets/audio/x.m4a", name:"Flo", sub:"mobile", knopf:"Annehmen", ablehnen:"Ablehnen", text:"Zeile nach dem Anruf", abschluss:"..."}
 //  {typ:"zahlen", untertitel:"...", karten:[{zahl:123 oder live:"JJJJ-MM-TT" oder teile:[1,2,3], text:"...", extra:"optional", gold:true}]}
+//  {typ:"captcha", kopf:"…png", bilder:[6 Bilder], intro, checkLabel, dodge:[3 Texte], fragen:[{frage, falsch, spinne:Index, treffer}], bestaetige, ueberspringe, skipMsg, slider:{aufforderung,falsch}, hilfe:{knopf,msg}, ergebnis:{titel,unter,knopf}, zaehler, naechstes, schluss}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -204,6 +205,22 @@ const TUERCHEN = {
       { zahl: 837, text: "Nachrichte mit emne Herz drin." },
       { zahl: 329, gold: true, text: "Mal hemmer eus ich lieb dich gschribe.", extra: "Da bin mal ich vorne" }
     ] }
+  ] },
+  16: { titel: "Sicherheitsprüefig", reset: true, inhalt: [
+    { typ: "captcha", kopf: "assets/photos/flo-kopf.png", bilder: ["assets/photos/cartoon_1.jpg", "assets/photos/cartoon_2.jpg", "assets/photos/cartoon_3.jpg", "assets/photos/cartoon_4.jpg", "assets/photos/cartoon_5.jpg", "assets/photos/cartoon_6.jpg"],
+      intro: "Bevor s los gaht: Bewiis, dass du kei Roboter bisch.", checkLabel: "Ich bin kein Roboter",
+      dodge: ["Haha, versuechs namal.", "Fast. Nomal.", "Okay, okay. Du dörfsch."],
+      fragen: [
+        { frage: "Wähl alli Bilder, uf dene de Flo liebevoll isch.", falsch: "Falsch. Es sind alli." },
+        { frage: "Wähl alli Bilder, uf dene d Almira s nöd lustig findet.", falsch: "Die gits nöd. Probier s nomal." },
+        { frage: "Wähl alli Bilder mit me Chrabeltier.", spinne: 1, treffer: "Es isch doch nur es Blatt.", falsch: "Falsch. Da hetts eini gha." }
+      ],
+      bestaetige: "Bestätige", ueberspringe: "Überspringe", skipMsg: "Nöd so schnell.",
+      slider: { aufforderung: "Schieb de Regler ganz nach rechts.", falsch: "Probier die ander Richtig." },
+      hilfe: { knopf: "Hilf mir", msg: "Okay, ich bin doch nett. Wiiter." },
+      ergebnis: { titel: "Zugang verweigert: Zu liebevoll gnervt.", unter: "Ich lah dich trotzdem ine.", knopf: "Wiiter" },
+      zaehler: "Bild", naechstes: "Nächschts Bild",
+      schluss: "Ahh, mängisch nerv ich dich ja scho gern absichtlich. Danke, dass du mich trotzdem immer liebsch, wenn ich mir uf dini Chöste en Spass erlaube. Du wünschisch dir für mich, dass mis innere Chind nie verschwindet, und weisch, dass du dur das au mit dene chline Späss muesch läbe.\n\nMit gaaaanz viel Liebi, min Lieblingsmensch ❤️" }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };
