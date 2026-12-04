@@ -36,6 +36,7 @@ const CONFIG = {
 //  {typ:"anruf", src:"assets/audio/x.m4a", name:"Flo", sub:"mobile", knopf:"Annehmen", ablehnen:"Ablehnen", text:"Zeile nach dem Anruf", abschluss:"..."}
 //  {typ:"zahlen", untertitel:"...", karten:[{zahl:123 oder live:"JJJJ-MM-TT" oder teile:[1,2,3], text:"...", extra:"optional", gold:true}]}
 //  {typ:"captcha", kopf:"…png", bilder:[6 Bilder], intro, checkLabel, dodge:[3 Texte], fragen:[{frage, falsch, spinne:Index, treffer}], bestaetige, ueberspringe, skipMsg, slider:{aufforderung,falsch}, hilfe:{knopf,msg}, ergebnis:{titel,unter,knopf}, zaehler, naechstes, schluss}
+//  {typ:"daneglas", intro:"...", knopf:"Zettel ziehe", zaehler:"zoge", ende:"...", zettel:["Satz 1","Satz 2"]}
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -192,6 +193,24 @@ const TUERCHEN = {
   13: { titel: "Es Lied für dich", inhalt: [
     { typ: "schallplatte", src: "assets/audio/wonderwall.m4a", etikett: "Wonderwall · mit vill Liebi ufzeichnet", knopf: "Abspile", pause: "Pause",
       schluss: "Du hesch gmeint das passt supper zu minere Stimm. immerno dere Meinig? 😄 Gnüss din Tag mini Liebi ❤️" }
+  ] },
+  14: { titel: "Es Glas voll Danke", reset: true, inhalt: [
+    { typ: "daneglas", intro: "Es git so viel, für wo ich dir Danke säge möcht. Zieh en Zettel.", knopf: "Zettel ziehe", zaehler: "zoge",
+      ende: "Und das send nur es paar vo viel. Danke für alles. ♥", zettel: [
+        "Danke, dass du immer s Zahle übernimmsch.",
+        "Danke, dass ich immer dis Esse dörf ufesse.",
+        "Danke, dass du mich so oft streichlisch.",
+        "Danke, dass du mich jede Tag fröögsch, wie s mir gaht.",
+        "Danke, dass du mir bi jedem Abentüür folgsch, au wenns Abwege send.",
+        "Danke, dass du über mini Witz lachsch, au wenns kei guete isch.",
+        "Danke, dass du mir immer zuelosisch, wenn ich nume umerede.",
+        "Danke, dass du für mich um d Welt flügsch.",
+        "Danke, dass du immer en Wäg findsch, au wenns kein git.",
+        "Danke, dass du mir mini Macke verziisch.",
+        "Danke, dass du mir au us de Ferni s Gfühl gisch, ich sig nöd elei.",
+        "Danke, dass du immer wieder «Ja» seisch, wenn ich spontan e Idee han.",
+        "Danke, dass du mich so nimmsch, wie ich bi."
+      ] }
   ] },
   15: { titel: "Euses Jahr i Zahle", inhalt: [
     { typ: "zahlen", untertitel: "Zwüsched em 16. Januar und em 30. November", karten: [

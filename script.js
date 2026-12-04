@@ -150,6 +150,12 @@ const R = {
     return `<div class="zahlen"><p class="siegel-intro">${esc(b.untertitel || "")}</p>${(b.karten || []).map((k) => `<article class="zahl-karte${k.gold ? " gold" : ""}"><span class="zahl-n${k.teile ? " mehr" : ""}">${k.teile ? k.teile.map((n) => `<span data-n="${n}">0</span>`).join(" · ") : `<span data-n="${k.live ? tage(k.live) : k.zahl}">0</span>`}</span><p class="zahl-t">${esc(k.text)}</p>${k.extra ? `<p class="zahl-x">${esc(k.extra)}</p>` : ""}</article>`).join("")}</div>`;
   },
   captcha: (b) => `<div class="cap"><div class="cap-box"></div><div class="cap-flo" hidden><img class="cap-av" src="${esc(b.kopf)}" alt=""><p class="cap-bubble"></p></div></div>`,
+  daneglas: (b) => {
+    const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+    const cols = ["#fffaf0", "#f5e6c4", "#f2d994", "#ecc9bf", "#f6eddc"];
+    const slips = (b.zettel || []).map((_, i) => `<i class="dg-slip" style="left:${6 + Math.round(rnd(i, 1) * 144)}px;bottom:${6 + (i % 6) * 26 + Math.round(rnd(i, 2) * 10)}px;--r:${Math.round(rnd(i, 3) * 70 - 35)}deg;background:${cols[i % cols.length]}"></i>`).join("");
+    return `<div class="dg"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="dg-jar"><div class="dg-slips">${slips}</div></div><div class="dg-stage"><div class="dg-card" hidden><p></p></div></div><p class="dg-z">0 vo ${(b.zettel || []).length} ${esc(b.zaehler || "zoge")}</p><button type="button" class="dg-btn" data-act="dg-zieh">${esc(b.knopf || "Zettel ziehe")}</button><p class="dg-end" hidden>${esc(b.ende || "")}</p></div>`;
+  },
   code: (b) => `<div class="box codebox"><p class="code-kicker">${esc(b.titel || "Zugangscode")}</p><p class="code-hinweis">${esc(b.hinweis || "")}</p><p class="code-frage">${nl(b.frage)}</p><div class="code-opts">${mix(b.antworten || []).map((x) => `<button type="button" class="code-opt" data-act="code-pick">${esc(x)}</button>`).join("")}</div><p class="fb"></p></div>`,
   erinnerungen: (b) => `<div class="erin" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o, i) => `<article class="erin-item" hidden><figure class="polaroid" style="--r:${i % 2 ? 1.5 : -1.5}deg">${o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.ort)}" loading="lazy" ${miss}>` : `<div class="erin-leer">${esc(b.leer || "")}</div>`}<figcaption>Platz ${o.platz} · ${esc(o.ort)}</figcaption>${o.foto ? `<span class="erin-stempel">${esc(b.stempel || "")}</span>` : ""}</figure><p class="erin-text">${esc(o.text)}</p></article>`).join("")}<button type="button" class="erin-next" data-act="erin-next">${esc(b.knopf || "Nächschti Erinnerig")}</button></div>`,
   wunschliste: (b) => `<div class="box wunsch" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o) => `<label class="step"><input type="checkbox"> ${esc(o)}</label>`).join("")}<div class="btns"><button type="button" data-act="wunsch-ok">${esc(b.knopf || "Fertig")}</button></div><p class="fb"></p></div>`,
@@ -287,6 +293,18 @@ $("#mBody").addEventListener("click", (e) => {
         btn.hidden = true;
         $(".love-finish", list).hidden = false;
       }
+    }
+  } else if (a === "dg-zieh") {
+    const g = btn.closest(".dg"); g._p = g._p || []; const n = b.zettel.length;
+    const rest = b.zettel.map((_, i) => i).filter((i) => !g._p.includes(i));
+    if (rest.length) {
+      const i = rest[Math.floor(Math.random() * rest.length)]; g._p.push(i);
+      const sl = g.querySelectorAll(".dg-slip:not(.raus)"), el = sl[Math.floor(Math.random() * sl.length)];
+      if (el) { el.classList.add("raus"); setTimeout(() => el.remove(), 800); }
+      const card = $(".dg-card", g); card.hidden = false; $("p", card).textContent = b.zettel[i];
+      card.classList.remove("neu"); void card.offsetWidth; card.classList.add("neu");
+      $(".dg-z", g).textContent = `${g._p.length} vo ${n} ${b.zaehler || "zoge"}`;
+      if (g._p.length === n) { btn.hidden = true; $(".dg-end", g).hidden = false; }
     }
   } else if (a === "cap-check") {
     const g = btn.closest(".cap"); g._try = (g._try || 0) + 1;
