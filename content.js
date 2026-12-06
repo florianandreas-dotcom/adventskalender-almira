@@ -37,6 +37,7 @@ const CONFIG = {
 //  {typ:"zahlen", untertitel:"...", karten:[{zahl:123 oder live:"JJJJ-MM-TT" oder teile:[1,2,3], text:"...", extra:"optional", gold:true}]}
 //  {typ:"captcha", kopf:"…png", bilder:[6 Bilder], intro, checkLabel, dodge:[3 Texte], fragen:[{frage, falsch, spinne:Index, treffer}], bestaetige, ueberspringe, skipMsg, slider:{aufforderung,falsch}, hilfe:{knopf,msg}, ergebnis:{titel,unter,knopf}, zaehler, naechstes, schluss}
 //  {typ:"daneglas", intro:"...", knopf:"Zettel ziehe", zaehler:"zoge", ende:"...", zettel:["Satz 1","Satz 2"]}
+//  {typ:"unterwasser", intro:"...", foto:"...", fotoText:"...", uebergang:"...", geschenk:"...", bild:"...", tipp:"...", schluss:"..."}  (Türchen-Option look:"uwelt" = Unterwasser-Look)
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -156,6 +157,15 @@ const TUERCHEN = {
       { titel: "Müedeste Maa vo de Schwiz", zahl: 315, gegen: true, gewinner: "Gwünner: Flo", text: "315 Nachrichte mit „schlaf“ vo mir, 176 vo dir. Ich ha mini Kategorie gfunde." }
     ] }
   ] },
+  18: { titel: "My love ❤️", look: "uwelt", inhalt: [
+    { typ: "unterwasser",
+      intro: "Ich finds ja sooo toll, dass mir zäme es Hobby teiled und gmeinsam i die wunderschöni Unterwasserwelt iitauche chönd! Es isch öppis ganz Bsundrigs für mich, die Momänt mit dir därfe z teile und immer wieder zeme Neus z entdecke. Das isch öpis, wo ich unglaublich a dir liebe.",
+      foto: "assets/photos/tauchen.jpg", fotoText: "Buddys underwater",
+      uebergang: "A little something for you",
+      geschenk: "Han no es chliises Gschenk für dich vorbereitet, wo i de Lenzerheid uf dich wartet.  Du muesch zum Glück nöd bis denn warte sondern därfschs hüt scho mal als Foti aluege. S Original wartet uf dich. ❤️\nLove youu ❤️",
+      bild: "assets/photos/schildkroete-bild.jpg", tipp: "Wetsch gseh, was uf dich wartet?",
+      schluss: "S Original wartet uf dich i de Lenzerheid. Ich freu mich, dirs persönlich z schenke. ❤️" }
+  ] },
   21: { titel: "Uf Abwege", inhalt: [
     { typ: "brief", signatur: false, text: "Öpis, wo ich so toll a dir finde, isch dini Energie und din Entdecker-Drang. Ich liebs, mit dir uf Abwege z grate. Mir selber mach ich scho chli Gedanke, ob das no okay isch, was mer grad mached, oder ob s nöd vilicht gfährlich wird. Aber du bisch nöd z stoppe, bevor mer am Ziel sind. Es het ja schliesslich chlini Weg-Markierige, es mues ja scho zu irgend emne Ort füehre, oder?\n\nWeisch, um wele Ort sichs handlet?" },
     { typ: "wegmarken", titel: "Folg de Wegmarkierige …", knopf: "Wegmarkierig", src: "assets/photos/tuerli2.jpg", hinweise: [
@@ -195,21 +205,31 @@ const TUERCHEN = {
       schluss: "Du hesch gmeint das passt supper zu minere Stimm. immerno dere Meinig? 😄 Gnüss din Tag mini Liebi ❤️" }
   ] },
   14: { titel: "Es Glas voll Danke", reset: true, inhalt: [
-    { typ: "daneglas", intro: "Es git so viel, für wo ich dir Danke säge möcht. Zieh en Zettel.", knopf: "Zettel ziehe", zaehler: "zoge",
-      ende: "Und das send nur es paar vo viel. Danke für alles. ♥", zettel: [
-        "Danke, dass du immer s Zahle übernimmsch.",
-        "Danke, dass ich immer dis Esse dörf ufesse.",
-        "Danke, dass du mich so oft streichlisch.",
-        "Danke, dass du mich jede Tag fröögsch, wie s mir gaht.",
-        "Danke, dass du mir bi jedem Abentüür folgsch, au wenns Abwege send.",
-        "Danke, dass du über mini Witz lachsch, au wenns kei guete isch.",
-        "Danke, dass du mir immer zuelosisch, wenn ich nume umerede.",
-        "Danke, dass du für mich um d Welt flügsch.",
-        "Danke, dass du immer en Wäg findsch, au wenns kein git.",
-        "Danke, dass du mir mini Macke verziisch.",
-        "Danke, dass du mir au us de Ferni s Gfühl gisch, ich sig nöd elei.",
-        "Danke, dass du immer wieder «Ja» seisch, wenn ich spontan e Idee han.",
-        "Danke, dass du mich so nimmsch, wie ich bi."
+    { typ: "daneglas", intro: "Es git so viel, für das ich dir Danke säge möcht. Zieh en Zettel.", knopf: "Zettel ziehe", zaehler: "zoge",
+      ende: "Und das sind nur es paar vo vielne. Danke für alles. ♥", zettel: [
+        "Danke das du immer s zahle übernimsch",
+        "Danke das ich immer dis esse dörf ufesse",
+        "Danke das du mich so oft streichlisch",
+        "Danke das du mich immer mini Videos luege lahsch",
+        "Danke das du mich so glücklich fühle lahsch",
+        "Danke das mir so guet chönd zeme feste",
+        "Danke das ich mich so fest uf dich verlah chan",
+        "Danke das ich dir immer betrunke dörf ahlüte und du mich vertreisch",
+        "Danke für dini soo grossi Liebi",
+        "Danke das du mir immer es riese Bier bstellsch",
+        "Danke das du au scharfs Esse liebsch",
+        "Danke das du mir au us de ferni s Gfühl gisch das ich nöd ellei bin",
+        "Danke das mer mit dir würklich ALLES mache chan",
+        "Danke das du mich so nimmsch wie ich bin",
+        "Danke für alli Selfies gege s Sunneliecht mit Auge zue",
+        "Danke das du d Berge au so liebsch",
+        "Danke das du s Meer au so liebsch",
+        "Danke bisch du so unkompliziert",
+        "Danke fürs zeme chindisch sii",
+        "Danke das du Fisch Sauce hassisch",
+        "Danke das du kei Hemmige vor mir hesch",
+        "Danke das ich immer am Fenster sitze därf",
+        "Danke für all die Minute wo du mim Lebe schenksch wenni uf dich warte wennd ufs WC muesch"
       ] }
   ] },
   15: { titel: "Euses Jahr i Zahle", inhalt: [

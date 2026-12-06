@@ -102,6 +102,7 @@ function countUp(root) {
     (function step(t) { const p = Math.min(1, (t - t0) / 1000); e.textContent = fmt(Math.round(n * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); })(t0);
   });
 }
+const prnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
 const mix = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
 const duoFrage = (b, i) => `<p class="duo-z">Frag ${i + 1} vo ${b.fragen.length}</p><p class="duo-f">${esc(b.fragen[i].frage)}</p><div class="duo-opts">${b.namen.map((n) => `<button type="button" class="duo-opt" data-act="duo-pick" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div><p class="duo-res" aria-live="polite"></p><p class="duo-leg" hidden>${esc(b.legende || "")}</p><button type="button" class="duo-next" data-act="duo-next" hidden>${esc(i === b.fragen.length - 1 ? (b.ende || "Zur Uswertig") : (b.weiter || "Wiiter"))}</button>`;
 const duoAuswertung = (b, antw) => {
@@ -153,8 +154,13 @@ const R = {
   daneglas: (b) => {
     const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
     const cols = ["#fffaf0", "#f5e6c4", "#f2d994", "#ecc9bf", "#f6eddc"];
-    const slips = (b.zettel || []).map((_, i) => `<i class="dg-slip" style="left:${6 + Math.round(rnd(i, 1) * 144)}px;bottom:${6 + (i % 6) * 26 + Math.round(rnd(i, 2) * 10)}px;--r:${Math.round(rnd(i, 3) * 70 - 35)}deg;background:${cols[i % cols.length]}"></i>`).join("");
+    const slips = (b.zettel || []).map((_, i) => `<i class="dg-slip" style="left:${6 + Math.round(rnd(i, 1) * 144)}px;bottom:${6 + (i % 7) * 22 + Math.round(rnd(i, 2) * 10)}px;--r:${Math.round(rnd(i, 3) * 70 - 35)}deg;background:${cols[i % cols.length]}"></i>`).join("");
     return `<div class="dg"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="dg-jar"><div class="dg-slips">${slips}</div></div><div class="dg-stage"><div class="dg-card" hidden><p></p></div></div><p class="dg-z">0 vo ${(b.zettel || []).length} ${esc(b.zaehler || "zoge")}</p><button type="button" class="dg-btn" data-act="dg-zieh">${esc(b.knopf || "Zettel ziehe")}</button><p class="dg-end" hidden>${esc(b.ende || "")}</p></div>`;
+  },
+  unterwasser: (b) => {
+    const bg = Array.from({ length: 9 }, (_, i) => `<i class="uw-bg" style="left:${Math.round(prnd(i, 1) * 94)}%;--s:${6 + Math.round(prnd(i, 2) * 12)}px;animation-duration:${9 + Math.round(prnd(i, 3) * 9)}s;animation-delay:-${Math.round(prnd(i, 4) * 12)}s"></i>`).join("");
+    const bl = Array.from({ length: 16 }, (_, i) => `<i style="left:${Math.round(prnd(i, 5) * 92)}%;--s:${8 + Math.round(prnd(i, 6) * 14)}px;animation-delay:${(prnd(i, 7) * 1.6).toFixed(2)}s"></i>`).join("");
+    return `<div class="uw">${bg}<p class="uw-intro">${nl(b.intro)}</p><figure class="uw-foto"><img src="${esc(b.foto)}" alt="" loading="lazy" ${miss}><figcaption>${esc(b.fotoText || "")}</figcaption></figure><h3 class="uw-t">${esc(b.uebergang || "")}</h3><p class="uw-text">${nl(b.geschenk)}</p><div class="uw-bild" data-act="uw-enthuelle" role="button" tabindex="0" aria-label="${esc(b.tipp || "")}"><img src="${esc(b.bild)}" alt="" ${miss}><span class="uw-tipp">${esc(b.tipp || "")}</span><div class="uw-blasen">${bl}</div></div><p class="uw-schluss" hidden>${nl(b.schluss)}</p><svg class="uw-deko" viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 90V74c60 8 120-4 200 4s140-4 200 2V90z" fill="#d9c9a6" opacity=".9"/><g fill="none" stroke-linecap="round" stroke-width="5"><path d="M38 80c-14-18 12-28 0-46s10-18 6-30" stroke="#2f8f7f" opacity=".75"/><path d="M62 82c10-16-10-26 2-42" stroke="#3aa593" opacity=".7"/><path d="M338 80c14-18-12-28 0-46s-10-18-6-30" stroke="#2f8f7f" opacity=".75"/><path d="M362 82c-10-16 10-26-2-42" stroke="#3aa593" opacity=".7"/><path d="M200 82V54M200 66l-12-14M200 60l12-12M188 52v-10M212 48v-10" stroke="#e08a74" opacity=".9"/></g></svg></div>`;
   },
   code: (b) => `<div class="box codebox"><p class="code-kicker">${esc(b.titel || "Zugangscode")}</p><p class="code-hinweis">${esc(b.hinweis || "")}</p><p class="code-frage">${nl(b.frage)}</p><div class="code-opts">${mix(b.antworten || []).map((x) => `<button type="button" class="code-opt" data-act="code-pick">${esc(x)}</button>`).join("")}</div><p class="fb"></p></div>`,
   erinnerungen: (b) => `<div class="erin" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o, i) => `<article class="erin-item" hidden><figure class="polaroid" style="--r:${i % 2 ? 1.5 : -1.5}deg">${o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.ort)}" loading="lazy" ${miss}>` : `<div class="erin-leer">${esc(b.leer || "")}</div>`}<figcaption>Platz ${o.platz} · ${esc(o.ort)}</figcaption>${o.foto ? `<span class="erin-stempel">${esc(b.stempel || "")}</span>` : ""}</figure><p class="erin-text">${esc(o.text)}</p></article>`).join("")}<button type="button" class="erin-next" data-act="erin-next">${esc(b.knopf || "Nächschti Erinnerig")}</button></div>`,
@@ -184,6 +190,7 @@ function show(n, btn) {
   if (cur.reset) { const st0 = loadA(); delete st0[n]; try { localStorage.setItem(AK, JSON.stringify(st0)); } catch (e) {} }
   const A = loadA()[n] || {};
   $("#overlay .paper").classList.toggle("geheim", cur.look === "geheim");
+  $("#overlay .paper").classList.toggle("uwelt", cur.look === "uwelt");
   const hasCode = cur.inhalt.some((x) => x.typ === "code");
   $("#mBody").classList.toggle("gesperrt", hasCode && !A.code);
   if (hasCode && A.code) $("#mBody .code-sec").classList.add("fertig");
@@ -294,6 +301,10 @@ $("#mBody").addEventListener("click", (e) => {
         $(".love-finish", list).hidden = false;
       }
     }
+  } else if (a === "uw-enthuelle") {
+    if (btn.classList.contains("auf")) return;
+    btn.classList.add("auf");
+    setTimeout(() => { const sc = $(".uw-schluss", btn.closest(".uw")); sc.hidden = false; sc.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 2900);
   } else if (a === "dg-zieh") {
     const g = btn.closest(".dg"); g._p = g._p || []; const n = b.zettel.length;
     const rest = b.zettel.map((_, i) => i).filter((i) => !g._p.includes(i));
@@ -462,7 +473,10 @@ $("#mBody").addEventListener("input", (e) => {
   if (ev === "ended") anrufEnde(r);
 }, true));
 $("#mBody").addEventListener("keydown", (e) => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches('[data-act="auf"]')) { e.preventDefault(); e.target.classList.add("auf"); }
+  if (e.key === "Enter" || e.key === " ") {
+    if (e.target.matches('[data-act="auf"]')) { e.preventDefault(); e.target.classList.add("auf"); }
+    else if (e.target.matches('[data-act="uw-enthuelle"]')) { e.preventDefault(); e.target.click(); }
+  }
 });
 $("#mBody").addEventListener("change", (e) => {
   const w = e.target.closest("[data-b]"), b = cur.inhalt[w.dataset.b];
