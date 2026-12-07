@@ -129,11 +129,18 @@ const TUERCHEN = {
     ], bestaetigung: "Tolli Wahl, ich freu mich scho jetzt! Seg mer dini Wahl, und ich lueg dases stattfindet. Und wennd ganz e liebi bisch, chömer ja vielicht au no e anderi Wahl zeme umsetze." }
   ] },
   9: { titel: "Weisch no?", inhalt: [
-      { typ: "quiz", intro: "Wie guet kennsch du euse Chatverlauf? Drü Frage, nume e Antwort stimmt.", fragen: [
-        { frage: "Ich bi dir en Falafel go hole und han dich gfrögt «Mit was wetsch?» Was hesch du gantwortet?", antworten: ["Falafelbox mit Salat, Tomate und Cocktailsauce", "Falafel im Fladebrot mit scharfer Sauce", "Nume Pommes mit Mayo", "Falafelbox mit Hummus und Chnoblauchsauce"], richtig: 0, feedback: "Richtig! abartig troche 🙂" },
-        { frage: "Ich bi vor dim Huus gstande und han dir gschribe, du söllsch abechoo. Wie han ich s formuliert?", antworten: ["Kommen sie runter", "Chumm abe, ich frür", "Stahn vor der Tür", "Mach uf, ich bi da"], richtig: 0, feedback: "Genau, ganz formell 😂" },
-        { frage: "Ich han dini Wohnig über de Bar mit ere Serie vergliche und gseit «Life goal». Mit welere?", antworten: ["How I Met Your Mother", "Friends", "The Office", "Gilmore Girls"], richtig: 0, feedback: "Richtig, Life goal ♥" }
-      ], falsch: "Nöd ganz, probiers nomal.", fertig: "Alles richtig! Du hesch es guets Gedächtnis ♥" }
+      { typ: "quiz", intro: "Wie guet kennsch du euse Chatverlauf? Siebe Frage us eusem Chat. Alles echt, nüt erfunde. ❤️",
+        tipp: "Flo schreibt …", weiter: "Witer", gelesen: "Gelesen ✓✓",
+        fertig: "Alles richtig! Du hesch es guets Gedächtnis ♥\nIch lese die Nachrichte immer no gern. Uf villi witeri Nachrichte ♥",
+        fragen: [
+        { datum: "27. Januar, 21:13", frage: "Ich bi vor dim Huus gstande und han dir gschribe, du söllsch abechoo. Wie han ich s formuliert?", antworten: ["Kommen sie runter", "Chumm abe, ich frür", "Stahn vor der Tür", "Mach uf, ich bi da"], richtig: 0 },
+        { datum: "3. Februar, 11:24", frage: "Ich bi dir en Falafel go hole und han dich gfrägt «Mit was wetsch?» Was hesch du gantwortet?", antworten: ["Falafelbox mit Salat, Tomate und Cocktailsauce", "Falafel im Fladebrot mit scharfer Sauce", "Nume Pommes mit Mayo", "Falafelbox mit Hummus und Chnoblauchsauce"], richtig: 0 },
+        { datum: "20. Februar, 15:59", frage: "Ich han dir e Pflanze gschänkt. Wie han ich s kommentiert?", antworten: ["En Baum wo sich um dini Lebere sorgt", "Etz isch dini Wohnig vill schöner", "De wird mal riesig werde", "Lueg ihm guet"], richtig: 0 },
+        { datum: "31. März, 12:39", frage: "Du hesch mich gfrägt: «Wa häsch welle mache?» Was han ich dir gantwortet?", antworten: ["Mich untere Decki verchrüche, kuschle, Snacks ässe und Film luege", "Im Kurhus e Pizza esse", "Uf d Piste und nachher i d Sauna", "Seerundi"], richtig: 0 },
+        { datum: "9. April, 14:48", frage: "Ich han dir gschribe: «Mich laht de Gedanke nöd los zum no uf Züri zcho.» Was hesch du gantwortet?", antworten: ["Flooo, ich cha dir gar ned beschriibe, wie mini Körper gad uf die Nachricht reagiert hät", "Flooo, das isch so en liebi Idee, ich freu mich!", "Flooo, bisch sicher? Das chunnt zimli spontan", "Flooo, weiss grad nöd was sege"], richtig: 0 },
+        { datum: "9. April, 20:39", frage: "Ich han dich gfrögt, öb du mis Shotglas hesch. Wänn hesch versproche, dass ich s wieder überchume?", antworten: ["Wemmer zämmä in Barcelona gsi sind", "Wemmer wieder i de Lenzerheid sind", "Wemmer eus s nächst mal wieder gsehnd", "Sölls der per Post schicke?"], richtig: 0 },
+        { datum: "12. April, 15:33", frage: "Du hesch dich am Packe gstresst. Was han ich dir gschribe, was du für s Handgepäck bruchsch?", antworten: ["Zwei Pulli, en Brief und es Shotglas", "Zwei Pulli, Sunnecreme und din Pass", "En Pulli, mis Foti und es Buech", "Nume s Handy und e Zahnbürschte"], richtig: 0 }
+      ] }
     ] },
   10: { titel: "Euses Jahr in Bilder", inhalt: [
     { typ: "zeitstrahl", intro: "Was für es Jahr, sovill isch passiert. es par gmeinsami Moment vo eus..", momente: [

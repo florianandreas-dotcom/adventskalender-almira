@@ -97,15 +97,30 @@ input[type=text],.box input:not([type]){width:100%;padding:.7rem;font:inherit;fo
 /* Türchen 9: interaktives Chat-Quiz */
 .chat-quiz .quiz-intro{margin-bottom:1rem}
 .quiz-progress{font-size:.82rem;color:var(--wine);font-weight:700;margin:.2rem 0 .65rem}
-.quiz-question{font-family:var(--hand);font-size:1.45rem;line-height:1.25;margin:.2rem 0 1rem;color:var(--ink)}
-.quiz-answers{display:grid;gap:.55rem}
-.quiz-answer{width:100%;text-align:left;padding:.8rem 1rem!important;line-height:1.35;white-space:normal;background:#fff!important;color:var(--ink)!important;border:1px solid var(--gold)!important;border-radius:8px!important;min-height:48px}
-.quiz-answer:active{transform:scale(.99)}
-.quiz-answer.correct{background:#dcebdc!important;border-color:var(--green)!important;color:#245b37!important;font-weight:700}
-.quiz-answer:disabled{opacity:1;cursor:default}
-.quiz-answer.shake{animation:shake .38s}
+.qz-thread{min-height:5.2rem;margin-bottom:.9rem}
+.qz-typing{display:flex;align-items:center;gap:.55rem;margin-top:.3rem}
+.qz-name{font-size:.78rem;color:#8a7a68}
+.qz-dots{display:inline-flex;gap:4px;background:#e9e6e1;border-radius:18px;padding:.6rem .8rem}
+.qz-dots i{width:7px;height:7px;border-radius:50%;background:#9a948b;animation:qzDot 1s infinite ease-in-out}
+.qz-dots i:nth-child(2){animation-delay:.15s}.qz-dots i:nth-child(3){animation-delay:.3s}
+@keyframes qzDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.qz-in{max-width:88%}
+.qz-in.pop{animation:qzPop .28s ease-out}
+@keyframes qzPop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.qz-bubble.quiz-question{display:inline-block;background:#e9e6e1;color:var(--ink);border-radius:18px 18px 18px 5px;padding:.7rem .95rem;font-family:inherit;font-size:1.02rem;line-height:1.35;margin:0;font-weight:400}
+.qz-date{font-size:.7rem;color:#9a8f82;margin:.25rem .4rem 0}
+.quiz-answers{display:grid;gap:.5rem;justify-items:end}
+.quiz-answer{max-width:88%;text-align:left;padding:.65rem .95rem!important;line-height:1.35;white-space:normal;background:#1e7f5a!important;color:#fff!important;border:0!important;border-radius:18px 18px 5px 18px!important;min-height:44px;transition:opacity .25s,background .25s}
+.quiz-answer:active{transform:scale(.98)}
+.quiz-answer.correct{background:#1e7f5a!important;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gold)}
+.quiz-answer.dim{opacity:.35}
+.quiz-answer:disabled{cursor:default}
+.quiz-answer.wrong{animation:qzShake .42s,qzFlash .6s}
+@keyframes qzShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+@keyframes qzFlash{0%,100%{filter:none}30%{filter:saturate(.3) brightness(.85)}}
 .quiz-next{display:block;width:100%;margin-top:.9rem}
 .quiz-complete{margin-top:1rem;text-align:center}
+.qz-read{display:inline-block;font-size:.82rem;color:#3a8fd9;font-weight:600;margin-bottom:.6rem;letter-spacing:.02em}
 
 
 /* Türchen 7 & 17 – persönliche Liebesliste */
@@ -454,3 +469,5 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .dob-it{display:flex;align-items:center;gap:12px;padding:.5rem 0;border-top:1px solid rgba(184,147,74,.35)}
 .dob-it img{flex:0 0 58px;width:58px;height:58px;object-fit:contain}
 .dob-it b{display:block;color:var(--green)}.dob-it span{display:block;font-size:.92rem;line-height:1.35;color:var(--ink)}
+.chat-quiz [hidden]{display:none!important}
+.chat-quiz .quiz-complete .fb.big{font-size:1.2rem;line-height:1.5;margin:.2rem 0 0}

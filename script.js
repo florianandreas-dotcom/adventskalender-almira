@@ -180,7 +180,7 @@ const R = {
     const punkte = shuffle(b.punkte || []);
     return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
   },
-  quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress">Frage 1 vo ${b.fragen.length}</div><h3 class="quiz-question">${esc(b.fragen[0].frage)}</h3><div class="quiz-answers">${shuffle(b.fragen[0].antworten.map((a, i) => ({ text: a, index: i }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("")}</div><p class="fb quiz-feedback" aria-live="polite"></p><button class="quiz-next" data-act="quiz-next" hidden>Witer</button><div class="quiz-complete" hidden></div></div>`,
+  quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress"></div><div class="qz-thread"><div class="qz-typing" hidden aria-live="polite"><span class="qz-name">${esc(b.tipp || "")}</span><span class="qz-dots"><i></i><i></i><i></i></span></div><div class="qz-in" hidden><div class="qz-bubble quiz-question"></div><div class="qz-date"></div></div></div><div class="quiz-answers" hidden></div><button class="quiz-next" data-act="quiz-next" hidden>${esc(b.weiter || "Witer")}</button><div class="quiz-complete" hidden></div></div>`,
   duoder: (b) => `<div class="duo"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="duo-box">${duoFrage(b, 0)}</div></div>`,
   schallplatte: (b) => { const [t1, t2] = String(b.etikett || "").split(" · "); return `<div class="rec" data-knopf="${esc(b.knopf || "Abspile")}" data-pause="${esc(b.pause || "Pause")}"><div class="rec-disc"><div class="rec-label"><b>${esc(t1)}</b><span>${esc(t2 || "")}</span></div></div><audio preload="metadata" playsinline src="${esc(b.src)}"></audio><button type="button" class="rec-btn" data-act="rec-toggle">${esc(b.knopf || "Abspile")}</button><input class="rec-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><p class="rec-time">0:00</p><p class="rec-end" hidden>${nl(b.schluss || "")}</p></div>`; },
   anruf: (b) => `<div class="anruf" data-text="${esc(b.text || "")}" data-sub="${esc(b.sub || "")}"><div class="anruf-screen"><div class="anruf-av">${esc(String(b.name || "F").charAt(0))}</div><p class="anruf-name">${esc(b.name || "")}</p><p class="anruf-sub">${esc(b.sub || "")}</p><div class="anruf-btns"><div><button type="button" class="anruf-btn rot" data-act="anruf-nein" aria-label="${esc(b.ablehnen || "Ablehnen")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span>${esc(b.ablehnen || "Ablehnen")}</span></div><div><button type="button" class="anruf-btn gruen" data-act="anruf-ja" aria-label="${esc(b.knopf || "Annehmen")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button><span>${esc(b.knopf || "Annehmen")}</span></div></div></div><audio preload="auto" playsinline src="${esc(b.src)}"></audio><p class="anruf-schluss" hidden>${esc(b.abschluss || "")}</p></div>`,
@@ -210,12 +210,21 @@ const R = {
 function renderQuizQuestion(w, b, step) {
   const q = b.fragen[step];
   w.dataset.quizStep = String(step);
+  w.dataset.quizBusy = "1";
   $(".quiz-progress", w).textContent = `Frage ${step + 1} vo ${b.fragen.length}`;
-  $(".quiz-question", w).textContent = q.frage;
-  $(".quiz-answers", w).innerHTML = shuffle(q.antworten.map((text, index) => ({ text, index }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("");
-  $(".quiz-feedback", w).textContent = "";
-  $(".quiz-feedback", w).className = "fb quiz-feedback";
-  $(".quiz-next", w).hidden = true;
+  const typing = $(".qz-typing", w), incoming = $(".qz-in", w), answers = $(".quiz-answers", w);
+  incoming.hidden = true; answers.hidden = true; $(".quiz-next", w).hidden = true;
+  typing.hidden = false;
+  clearTimeout(w._qzT);
+  w._qzT = setTimeout(() => {
+    typing.hidden = true;
+    $(".quiz-question", w).textContent = q.frage;
+    $(".qz-date", w).textContent = q.datum || "";
+    answers.innerHTML = shuffle(q.antworten.map((text, index) => ({ text, index }))).map(a => `<button class="quiz-answer" data-quiz-answer="${a.index}">${esc(a.text)}</button>`).join("");
+    incoming.hidden = false; answers.hidden = false;
+    incoming.classList.remove("pop"); void incoming.offsetWidth; incoming.classList.add("pop");
+    w.dataset.quizBusy = "";
+  }, 900);
 }
 
 // ---- Modal ----
@@ -233,6 +242,7 @@ function show(n, btn) {
   const hasCode = cur.inhalt.some((x) => x.typ === "code");
   $("#mBody").classList.toggle("gesperrt", hasCode && !A.code);
   if (hasCode && A.code) $("#mBody .code-sec").classList.add("fertig");
+  document.querySelectorAll("#mBody [data-b]").forEach((w) => { const qb = cur.inhalt[w.dataset.b]; if (qb.typ === "quiz") { w.dataset.quizStep = "0"; renderQuizQuestion(w, qb, 0); } });
   const dg = $("#mBody .duo"), db = cur.inhalt.find((x) => x.typ === "duoder");
   const cg = $("#mBody .cap"), cb = cur.inhalt.find((x) => x.typ === "captcha");
   if (cg && cb) capStage(cg, cb, "check");
@@ -295,18 +305,15 @@ $("#mBody").addEventListener("click", (e) => {
     const ok = (b.antworten || []).some((x) => norm(x) === norm($("input", w).value));
     fb.textContent = ok ? (b.loesung || "Richtig!") : T.falsch; fb.className = "fb " + (ok ? "ok" : "no");
   } else if (btn.matches("[data-quiz-answer]")) {
+    if (w.dataset.quizBusy) return;
     const step = Number(w.dataset.quizStep || 0), q = b.fragen[step];
     const chosen = Number(btn.dataset.quizAnswer);
     if (chosen !== q.richtig) {
-      btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
-      $(".quiz-feedback", w).textContent = b.falsch || "Nöd ganz, probiers nomal.";
-      $(".quiz-feedback", w).className = "fb quiz-feedback no";
+      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      try { if (navigator.vibrate) navigator.vibrate(60); } catch (_) {}
     } else {
-      w.querySelectorAll(".quiz-answer").forEach(x => { x.disabled = true; if (Number(x.dataset.quizAnswer) === q.richtig) x.classList.add("correct"); });
-      $(".quiz-feedback", w).textContent = q.feedback || "Richtig!";
-      $(".quiz-feedback", w).className = "fb quiz-feedback ok";
+      w.querySelectorAll(".quiz-answer").forEach(x => { x.disabled = true; x.classList.toggle("correct", Number(x.dataset.quizAnswer) === q.richtig); x.classList.toggle("dim", Number(x.dataset.quizAnswer) !== q.richtig); });
       $(".quiz-next", w).hidden = false;
-      $(".quiz-next", w).textContent = step === b.fragen.length - 1 ? "Abschliesse" : "Witer";
     }
   } else if (btn.matches("[data-date-choice]")) {
     const panel = btn.closest("[data-winter-date]");
@@ -485,11 +492,13 @@ $("#mBody").addEventListener("click", (e) => {
   } else if (a === "quiz-next") {
     const step = Number(w.dataset.quizStep || 0) + 1;
     if (step >= b.fragen.length) {
-      $(".quiz-feedback", w).hidden = true;
+      $(".quiz-answers", w).hidden = true;
       $(".quiz-next", w).hidden = true;
-      $(".quiz-complete", w).hidden = false;
-      $(".quiz-complete", w).textContent = b.fertig || "Alles richtig! ♥";
-      $(".quiz-complete", w).className = "quiz-complete fb ok big";
+      $(".quiz-progress", w).hidden = true;
+      const done = $(".quiz-complete", w);
+      done.hidden = false;
+      done.className = "quiz-complete";
+      done.innerHTML = `<div class="qz-read">${esc(b.gelesen || "")}</div><p class="fb ok big">${nl(b.fertig || "Alles richtig! ♥")}</p>`;
     } else {
       renderQuizQuestion(w, b, step);
     }
