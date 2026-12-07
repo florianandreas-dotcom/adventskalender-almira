@@ -187,6 +187,7 @@ const R = {
     const punkte = shuffle(b.punkte || []);
     return `<div class="love-list" data-love-list><p class="love-intro">Es git so viel, was ich a dir liebe … ❤️</p><div class="love-progress-track" aria-hidden="true"><span class="love-progress-fill" style="width:${100 / punkte.length}%"></span></div><div class="love-items">${punkte.map((p, i) => `<article class="love-item${i === 0 ? " is-visible" : ""}"${i === 0 ? "" : " hidden"}><h3>${esc(p.titel)}</h3><p>${esc(p.text)}</p></article>`).join("")}</div><button class="love-next" data-act="love-next">Nächsti Sache entdecke</button><p class="love-finish" hidden>Und no viel meh … ❤️</p></div>`;
   },
+  comic: (b) => `<div class="cmc" data-i="0"><p class="cmc-intro">${nl(b.intro || "")}</p><div class="cmc-stage"><figure class="cmc-page" data-act="cmc-zoom"><img src="${esc(b.seiten[0].bild)}" alt="${esc(b.seiten[0].titel || "")}"><span class="cmc-lupe" aria-hidden="true">⤢</span></figure></div><div class="cmc-nav"><button type="button" class="cmc-arrow" data-act="cmc-prev" aria-label="${esc(b.zurueck || "Zrugg")}" disabled>‹</button><p class="cmc-count"></p><button type="button" class="cmc-arrow" data-act="cmc-next" aria-label="${esc(b.weiter || "Witer")}">›</button></div><div class="cmc-dots">${b.seiten.map((_, k) => `<i></i>`).join("")}</div><p class="cmc-hint">${esc(b.hinweis || "")}</p><div class="cmc-end" hidden><p>${nl(b.schluss || "")}</p></div></div>`,
   quiz: (b) => `<div class="box chat-quiz" data-quiz-step="0"><p class="quiz-intro">${esc(b.intro || "")}</p><div class="quiz-progress"></div><div class="qz-thread"><div class="qz-typing" hidden aria-live="polite"><span class="qz-name">${esc(b.tipp || "")}</span><span class="qz-dots"><i></i><i></i><i></i></span></div><div class="qz-in" hidden><div class="qz-bubble quiz-question"></div><div class="qz-date"></div></div></div><div class="quiz-answers" hidden></div><button class="quiz-next" data-act="quiz-next" hidden>${esc(b.weiter || "Witer")}</button><div class="quiz-complete" hidden></div></div>`,
   duoder: (b) => `<div class="duo"><p class="siegel-intro">${esc(b.intro || "")}</p><div class="duo-box">${duoFrage(b, 0)}</div></div>`,
   schallplatte: (b) => { const [t1, t2] = String(b.etikett || "").split(" · "); return `<div class="rec" data-knopf="${esc(b.knopf || "Abspile")}" data-pause="${esc(b.pause || "Pause")}"><div class="rec-disc"><div class="rec-label"><b>${esc(t1)}</b><span>${esc(t2 || "")}</span></div></div><audio preload="metadata" playsinline src="${esc(b.src)}"></audio><button type="button" class="rec-btn" data-act="rec-toggle">${esc(b.knopf || "Abspile")}</button><input class="rec-seek" type="range" min="0" max="1000" value="0" aria-label="Position"><p class="rec-time">0:00</p><p class="rec-end" hidden>${nl(b.schluss || "")}</p></div>`; },
@@ -215,6 +216,26 @@ const R = {
   rangliste: (b) => `<div class="box rangliste"><p>${nl(b.frage)}</p><div class="ranking-list">${(b.orte || []).map((ort, i) => `<label class="ranking-row"><span class="ranking-ort">${esc(ort)}</span><select aria-label="Platz für ${esc(ort)}" data-ranking><option value="">Platz …</option>${[1,2,3,4].map(n => `<option value="${n}">${n}. Platz</option>`).join("")}</select></label>`).join("")}</div><button data-act="rank-check">Absende</button><p class="fb" aria-live="polite"></p></div>`
 };
 
+function cmcShow(w, b, i) {
+  const c = $(".cmc", w), n = b.seiten.length; i = Math.max(0, Math.min(n - 1, i)); c.dataset.i = String(i);
+  const img = $(".cmc-page img", c); img.classList.remove("in"); img.src = b.seiten[i].bild; img.alt = b.seiten[i].titel || "";
+  img.onload = () => img.classList.add("in"); if (img.complete) img.classList.add("in");
+  const kap = b.seiten.filter((x) => !x.cover).length, nr = b.seiten.slice(0, i + 1).filter((x) => !x.cover).length;
+  $(".cmc-count", c).textContent = b.seiten[i].cover ? (b.titelzeile || "") : `${b.kapitel || "Kapitel"} ${nr} vo ${kap}`;
+  c.querySelectorAll(".cmc-dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+  c.querySelector('[data-act="cmc-prev"]').disabled = i === 0; c.querySelector('[data-act="cmc-next"]').disabled = i === n - 1;
+  $(".cmc-end", c).hidden = i !== n - 1;
+  const nx = b.seiten[i + 1]; if (nx) { const pre = new Image(); pre.src = nx.bild; }
+}
+function cmcZoom(src) {
+  const z = document.createElement("div"); z.className = "cmc-zoom";
+  z.innerHTML = `<button type="button" class="cmc-zoom-x" aria-label="Schliesse">✕</button><div class="cmc-zoom-sc"><img src="${esc(src)}" alt=""></div>`;
+  const off = () => { z.remove(); document.removeEventListener("keydown", key); };
+  const key = (e) => { if (e.key === "Escape") off(); };
+  z.addEventListener("click", (e) => { if (e.target.closest(".cmc-zoom-x") || e.target === z) off(); });
+  document.addEventListener("keydown", key); document.body.appendChild(z);
+  const sc = $(".cmc-zoom-sc", z); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+}
 function renderQuizQuestion(w, b, step) {
   const q = b.fragen[step];
   w.dataset.quizStep = String(step);
@@ -247,10 +268,11 @@ function show(n, btn) {
   const A = loadA()[n] || {};
   $("#overlay .paper").classList.toggle("geheim", cur.look === "geheim");
   $("#overlay .paper").classList.toggle("uwelt", cur.look === "uwelt");
+  $("#overlay .paper").classList.toggle("comic", cur.look === "comic");
   const hasCode = cur.inhalt.some((x) => x.typ === "code");
   $("#mBody").classList.toggle("gesperrt", hasCode && !A.code);
   if (hasCode && A.code) $("#mBody .code-sec").classList.add("fertig");
-  document.querySelectorAll("#mBody [data-b]").forEach((w) => { const qb = cur.inhalt[w.dataset.b]; if (qb.typ === "quiz") { w.dataset.quizStep = "0"; renderQuizQuestion(w, qb, 0); } });
+  document.querySelectorAll("#mBody [data-b]").forEach((w) => { const qb = cur.inhalt[w.dataset.b]; if (qb.typ === "comic") cmcShow(w, qb, 0); if (qb.typ === "quiz") { w.dataset.quizStep = "0"; renderQuizQuestion(w, qb, 0); } });
   const dg = $("#mBody .duo"), db = cur.inhalt.find((x) => x.typ === "duoder");
   const cg = $("#mBody .cap"), cb = cur.inhalt.find((x) => x.typ === "captcha");
   if (cg && cb) capStage(cg, cb, "check");
@@ -309,6 +331,8 @@ $("#mBody").addEventListener("click", (e) => {
     return;
   }
   const w = btn.closest("[data-b]"), b = cur.inhalt[w.dataset.b], fb = $(".fb", w);
+  if (a === "cmc-prev" || a === "cmc-next") { const c = $(".cmc", w); cmcShow(w, b, Number(c.dataset.i) + (a === "cmc-next" ? 1 : -1)); return; }
+  if (a === "cmc-zoom") { cmcZoom($(".cmc-page img", w).src); return; }
   if (a === "check") {
     const ok = (b.antworten || []).some((x) => norm(x) === norm($("input", w).value));
     fb.textContent = ok ? (b.loesung || "Richtig!") : T.falsch; fb.className = "fb " + (ok ? "ok" : "no");
@@ -618,3 +642,12 @@ function init() {
 init();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
 setInterval(update, 60000);
+
+(() => { let x0 = null, y0 = 0;
+  $("#mBody").addEventListener("touchstart", (e) => { const st = e.target.closest(".cmc-stage"); if (!st) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  $("#mBody").addEventListener("touchend", (e) => {
+    if (x0 === null) return; const st = e.target.closest(".cmc-stage"); const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (!st || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const btn = st.closest(".cmc").querySelector(dx < 0 ? '[data-act="cmc-next"]' : '[data-act="cmc-prev"]'); if (btn && !btn.disabled) btn.click();
+  }, { passive: true });
+})();

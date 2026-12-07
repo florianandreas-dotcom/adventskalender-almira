@@ -153,72 +153,21 @@ const TUERCHEN = {
       { src: "assets/photos/tuerli10_7.jpg", datum: "18. November", titel: "Bangkok Airport", text: "Irgendwie witzig, dass das euses letzte gmeinsame Bild vo dem Jahr isch. Chotzend und schissend eus am Flughafe verabschieded, bravo." }
     ] }
   ] },
-  11: { titel: "Almira-Awards", inhalt: [
-    { typ: "awards", intro: "Es isch Ziit für d Priisverleihig. Alli Nominatione send uf Basis vo üsem Chat.", knopf: "Nächsti Uszeichnig",
-      gewinnerin: "Gwünnerin: Almira", gegenVor: "Und denn gits no en Gegepriis …",
-      schluss: "Das isch d Priisverleihig gsii. Merci, dass du mis Jahr so guet gmacht hesch.", awards: [
-      { titel: "Schriibmaschine vom Jahr", zahl: 9001, text: "9'001 Nachrichte hesch du gschickt, ich nume 7'205. Ich han nie e Chance gha." },
-      { titel: "Schatz-Weltrekord", zahl: 262, text: "262 Mal hesch du mich „Schatz“ gnännt, ich dich 155 Mal. Ich muess ufhole." },
-      { titel: "Träne-Preis", zahl: 70, text: "70 Mal 🥹 oder 😭 vo dir. Bi mir: 1. Ich han s Gfühl, mir hend da en Unterschied." },
-      { titel: "Sorry-Meisterin", zahl: 97, text: "97 Mal „sorry“ vo dir, 32 vo mir. Meischtens für Spam, nie für öpis Schlimms." },
-      { titel: "Wie-gahts-Weltmeisterin", zahl: 82, text: "82 Mal hesch du gfrägt, wie s mir gaht, 59 Mal ich dich. Ich han s immer gern ghört." },
-      { titel: "Müedeste Maa vo de Schwiz", zahl: 315, gegen: true, gewinner: "Gwünner: Flo", text: "315 Nachrichte mit „schlaf“ vo mir, 176 vo dir. Ich ha mini Kategorie gfunde." }
-    ] }
-  ] },
-  18: { titel: "My love ❤️", look: "uwelt", inhalt: [
-    { typ: "unterwasser",
-      intro: "Ich finds ja sooo toll, dass mir zäme es Hobby teiled und gmeinsam i die wunderschöni Unterwasserwelt iitauche chönd! Es isch öppis ganz Bsundrigs für mich, die Momänt mit dir därfe z teile und immer wieder zeme Neus z entdecke. Das isch öpis, wo ich unglaublich a dir liebe.",
-      foto: "assets/photos/tauchen.jpg", fotoText: "Buddys underwater",
-      uebergang: "A little something for you",
-      geschenk: "Han no es chliises Gschenk für dich vorbereitet, wo i de Lenzerheid uf dich wartet.  Du muesch zum Glück nöd bis denn warte sondern därfschs hüt scho mal als Foti aluege. S Original wartet uf dich. ❤️\nLove youu ❤️",
-      bild: "assets/photos/schildkroete-bild.jpg", tipp: "Wetsch gseh, was uf dich wartet?",
-      schluss: "S Original wartet uf dich i de Lenzerheid. Ich freu mich, dirs persönlich z schenke. ❤️" }
-  ] },
-  19: { titel: "Dobble", inhalt: [
-    { typ: "dobble", intro: "Hüt chasch leider nur geg dich selber spiele, aber wünsch der viel Spass ❤️",
-      rundeText: "Runde", rekordText: "Din Rekord", startKnopf: "Spiel starte", ergebnisTitel: "Gschafft!", gesamtzeit: "Gsamtziit",
-      neuerRekord: "Neue Rekord!", ersterRekord: "Din erste Rekord!", nochmal: "Nomal spiele", infoKnopf: "Alli Symbol aluege", infoTitel: "Alli Symbol", zurueck: "Zrug",
-      symbole: [
-      { name: "Camper", bild: "assets/symbole/01-camper.png", text: "Euses rollende Zimmer z Australie." },
-      { name: "Känguru", bild: "assets/symbole/02-kaengeru.png", text: "Hesch das Foti im Chopf wo du au wie es Känguru i de hocki bisch?" },
-      { name: "Schildkrot", bild: "assets/symbole/03-schildkroete.png", text: "Die vo Koh Chang under Wasser" },
-      { name: "Bialetti", bild: "assets/symbole/04-bialetti.png", text: "Natürlich eigentlich in Kombination mit eusem Milchschümer." },
-      { name: "Taucherbrülle", bild: "assets/symbole/05-taucherbrille.png", text: "Euses Ticket id Unterwasserwelt." },
-      { name: "Roller", bild: "assets/symbole/06-roller.png", text: "Din persönliche Grab Fahrer" },
-      { name: "Bierturm", bild: "assets/symbole/07-bierturm.png", text: "Münd namal uf Phnom Penh" },
-      { name: "Discochugle", bild: "assets/symbole/08-discokugel.png", text: "Für alli eusi gmeinsame Partynächt." },
-      { name: "Moskito", bild: "assets/symbole/09-moskito.png", text: "Dä Plagegeischt vo Asie." },
-      { name: "Boot", bild: "assets/symbole/10-longboat.png", text: "Schifffahre liebemer." },
-      { name: "Angkor Wat", bild: "assets/symbole/11-angkorwat.png", text: "Natürlich zum Sunneufgang." },
-      { name: "Buddha-Statue", bild: "assets/symbole/12-buddha.png", text: "Ich find die mit beidne Ärm nach use no." },
-      { name: "Pelikan", bild: "assets/symbole/13-pelikan.png", text: "Du nebed ihm isch eis vo mine Lieblingsfotis." },
-      { name: "Reisepass", bild: "assets/symbole/14-reisepass.png", text: "Gmeinsam am Stempel sammle (oder nöd Abstämple lah)." },
-      { name: "Ski & Snowboard", bild: "assets/symbole/15-skisnowboard.png", text: "Euse WOW Moment." },
-      { name: "Schneeberge", bild: "assets/symbole/16-schneeberg.png", text: "Und namal euse WOW Moment." },
-      { name: "Postkarte", bild: "assets/symbole/17-postkarte.png", text: "Grüess us de Ferni." },
-      { name: "SAC-Hütte", bild: "assets/symbole/18-saccabane.png", text: "En gmeinsame Summertraum." },
-      { name: "Alti Kinokamera", bild: "assets/symbole/19-kinokamera.png", text: "Für s Cinema und alli eusi Filmäbige." },
-      { name: "Wanderschueh", bild: "assets/symbole/20-wanderschuh.png", text: "Kein Berg isch z hoch." },
-      { name: "Thai Curry", bild: "assets/symbole/21-thaicurry.png", text: "Scharf, genau so wie du s liebsch." },
-      { name: "Tuk-Tuk", bild: "assets/symbole/22-tuktuk.png", text: "Wo blibt eusi Fahrt im Party Tuk-Tuk?." },
-      { name: "Hängematte", bild: "assets/symbole/23-haengematte.png", text: "Nüt tue, aber zäme." },
-      { name: "Falafel-Wrap", bild: "assets/symbole/24-falafelwrap.png", text: "Danke bisch au vegii." },
-      { name: "Flip-Flop", bild: "assets/symbole/25-flipflop.png", text: "De einzig Schueh wo mir uf Reise bruched. Ab und zue en Neue." },
-      { name: "Fruchtsaft", bild: "assets/symbole/26-fruchtsaft.png", text: "Frisch presst, Mango, Ananas, Passionsfrucht." },
-      { name: "Backpack", bild: "assets/symbole/27-backpack.png", text: "Alles was mir bruched passt inen vill chlinnere." },
-      { name: "Höhli", bild: "assets/symbole/28-hoehle.png", text: "Mit dir ah minere Site getraui mich sogar inere Höhli in Pool." },
-      { name: "Badehose & Bikini", bild: "assets/symbole/29-badehose.png", text: "Hauptsach s Meer isch i de Nächi." },
-      { name: "Mekong-Flussdelfin", bild: "assets/symbole/30-flussdelfin.png", text: "Und s beste Esse überhaupt." },
-      { name: "Tofu", bild: "assets/symbole/31-tofu.png", text: "& Fried Rice." }
+  11: { titel: "Eusi Gschicht", look: "comic", inhalt: [
+    { typ: "comic", intro: "Acht Kapitel us eusem Läbe. Es isch en Comic worde, wo mir beidi drin vorchömed. Nimm der Ziit zum Blättere.",
+      kapitel: "Kapitel", zurueck: "Zrugg", weiter: "Witer", hinweis: "Tipp uf s Bild zum Vergrössere",
+      schluss: "Freu mich druf so vill wiiteri Kapitel gmeinsam zschriebe. ♥",
+      seiten: [
+        { titel: "Titelbild", bild: "assets/comic/titel.jpg", cover: true },
+        { titel: "Eine Silvesternacht", bild: "assets/comic/kapitel1.jpg" },
+        { titel: "Nur eine Saison … oder doch nicht?", bild: "assets/comic/kapitel2.jpg" },
+        { titel: "Zwei Flüge, zwei Richtungen", bild: "assets/comic/kapitel3.jpg" },
+        { titel: "Der Anruf, der alles veränderte", bild: "assets/comic/kapitel4.jpg" },
+        { titel: "Wiedersehen am anderen Ende der Welt", bild: "assets/comic/kapitel5.jpg" },
+        { titel: "Zwei Monate auf verschiedenen Kontinenten", bild: "assets/comic/kapitel6.jpg" },
+        { titel: "Südostasien, endlich wieder zusammen", bild: "assets/comic/kapitel7.jpg" },
+        { titel: "Zurück in die Berge und ein neues Kapitel", bild: "assets/comic/kapitel8.jpg" }
       ] }
-  ] },
-  21: { titel: "Uf Abwege", inhalt: [
-    { typ: "brief", signatur: false, text: "Öpis, wo ich so toll a dir finde, isch dini Energie und din Entdecker-Drang. Ich liebs, mit dir uf Abwege z grate. Mir selber mach ich scho chli Gedanke, ob das no okay isch, was mer grad mached, oder ob s nöd vilicht gfährlich wird. Aber du bisch nöd z stoppe, bevor mer am Ziel sind. Es het ja schliesslich chlini Weg-Markierige, es mues ja scho zu irgend emne Ort füehre, oder?\n\nWeisch, um wele Ort sichs handlet?" },
-    { typ: "wegmarken", titel: "Folg de Wegmarkierige …", knopf: "Wegmarkierig", src: "assets/photos/tuerli2.jpg", hinweise: [
-      "Es isch en Nationalpark, wo Regewald uf s Meer trifft.",
-      "Dört stönd bi Sunneufgang Wallabys am Strand.",
-      "Z Australie, öppe 50 Kilometer nördlich vo Mackay."
-    ] }
   ] },
   12: { titel: "Du oder ich?", reset: true, inhalt: [
     { typ: "duoder", intro: "Wer vo eus beidne isch eigentlich…? Ich han mini Antworte scho gä. Bisch du gliicher Meinig?",
@@ -291,7 +240,7 @@ const TUERCHEN = {
       { zahl: 334, gold: true, text: "Mal hemmer eus ich lieb dich gschribe.", extra: "Flo 172 · Almira 162" }
     ] }
   ] },
-  16: { titel: "Sicherheitsprüefig", reset: true, inhalt: [
+  16: { titel: "Ragebait", reset: true, inhalt: [
     { typ: "captcha", kopf: "assets/photos/flo-kopf.png", bilder: ["assets/photos/cartoon_1.jpg", "assets/photos/cartoon_2.jpg", "assets/photos/cartoon_3.jpg", "assets/photos/cartoon_4.jpg", "assets/photos/cartoon_5.jpg", "assets/photos/cartoon_6.jpg"],
       intro: "Bevor s los gaht: Bewiis, dass du kei Roboter bisch.", checkLabel: "Ich bin kein Roboter",
       dodge: ["Haha, versuechs namal.", "Fast. Nomal.", "Okay, okay. Du dörfsch."],
@@ -304,4 +253,75 @@ const TUERCHEN = {
       schluss: "Ahh, mängisch nerv ich dich ja scho gern absichtlich. Danke, dass du mich trotzdem immer liebsch, wenn ich mir uf dini Chöste en Spass erlaube. Du wünschisch dir für mich, dass mis innere Chind nie verschwindet, und weisch, dass du dur das au mit dene chline Späss muesch läbe.\n\nMit gaaaanz viel Liebi, min Lieblingsmensch ❤️" }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
+};
+
+// Reserve: fertige Türchen, die gerade keinen Platz haben (nicht im Kalender sichtbar)
+const RESERVE = {
+  awards: { titel: "Almira-Awards", inhalt: [
+    { typ: "awards", intro: "Es isch Ziit für d Priisverleihig. Alli Nominatione send uf Basis vo üsem Chat.", knopf: "Nächsti Uszeichnig",
+      gewinnerin: "Gwünnerin: Almira", gegenVor: "Und denn gits no en Gegepriis …",
+      schluss: "Das isch d Priisverleihig gsii. Merci, dass du mis Jahr so guet gmacht hesch.", awards: [
+      { titel: "Schriibmaschine vom Jahr", zahl: 9001, text: "9'001 Nachrichte hesch du gschickt, ich nume 7'205. Ich han nie e Chance gha." },
+      { titel: "Schatz-Weltrekord", zahl: 262, text: "262 Mal hesch du mich „Schatz“ gnännt, ich dich 155 Mal. Ich muess ufhole." },
+      { titel: "Träne-Preis", zahl: 70, text: "70 Mal 🥹 oder 😭 vo dir. Bi mir: 1. Ich han s Gfühl, mir hend da en Unterschied." },
+      { titel: "Sorry-Meisterin", zahl: 97, text: "97 Mal „sorry“ vo dir, 32 vo mir. Meischtens für Spam, nie für öpis Schlimms." },
+      { titel: "Wie-gahts-Weltmeisterin", zahl: 82, text: "82 Mal hesch du gfrägt, wie s mir gaht, 59 Mal ich dich. Ich han s immer gern ghört." },
+      { titel: "Müedeste Maa vo de Schwiz", zahl: 315, gegen: true, gewinner: "Gwünner: Flo", text: "315 Nachrichte mit „schlaf“ vo mir, 176 vo dir. Ich ha mini Kategorie gfunde." }
+    ] }
+  ] },
+  18: { titel: "My love ❤️", look: "uwelt", inhalt: [
+    { typ: "unterwasser",
+      intro: "Ich finds ja sooo toll, dass mir zäme es Hobby teiled und gmeinsam i die wunderschöni Unterwasserwelt iitauche chönd! Es isch öppis ganz Bsundrigs für mich, die Momänt mit dir därfe z teile und immer wieder zeme Neus z entdecke. Das isch öpis, wo ich unglaublich a dir liebe.",
+      foto: "assets/photos/tauchen.jpg", fotoText: "Buddys underwater",
+      uebergang: "A little something for you",
+      geschenk: "Han no es chliises Gschenk für dich vorbereitet, wo i de Lenzerheid uf dich wartet.  Du muesch zum Glück nöd bis denn warte sondern därfschs hüt scho mal als Foti aluege. S Original wartet uf dich. ❤️\nLove youu ❤️",
+      bild: "assets/photos/schildkroete-bild.jpg", tipp: "Wetsch gseh, was uf dich wartet?",
+      schluss: "S Original wartet uf dich i de Lenzerheid. Ich freu mich, dirs persönlich z schenke. ❤️" }
+  ] },
+  19: { titel: "Dobble", inhalt: [
+    { typ: "dobble", intro: "Hüt chasch leider nur geg dich selber spiele, aber wünsch der viel Spass ❤️",
+      rundeText: "Runde", rekordText: "Din Rekord", startKnopf: "Spiel starte", ergebnisTitel: "Gschafft!", gesamtzeit: "Gsamtziit",
+      neuerRekord: "Neue Rekord!", ersterRekord: "Din erste Rekord!", nochmal: "Nomal spiele", infoKnopf: "Alli Symbol aluege", infoTitel: "Alli Symbol", zurueck: "Zrug",
+      symbole: [
+      { name: "Camper", bild: "assets/symbole/01-camper.png", text: "Euses rollende Zimmer z Australie." },
+      { name: "Känguru", bild: "assets/symbole/02-kaengeru.png", text: "Hesch das Foti im Chopf wo du au wie es Känguru i de hocki bisch?" },
+      { name: "Schildkrot", bild: "assets/symbole/03-schildkroete.png", text: "Die vo Koh Chang under Wasser" },
+      { name: "Bialetti", bild: "assets/symbole/04-bialetti.png", text: "Natürlich eigentlich in Kombination mit eusem Milchschümer." },
+      { name: "Taucherbrülle", bild: "assets/symbole/05-taucherbrille.png", text: "Euses Ticket id Unterwasserwelt." },
+      { name: "Roller", bild: "assets/symbole/06-roller.png", text: "Din persönliche Grab Fahrer" },
+      { name: "Bierturm", bild: "assets/symbole/07-bierturm.png", text: "Münd namal uf Phnom Penh" },
+      { name: "Discochugle", bild: "assets/symbole/08-discokugel.png", text: "Für alli eusi gmeinsame Partynächt." },
+      { name: "Moskito", bild: "assets/symbole/09-moskito.png", text: "Dä Plagegeischt vo Asie." },
+      { name: "Boot", bild: "assets/symbole/10-longboat.png", text: "Schifffahre liebemer." },
+      { name: "Angkor Wat", bild: "assets/symbole/11-angkorwat.png", text: "Natürlich zum Sunneufgang." },
+      { name: "Buddha-Statue", bild: "assets/symbole/12-buddha.png", text: "Ich find die mit beidne Ärm nach use no." },
+      { name: "Pelikan", bild: "assets/symbole/13-pelikan.png", text: "Du nebed ihm isch eis vo mine Lieblingsfotis." },
+      { name: "Reisepass", bild: "assets/symbole/14-reisepass.png", text: "Gmeinsam am Stempel sammle (oder nöd Abstämple lah)." },
+      { name: "Ski & Snowboard", bild: "assets/symbole/15-skisnowboard.png", text: "Euse WOW Moment." },
+      { name: "Schneeberge", bild: "assets/symbole/16-schneeberg.png", text: "Und namal euse WOW Moment." },
+      { name: "Postkarte", bild: "assets/symbole/17-postkarte.png", text: "Grüess us de Ferni." },
+      { name: "SAC-Hütte", bild: "assets/symbole/18-saccabane.png", text: "En gmeinsame Summertraum." },
+      { name: "Alti Kinokamera", bild: "assets/symbole/19-kinokamera.png", text: "Für s Cinema und alli eusi Filmäbige." },
+      { name: "Wanderschueh", bild: "assets/symbole/20-wanderschuh.png", text: "Kein Berg isch z hoch." },
+      { name: "Thai Curry", bild: "assets/symbole/21-thaicurry.png", text: "Scharf, genau so wie du s liebsch." },
+      { name: "Tuk-Tuk", bild: "assets/symbole/22-tuktuk.png", text: "Wo blibt eusi Fahrt im Party Tuk-Tuk?." },
+      { name: "Hängematte", bild: "assets/symbole/23-haengematte.png", text: "Nüt tue, aber zäme." },
+      { name: "Falafel-Wrap", bild: "assets/symbole/24-falafelwrap.png", text: "Danke bisch au vegii." },
+      { name: "Flip-Flop", bild: "assets/symbole/25-flipflop.png", text: "De einzig Schueh wo mir uf Reise bruched. Ab und zue en Neue." },
+      { name: "Fruchtsaft", bild: "assets/symbole/26-fruchtsaft.png", text: "Frisch presst, Mango, Ananas, Passionsfrucht." },
+      { name: "Backpack", bild: "assets/symbole/27-backpack.png", text: "Alles was mir bruched passt inen vill chlinnere." },
+      { name: "Höhli", bild: "assets/symbole/28-hoehle.png", text: "Mit dir ah minere Site getraui mich sogar inere Höhli in Pool." },
+      { name: "Badehose & Bikini", bild: "assets/symbole/29-badehose.png", text: "Hauptsach s Meer isch i de Nächi." },
+      { name: "Mekong-Flussdelfin", bild: "assets/symbole/30-flussdelfin.png", text: "Und s beste Esse überhaupt." },
+      { name: "Tofu", bild: "assets/symbole/31-tofu.png", text: "& Fried Rice." }
+      ] }
+  ] },
+  21: { titel: "Uf Abwege", inhalt: [
+    { typ: "brief", signatur: false, text: "Öpis, wo ich so toll a dir finde, isch dini Energie und din Entdecker-Drang. Ich liebs, mit dir uf Abwege z grate. Mir selber mach ich scho chli Gedanke, ob das no okay isch, was mer grad mached, oder ob s nöd vilicht gfährlich wird. Aber du bisch nöd z stoppe, bevor mer am Ziel sind. Es het ja schliesslich chlini Weg-Markierige, es mues ja scho zu irgend emne Ort füehre, oder?\n\nWeisch, um wele Ort sichs handlet?" },
+    { typ: "wegmarken", titel: "Folg de Wegmarkierige …", knopf: "Wegmarkierig", src: "assets/photos/tuerli2.jpg", hinweise: [
+      "Es isch en Nationalpark, wo Regewald uf s Meer trifft.",
+      "Dört stönd bi Sunneufgang Wallabys am Strand.",
+      "Z Australie, öppe 50 Kilometer nördlich vo Mackay."
+    ] }
+  ] }
 };

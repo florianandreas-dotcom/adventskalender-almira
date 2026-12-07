@@ -486,3 +486,29 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .cap-box .cap-nextbtn{display:block;width:100%}
 .cap-box .cap-nextbtn[hidden],.cap-fin[hidden]{display:none}
 .cap-wertung{margin:0 0 1rem;font-family:var(--hand);font-size:1.7rem;line-height:1.25;color:var(--wine);animation:loveReveal .6s ease both}
+
+/* Türchen 11: Comic */
+.paper.comic{background:radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,240,200,.75),transparent 60%),radial-gradient(1px 1px at 78% 8%,rgba(255,240,200,.6),transparent 60%),radial-gradient(1.4px 1.4px at 44% 36%,rgba(255,240,200,.5),transparent 60%),radial-gradient(1px 1px at 90% 52%,rgba(255,240,200,.55),transparent 60%),radial-gradient(1.2px 1.2px at 22% 70%,rgba(255,240,200,.5),transparent 60%),radial-gradient(1px 1px at 64% 86%,rgba(255,240,200,.6),transparent 60%),linear-gradient(170deg,#262b5c 0%,#161b3f 55%,#2b2250 100%);color:#f3e6d0;border-color:var(--gold)}
+.comic h2{color:#f2d994}.comic .mDatum{color:#d9b565}.comic .close{color:#f2d994}
+.cmc-intro{margin:.2rem 0 1rem;text-align:center;line-height:1.6;color:#efe2c8}
+.cmc-stage{position:relative;touch-action:pan-y}
+.cmc-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:.9rem}
+.cmc-page{position:relative;flex:1;min-width:0;margin:0;padding:7px;background:#f6ecd6;border-radius:4px;box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 0 1px rgba(120,90,40,.25);cursor:zoom-in}
+.cmc-page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent);border-radius:4px 0 0 4px;pointer-events:none}
+.cmc-page img{display:block;width:100%;height:auto;opacity:0;transition:opacity .45s}
+.cmc-page img.in{opacity:1}
+.cmc-lupe{position:absolute;right:12px;bottom:12px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(22,27,63,.78);color:#f2d994;font-size:1rem}
+.cmc-arrow{flex:0 0 52px;width:52px;height:44px;padding:0 0 .15rem;border:1px solid rgba(217,181,101,.6);border-radius:22px;background:rgba(255,250,240,.08);color:#f2d994;font-size:1.9rem;line-height:1;-webkit-tap-highlight-color:transparent}
+.cmc-arrow:disabled{opacity:.25}
+.cmc-count{margin:0;text-align:center;font-family:var(--hand);font-size:1.5rem;color:#f2d994}
+.cmc-dots{display:flex;justify-content:center;gap:7px;margin-top:.7rem}
+.cmc-dots i{width:8px;height:8px;border-radius:50%;background:rgba(243,230,208,.28);transition:background .3s,transform .3s}
+.cmc-dots i.on{background:#f2d994;transform:scale(1.35)}
+.cmc-hint{margin:.8rem 0 0;text-align:center;font-size:.8rem;color:#b9ad95}
+.cmc-end{margin-top:1.1rem;padding:1rem;text-align:center;border-top:1px solid rgba(217,181,101,.4);font-family:var(--hand);font-size:1.7rem;line-height:1.3;color:#f2d994;animation:loveReveal .8s ease both}
+.cmc-end[hidden]{display:none}
+.cmc-end p{margin:0}
+.cmc-zoom{position:fixed;inset:0;z-index:1000;background:rgba(8,10,28,.96)}
+.cmc-zoom-sc{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:56px 0 24px}
+.cmc-zoom-sc img{display:block;width:200%;max-width:none;height:auto;margin:0}
+.cmc-zoom-x{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(246,236,214,.95);color:#161b3f;font-size:1.2rem}
