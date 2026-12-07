@@ -252,23 +252,6 @@ const TUERCHEN = {
       bewertung: { frage: "Wie nervig ich das gsii?", tief: "fast gar nöd", hoch: "abartig", auswertung: "Dini Wertig: Ø {n} Nerv-Sterne. Aber 5 vo 5 Herze. ♥" },
       schluss: "Ahh, mängisch nerv ich dich ja scho gern absichtlich. Danke, dass du mich trotzdem immer liebsch, wenn ich mir uf dini Chöste en Spass erlaube. Du wünschisch dir für mich, dass mis innere Chind nie verschwindet, und weisch, dass du dur das au mit dene chline Späss muesch läbe.\n\nMit gaaaanz viel Liebi, min Lieblingsmensch ❤️" }
   ] },
-  24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
-};
-
-// Reserve: fertige Türchen, die gerade keinen Platz haben (nicht im Kalender sichtbar)
-const RESERVE = {
-  awards: { titel: "Almira-Awards", inhalt: [
-    { typ: "awards", intro: "Es isch Ziit für d Priisverleihig. Alli Nominatione send uf Basis vo üsem Chat.", knopf: "Nächsti Uszeichnig",
-      gewinnerin: "Gwünnerin: Almira", gegenVor: "Und denn gits no en Gegepriis …",
-      schluss: "Das isch d Priisverleihig gsii. Merci, dass du mis Jahr so guet gmacht hesch.", awards: [
-      { titel: "Schriibmaschine vom Jahr", zahl: 9001, text: "9'001 Nachrichte hesch du gschickt, ich nume 7'205. Ich han nie e Chance gha." },
-      { titel: "Schatz-Weltrekord", zahl: 262, text: "262 Mal hesch du mich „Schatz“ gnännt, ich dich 155 Mal. Ich muess ufhole." },
-      { titel: "Träne-Preis", zahl: 70, text: "70 Mal 🥹 oder 😭 vo dir. Bi mir: 1. Ich han s Gfühl, mir hend da en Unterschied." },
-      { titel: "Sorry-Meisterin", zahl: 97, text: "97 Mal „sorry“ vo dir, 32 vo mir. Meischtens für Spam, nie für öpis Schlimms." },
-      { titel: "Wie-gahts-Weltmeisterin", zahl: 82, text: "82 Mal hesch du gfrägt, wie s mir gaht, 59 Mal ich dich. Ich han s immer gern ghört." },
-      { titel: "Müedeste Maa vo de Schwiz", zahl: 315, gegen: true, gewinner: "Gwünner: Flo", text: "315 Nachrichte mit „schlaf“ vo mir, 176 vo dir. Ich ha mini Kategorie gfunde." }
-    ] }
-  ] },
   18: { titel: "My love ❤️", look: "uwelt", inhalt: [
     { typ: "unterwasser",
       intro: "Ich finds ja sooo toll, dass mir zäme es Hobby teiled und gmeinsam i die wunderschöni Unterwasserwelt iitauche chönd! Es isch öppis ganz Bsundrigs für mich, die Momänt mit dir därfe z teile und immer wieder zeme Neus z entdecke. Das isch öpis, wo ich unglaublich a dir liebe.",
@@ -322,6 +305,23 @@ const RESERVE = {
       "Es isch en Nationalpark, wo Regewald uf s Meer trifft.",
       "Dört stönd bi Sunneufgang Wallabys am Strand.",
       "Z Australie, öppe 50 Kilometer nördlich vo Mackay."
+    ] }
+  ] },
+  24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
+};
+
+// Reserve: fertige Türchen, die gerade keinen Platz haben (nicht im Kalender sichtbar)
+const RESERVE = {
+  awards: { titel: "Almira-Awards", inhalt: [
+    { typ: "awards", intro: "Es isch Ziit für d Priisverleihig. Alli Nominatione send uf Basis vo üsem Chat.", knopf: "Nächsti Uszeichnig",
+      gewinnerin: "Gwünnerin: Almira", gegenVor: "Und denn gits no en Gegepriis …",
+      schluss: "Das isch d Priisverleihig gsii. Merci, dass du mis Jahr so guet gmacht hesch.", awards: [
+      { titel: "Schriibmaschine vom Jahr", zahl: 9001, text: "9'001 Nachrichte hesch du gschickt, ich nume 7'205. Ich han nie e Chance gha." },
+      { titel: "Schatz-Weltrekord", zahl: 262, text: "262 Mal hesch du mich „Schatz“ gnännt, ich dich 155 Mal. Ich muess ufhole." },
+      { titel: "Träne-Preis", zahl: 70, text: "70 Mal 🥹 oder 😭 vo dir. Bi mir: 1. Ich han s Gfühl, mir hend da en Unterschied." },
+      { titel: "Sorry-Meisterin", zahl: 97, text: "97 Mal „sorry“ vo dir, 32 vo mir. Meischtens für Spam, nie für öpis Schlimms." },
+      { titel: "Wie-gahts-Weltmeisterin", zahl: 82, text: "82 Mal hesch du gfrägt, wie s mir gaht, 59 Mal ich dich. Ich han s immer gern ghört." },
+      { titel: "Müedeste Maa vo de Schwiz", zahl: 315, gegen: true, gewinner: "Gwünner: Flo", text: "315 Nachrichte mit „schlaf“ vo mir, 176 vo dir. Ich ha mini Kategorie gfunde." }
     ] }
   ] }
 };
