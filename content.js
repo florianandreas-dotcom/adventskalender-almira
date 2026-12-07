@@ -120,13 +120,13 @@ const TUERCHEN = {
     ] }
   ] },
   8: { titel: "Euses Winter-Date", inhalt: [
-    { typ: "winterdate", intro: "4 Erlebnis - 1 Wunsch. Suech dir es Date us, uf das du am meiste Luscht hesch. De Rest übernimm ich. ❤️",
+    { typ: "winterdate", intro: "4 Erlebnis - 1 Wunsch. Suech dir es Date us, uf das du am meiste Lust hesch. Ich lueg für der Rest. ❤️",
       label: "WÄHL EUSES WINTER-DATE", kicker: "ERLEBNIS", detailLabel: "DIS USGWÄHLTE ERLEBNIS", dates: [
-      { id: "hamam", nummer: "01", titel: "Wellness-Usziit", name: "Hamam im Schweizerhof", icon: "hamam", beschreibung: "Abtauche, Wärmi gnüsse und de Alltag für es paar Stunde vergesse." },
+      { id: "hamam", nummer: "01", titel: "Wellness-Usziit", name: "Hamam im Schwizerhof", icon: "hamam", beschreibung: "Abtauche, Wärmi gnüsse und de Alltag für es paar Stunde vergesse." },
       { id: "schneeschuh", nummer: "02", titel: "Winterabentüür", name: "Schneeschuehwanderig", icon: "schneeschuh", beschreibung: "Zäme dur verschneiti Landschaft stapfe und d Winterrueh gnüsse." },
-      { id: "eislauf", nummer: "03", titel: "Ufs Glattiis", name: "Schlittschuehlaufe bim WOW Plaza", icon: "eislauf", beschreibung: "Zäme e Rundi uf em Iis treie – und vilicht au mal uf em Füdli lande." },
+      { id: "eislauf", nummer: "03", titel: "Ufs Glattiis", name: "Schlittschuehlaufe bim WOW Plaza", icon: "eislauf", beschreibung: "Zäme e Rundi uf em Iis treie und en Glüewii trinke." },
       { id: "rothorn", nummer: "04", titel: "Über de Wolke", name: "Sunneufgangs-Brunch ufem Rothorn", icon: "sonnenaufgang", beschreibung: "Früeh uufstah, de Sunneufgang bestune und zäme zmörgele." }
-    ], bestaetigung: "Sehr e tolli Wahl, ich freu mich scho jetzt! Kommunizier mir dini Wahl, und ich lueg für de rest. Und wennd ganz e liebi bisch, chömer ja vielicht au no e anderi Wahl zeme umsetze." }
+    ], bestaetigung: "Tolli Wahl, ich freu mich scho jetzt! Seg mer dini Wahl, und ich lueg dases stattfindet. Und wennd ganz e liebi bisch, chömer ja vielicht au no e anderi Wahl zeme umsetze." }
   ] },
   9: { titel: "Weisch no?", inhalt: [
       { typ: "quiz", intro: "Wie guet kennsch du euse Chatverlauf? Drü Frage, nume e Antwort stimmt.", fragen: [
