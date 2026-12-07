@@ -94,6 +94,44 @@ function capStage(g, b, st) {
     box.innerHTML = `<p class="cap-nein">${esc(b.ergebnis.titel)}</p><p class="cap-sub">${esc(b.ergebnis.unter)}</p><div class="cap-btns"><button type="button" class="cap-ok" data-act="cap-weiter">${esc(b.ergebnis.knopf)}</button></div>`;
   } else { g._b = 0; capBild(g, b); }
 }
+function dobKarten() {
+  const L = [];
+  for (let m = 0; m < 5; m++) for (let c = 0; c < 5; c++) { const l = []; for (let x = 0; x < 5; x++) l.push(x * 5 + ((m * x + c) % 5)); l.push(25 + m); L.push(l); }
+  for (let c = 0; c < 5; c++) { const l = []; for (let y = 0; y < 5; y++) l.push(c * 5 + y); l.push(30); L.push(l); }
+  L.push([25, 26, 27, 28, 29, 30]);
+  return L;
+}
+function dobLayout() {
+  const a0 = Math.random() * 360, rr = (a, b) => a + Math.random() * (b - a);
+  const it = [{ x: 0, y: 0, r: rr(0.24, 0.31), rot: rr(-110, 110) }];
+  for (let k = 0; k < 5; k++) { const a = (a0 + k * 72 + rr(-6, 6)) * Math.PI / 180, d = rr(0.64, 0.67); it.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, r: rr(0.21, 0.27), rot: rr(-110, 110) }); }
+  return it;
+}
+const dobZeit = (ms, k = 1) => { const f = k === 2 ? 100 : 10, t = Math.round(ms / (1000 / f)) / f, m = Math.floor(t / 60); return m + ":" + (t - m * 60).toFixed(k).padStart(k + 3, "0"); };
+const dobBest = () => { try { const v = localStorage.getItem(KEY + "-dobble"); return v ? +v : null; } catch (e) { return null; } };
+const dobSave = (ms) => { try { localStorage.setItem(KEY + "-dobble", String(Math.round(ms))); } catch (e) {} };
+function dobCard(ids, lay, b, demo) {
+  return `<div class="dob-card${demo ? " dob-demo" : ""}">${ids.map((id, i) => { const p = lay[i], s = b.symbole[id]; return `<${demo ? "span" : "button type=\"button\" data-act=\"dob-pick\" data-id=\"" + id + "\""} class="dob-sym" style="left:${(50 + p.x * 50).toFixed(2)}%;top:${(50 + p.y * 50).toFixed(2)}%;width:${(p.r * 108).toFixed(2)}%;height:${(p.r * 108).toFixed(2)}%"${demo ? "" : ` aria-label="${esc(s.name)}"`}><img src="${esc(s.bild)}" alt="" draggable="false" style="transform:rotate(${p.rot.toFixed(0)}deg)"></${demo ? "span" : "button"}>`; }).join("")}</div>`;
+}
+function dobStart(b) {
+  const best = dobBest(), ids = mix([...Array(b.symbole.length).keys()]).slice(0, 6);
+  return `<div class="dob-start">${dobCard(ids, dobLayout(), b, true)}<p class="dob-greet">${esc(b.intro || "")}</p>${best !== null ? `<p class="dob-rec">${esc(b.rekordText)}: <b>${dobZeit(best, 2)}</b></p>` : ""}<button type="button" class="dob-btn" data-act="dob-start">${esc(b.startKnopf)}</button></div>`;
+}
+function dobRunde(g, b) {
+  const d = g._d, r = d.r[d.i], n = d.r.length; clearInterval(d.iv);
+  $(".dob-box", g).innerHTML = `<div class="dob-kopf"><span>${esc(b.rundeText)} ${d.i + 1} vo ${n}</span><span class="dob-zeit">0:00.0</span></div><div class="dob-prog">${d.r.map((_, k) => `<i class="${k < d.i ? "f" : k === d.i ? "a" : ""}"></i>`).join("")}</div><div class="dob-karten neu">${dobCard(r.A, r.la, b)}${dobCard(r.B, r.lb, b)}</div>`;
+  d.lock = false; d.t0 = performance.now() + 450;
+  const zt = $(".dob-zeit", g), sum = d.t.reduce((s, x) => s + x, 0);
+  d.iv = setInterval(() => { zt.textContent = dobZeit(sum + Math.max(0, performance.now() - d.t0)); }, 100);
+}
+function dobEnde(g, b) {
+  const d = g._d, tot = d.t.reduce((s, x) => s + x, 0), alt = dobBest(), neu = alt === null || tot < alt;
+  if (neu) dobSave(tot);
+  const best = neu ? tot : alt;
+  const konf = neu ? `<div class="dob-konf">${Array.from({ length: 24 }, (_, i) => `<i style="left:${Math.round(prnd(i, 11) * 96)}%;background:${["#e6b73c", "#c8423b", "#3aa6a0", "#7fb069", "#ec9aa8"][i % 5]};animation-delay:${(prnd(i, 12) * 1.2).toFixed(2)}s"></i>`).join("")}</div>` : "";
+  g._res = `<div class="dob-erg">${konf}<p class="dob-ueb">${esc(b.ergebnisTitel)}</p><p class="dob-gross">${dobZeit(tot, 2)}</p><p class="dob-sub">${esc(b.gesamtzeit)}</p>${neu ? `<p class="dob-neu">🏆 ${esc(alt === null ? b.ersterRekord : b.neuerRekord)}</p>` : `<p class="dob-rec">${esc(b.rekordText)}: <b>${dobZeit(best, 2)}</b></p>`}<div class="dob-chips">${d.t.map((x, i) => `<span>${i + 1}: ${dobZeit(x)}</span>`).join("")}</div><button type="button" class="dob-btn" data-act="dob-start">${esc(b.nochmal)}</button><button type="button" class="dob-btn alt" data-act="dob-info">${esc(b.infoKnopf)}</button></div>`;
+  $(".dob-box", g).innerHTML = g._res;
+}
 function countUp(root) {
   root.querySelectorAll("[data-n]").forEach((e) => {
     const n = +e.dataset.n;
@@ -162,6 +200,7 @@ const R = {
     const bl = Array.from({ length: 16 }, (_, i) => `<i style="left:${Math.round(prnd(i, 5) * 92)}%;--s:${8 + Math.round(prnd(i, 6) * 14)}px;animation-delay:${(prnd(i, 7) * 1.6).toFixed(2)}s"></i>`).join("");
     return `<div class="uw">${bg}<p class="uw-intro">${nl(b.intro)}</p><figure class="uw-foto"><img src="${esc(b.foto)}" alt="" loading="lazy" ${miss}><figcaption>${esc(b.fotoText || "")}</figcaption></figure><h3 class="uw-t">${esc(b.uebergang || "")}</h3><p class="uw-text">${nl(b.geschenk)}</p><div class="uw-bild" data-act="uw-enthuelle" role="button" tabindex="0" aria-label="${esc(b.tipp || "")}"><img src="${esc(b.bild)}" alt="" ${miss}><span class="uw-tipp">${esc(b.tipp || "")}</span><div class="uw-blasen">${bl}</div></div><p class="uw-schluss" hidden>${nl(b.schluss)}</p><svg class="uw-deko" viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 90V74c60 8 120-4 200 4s140-4 200 2V90z" fill="#d9c9a6" opacity=".9"/><g fill="none" stroke-linecap="round" stroke-width="5"><path d="M38 80c-14-18 12-28 0-46s10-18 6-30" stroke="#2f8f7f" opacity=".75"/><path d="M62 82c10-16-10-26 2-42" stroke="#3aa593" opacity=".7"/><path d="M338 80c14-18-12-28 0-46s-10-18-6-30" stroke="#2f8f7f" opacity=".75"/><path d="M362 82c-10-16 10-26-2-42" stroke="#3aa593" opacity=".7"/><path d="M200 82V54M200 66l-12-14M200 60l12-12M188 52v-10M212 48v-10" stroke="#e08a74" opacity=".9"/></g></svg></div>`;
   },
+  dobble: (b) => `<div class="dob"><div class="dob-box">${dobStart(b)}</div></div>`,
   code: (b) => `<div class="box codebox"><p class="code-kicker">${esc(b.titel || "Zugangscode")}</p><p class="code-hinweis">${esc(b.hinweis || "")}</p><p class="code-frage">${nl(b.frage)}</p><div class="code-opts">${mix(b.antworten || []).map((x) => `<button type="button" class="code-opt" data-act="code-pick">${esc(x)}</button>`).join("")}</div><p class="fb"></p></div>`,
   erinnerungen: (b) => `<div class="erin" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o, i) => `<article class="erin-item" hidden><figure class="polaroid" style="--r:${i % 2 ? 1.5 : -1.5}deg">${o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.ort)}" loading="lazy" ${miss}>` : `<div class="erin-leer">${esc(b.leer || "")}</div>`}<figcaption>Platz ${o.platz} · ${esc(o.ort)}</figcaption>${o.foto ? `<span class="erin-stempel">${esc(b.stempel || "")}</span>` : ""}</figure><p class="erin-text">${esc(o.text)}</p></article>`).join("")}<button type="button" class="erin-next" data-act="erin-next">${esc(b.knopf || "Nächschti Erinnerig")}</button></div>`,
   wunschliste: (b) => `<div class="box wunsch" hidden><p class="siegel-intro">${esc(b.intro || "")}</p>${(b.orte || []).map((o) => `<label class="step"><input type="checkbox"> ${esc(o)}</label>`).join("")}<div class="btns"><button type="button" data-act="wunsch-ok">${esc(b.knopf || "Fertig")}</button></div><p class="fb"></p></div>`,
@@ -301,6 +340,27 @@ $("#mBody").addEventListener("click", (e) => {
         $(".love-finish", list).hidden = false;
       }
     }
+  } else if (a === "dob-start") {
+    const g = btn.closest(".dob"), all = dobKarten(), idx = mix([...Array(all.length).keys()]).slice(0, 20);
+    clearInterval(g._d && g._d.iv);
+    const d = g._d = { r: [], i: 0, t: [], lock: false };
+    for (let k = 0; k < 10; k++) { const A = all[idx[2 * k]], B = all[idx[2 * k + 1]]; d.r.push({ A: mix(A), B: mix(B), c: A.find((x) => B.includes(x)), la: dobLayout(), lb: dobLayout() }); }
+    dobRunde(g, b);
+  } else if (a === "dob-pick") {
+    const g = btn.closest(".dob"), d = g._d, id = +btn.dataset.id;
+    if (!d || d.lock) return;
+    if (id === d.r[d.i].c) {
+      d.lock = true; clearInterval(d.iv); d.t.push(Math.max(0, performance.now() - d.t0));
+      g.querySelectorAll(`.dob-sym[data-id="${id}"]`).forEach((x) => x.classList.add("ok"));
+      const pa = g.querySelector(".dob-prog i.a"); if (pa) pa.className = "f";
+      setTimeout(() => { d.i++; if (d.i < d.r.length) dobRunde(g, b); else dobEnde(g, b); }, 650);
+    } else { btn.classList.remove("falsch"); void btn.offsetWidth; btn.classList.add("falsch"); setTimeout(() => btn.classList.remove("falsch"), 450); }
+  } else if (a === "dob-info") {
+    const g = btn.closest(".dob");
+    $(".dob-box", g).innerHTML = `<div class="dob-info"><p class="dob-ueb">${esc(b.infoTitel)}</p>${b.symbole.map((s) => `<div class="dob-it"><img src="${esc(s.bild)}" alt=""><div><b>${esc(s.name)}</b><span>${esc(s.text)}</span></div></div>`).join("")}<button type="button" class="dob-btn" data-act="dob-back">${esc(b.zurueck)}</button></div>`;
+    $("#overlay").scrollTop = 0;
+  } else if (a === "dob-back") {
+    const g = btn.closest(".dob"); $(".dob-box", g).innerHTML = g._res || dobStart(b); $("#overlay").scrollTop = 0;
   } else if (a === "uw-enthuelle") {
     if (btn.classList.contains("auf")) return;
     btn.classList.add("auf");

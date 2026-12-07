@@ -38,6 +38,7 @@ const CONFIG = {
 //  {typ:"captcha", kopf:"…png", bilder:[6 Bilder], intro, checkLabel, dodge:[3 Texte], fragen:[{frage, falsch, spinne:Index, treffer}], bestaetige, ueberspringe, skipMsg, slider:{aufforderung,falsch}, hilfe:{knopf,msg}, ergebnis:{titel,unter,knopf}, zaehler, naechstes, schluss}
 //  {typ:"daneglas", intro:"...", knopf:"Zettel ziehe", zaehler:"zoge", ende:"...", zettel:["Satz 1","Satz 2"]}
 //  {typ:"unterwasser", intro:"...", foto:"...", fotoText:"...", uebergang:"...", geschenk:"...", bild:"...", tipp:"...", schluss:"..."}  (Türchen-Option look:"uwelt" = Unterwasser-Look)
+//  {typ:"dobble", intro, rundeText, rekordText, startKnopf, ergebnisTitel, gesamtzeit, neuerRekord, ersterRekord, nochmal, infoKnopf, infoTitel, zurueck, symbole:[31 x {name,bild,text}]}  (genau 31 Symbole, 6 pro Karte)
 //  {typ:"aufdecken", knopf:"Klick mich", text:"Versteckte Überraschung"}
 
 const TUERCHEN = {
@@ -165,6 +166,44 @@ const TUERCHEN = {
       geschenk: "Han no es chliises Gschenk für dich vorbereitet, wo i de Lenzerheid uf dich wartet.  Du muesch zum Glück nöd bis denn warte sondern därfschs hüt scho mal als Foti aluege. S Original wartet uf dich. ❤️\nLove youu ❤️",
       bild: "assets/photos/schildkroete-bild.jpg", tipp: "Wetsch gseh, was uf dich wartet?",
       schluss: "S Original wartet uf dich i de Lenzerheid. Ich freu mich, dirs persönlich z schenke. ❤️" }
+  ] },
+  19: { titel: "Dobble", inhalt: [
+    { typ: "dobble", intro: "Hüt chasch leider nur geg dich selber spiele, aber wünsch der viel Spass ❤️",
+      rundeText: "Runde", rekordText: "Dis Rekord", startKnopf: "Spiel starte", ergebnisTitel: "Gschafft!", gesamtzeit: "Gsamtziit",
+      neuerRekord: "Neue Rekord!", ersterRekord: "Dis erscht Rekord!", nochmal: "Nomal spiele", infoKnopf: "Alli Symbol aaluege", infoTitel: "Alli Symbol", zurueck: "Zrugg",
+      symbole: [
+      { name: "Camper", bild: "assets/symbole/01-camper.png", text: "Euses rollends Zimmer z Australie." },
+      { name: "Känguru", bild: "assets/symbole/02-kaengeru.png", text: "D Wallabys am Strand vo Cape Hillsborough, bim Sunneufgang." },
+      { name: "Schildkröte", bild: "assets/symbole/03-schildkroete.png", text: "Die vo Koh Chang under Wasser – und s Motiv vo mim Gmäld." },
+      { name: "Bialetti", bild: "assets/symbole/04-bialetti.png", text: "Ohni Kafi lauft am Morge gar nüt." },
+      { name: "Taucherbrille", bild: "assets/symbole/05-taucherbrille.png", text: "Euses Ticket i d Unterwasserwelt." },
+      { name: "Roller", bild: "assets/symbole/06-roller.png", text: "Zwei uf em Roller, Helm a Helm." },
+      { name: "Bierturm", bild: "assets/symbole/07-bierturm.png", text: "S Riese-Bier, wo du mir immer bstellsch." },
+      { name: "Discokugel", bild: "assets/symbole/08-discokugel.png", text: "Für Arosa Electronica und alli andere Tanznächt." },
+      { name: "Moskito", bild: "assets/symbole/09-moskito.png", text: "Dä Plagegeischt vo de Tropenabig." },
+      { name: "Longboat", bild: "assets/symbole/10-longboat.png", text: "Mit em Longtail-Boot dur Thailand." },
+      { name: "Angkor Wat", bild: "assets/symbole/11-angkorwat.png", text: "De grösst Tempel vo Kambodscha." },
+      { name: "Buddha-Statue", bild: "assets/symbole/12-buddha.png", text: "E Portion Rueh us Südostasie." },
+      { name: "Pelikan", bild: "assets/symbole/13-pelikan.png", text: "De mit em riese Schnabel." },
+      { name: "Reisepass", bild: "assets/symbole/14-reisepass.png", text: "Ohni dä chunnt mer nöd wiit. Mit dem scho." },
+      { name: "Ski & Snowboard", bild: "assets/symbole/15-skisnowboard.png", text: "Winterspass i de Bärge." },
+      { name: "Schneeberg", bild: "assets/symbole/16-schneeberg.png", text: "Schnee, so wiit s Aug reicht." },
+      { name: "Postkarte", bild: "assets/symbole/17-postkarte.png", text: "Grüess us de Ferni." },
+      { name: "SAC-Berghütte", bild: "assets/symbole/18-saccabane.png", text: "Summertag i de Bärge, mit rot-wiisse Fensterläde." },
+      { name: "Alte Kinokamera", bild: "assets/symbole/19-kinokamera.png", text: "Für de Cinema und alli Filmabende." },
+      { name: "Wanderschuh", bild: "assets/symbole/20-wanderschuh.png", text: "Für alli Abwege mit Wägmarkierige." },
+      { name: "Thai Curry", bild: "assets/symbole/21-thaicurry.png", text: "Scharf, genau so wie du s liebsch." },
+      { name: "Tuk-Tuk", bild: "assets/symbole/22-tuktuk.png", text: "Wackelig, luut und herrlich." },
+      { name: "Hängematte", bild: "assets/symbole/23-haengematte.png", text: "Nüt tue, aber zäme." },
+      { name: "Falafel-Wrap", bild: "assets/symbole/24-falafelwrap.png", text: "Mit Cocktailsauce, natürlich." },
+      { name: "Flip-Flop", bild: "assets/symbole/25-flipflop.png", text: "De einzig Schueh, wo mir uf Reise bruched." },
+      { name: "Fruchtsaft", bild: "assets/symbole/26-fruchtsaft.png", text: "Frisch gepresst, am liebschte am Strand." },
+      { name: "Backpack", bild: "assets/symbole/27-backpack.png", text: "Alles, was mir bruched, passt ine. Fascht." },
+      { name: "Höhle", bild: "assets/symbole/28-hoehle.png", text: "D Kepayang Besar Cave z Malaysia." },
+      { name: "Badehose & Bikini", bild: "assets/symbole/29-badehose.png", text: "Hauptsach s Meer isch i de Nöchi." },
+      { name: "Mekong-Flussdelfin", bild: "assets/symbole/30-flussdelfin.png", text: "Die vo Kratie im Mekong." },
+      { name: "Tofu", bild: "assets/symbole/31-tofu.png", text: "Vo Asie bis i d Pfanne." }
+      ] }
   ] },
   21: { titel: "Uf Abwege", inhalt: [
     { typ: "brief", signatur: false, text: "Öpis, wo ich so toll a dir finde, isch dini Energie und din Entdecker-Drang. Ich liebs, mit dir uf Abwege z grate. Mir selber mach ich scho chli Gedanke, ob das no okay isch, was mer grad mached, oder ob s nöd vilicht gfährlich wird. Aber du bisch nöd z stoppe, bevor mer am Ziel sind. Es het ja schliesslich chlini Weg-Markierige, es mues ja scho zu irgend emne Ort füehre, oder?\n\nWeisch, um wele Ort sichs handlet?" },
