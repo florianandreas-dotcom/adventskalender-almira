@@ -278,17 +278,17 @@ const TUERCHEN = {
         "Danke für all die Minute wo du mim Lebe schenksch wenni uf dich warte wennd ufs WC muesch"
       ] }
   ] },
-  15: { titel: "Euses Jahr i Zahle", inhalt: [
-    { typ: "zahlen", untertitel: "Zwüsched em 16. Januar und em 30. November", karten: [
+  15: { titel: "Euses Jahr in Zahle", inhalt: [
+    { typ: "zahlen", untertitel: "Zwüsched em 16. Januar und em 30. November", schluss: "Danke für jedi einzelni Nachricht und jedes Telefon ♥", karten: [
       { live: "2025-12-31", text: "Täg sit mir eus kenned" },
-      { live: "2026-01-16", text: "Täg sit eusere erschte Nachricht (16. Januar)" },
-      { zahl: 16206, text: "Nachrichte zäme gschribe. Im Schnitt 51 pro Tag." },
-      { zahl: 110000, text: "Wörter zäme gschribe. Meh als es dicks Buech." },
-      { zahl: 89, text: "Täg am Stuck hemmer eus gschribe, vom 14. März bis 10. Juni durchgehend." },
-      { teile: [691, 224, 94], text: "Föteli, Videos und Sprachnachrichte, wo mir eus gschickt hend." },
-      { zahl: 136, text: "Aarüef, de längsti zwei Stund" },
+      { live: "2026-01-16", text: "Täg sit eusere erste Nachricht (16. Januar)" },
+      { zahl: 16206, text: "Nachrichte zeme gschribe. Im Schnitt 51 pro Tag." },
+      { zahl: 110000, text: "Wörter zeme gschribe. Meh als es dicks Buech." },
+      { zahl: 89, text: "Täg am Stuck hemmer eus gschribe (14. März – 10. Juni)" },
+      { teile: [{ n: 691, l: "Föteli" }, { n: 224, l: "Videos" }, { n: 94, l: "Sprachnachrichte" }], text: "Föteli, Videos und Sprachnachrichte, wo mir eus gschickt hend." },
+      { zahl: 136, text: "Aarüef, de längsti zwei Stund", info: "Zeme simmer 46 Stund am Telefon gsii." },
       { zahl: 837, text: "Nachrichte mit emne Herz drin." },
-      { zahl: 329, gold: true, text: "Mal hemmer eus ich lieb dich gschribe.", extra: "Da bin mal ich vorne" }
+      { zahl: 334, gold: true, text: "Mal hemmer eus ich lieb dich gschribe.", extra: "Flo 172 · Almira 162" }
     ] }
   ] },
   16: { titel: "Sicherheitsprüefig", reset: true, inhalt: [
