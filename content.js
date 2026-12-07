@@ -295,16 +295,12 @@ const TUERCHEN = {
     { typ: "captcha", kopf: "assets/photos/flo-kopf.png", bilder: ["assets/photos/cartoon_1.jpg", "assets/photos/cartoon_2.jpg", "assets/photos/cartoon_3.jpg", "assets/photos/cartoon_4.jpg", "assets/photos/cartoon_5.jpg", "assets/photos/cartoon_6.jpg"],
       intro: "Bevor s los gaht: Bewiis, dass du kei Roboter bisch.", checkLabel: "Ich bin kein Roboter",
       dodge: ["Haha, versuechs namal.", "Fast. Nomal.", "Okay, okay. Du dörfsch."],
-      fragen: [
-        { frage: "Wähl alli Bilder, uf dene de Flo liebevoll isch.", falsch: "Falsch. Es sind alli." },
-        { frage: "Wähl alli Bilder, uf dene d Almira s nöd lustig findet.", falsch: "Die gits nöd. Probier s nomal." },
-        { frage: "Wähl alli Bilder mit me Chrabeltier.", spinne: 1, treffer: "Es isch doch nur es Blatt.", falsch: "Falsch. Da hetts eini gha." }
-      ],
       bestaetige: "Bestätige", ueberspringe: "Überspringe", skipMsg: "Nöd so schnell.",
       slider: { aufforderung: "Schieb de Regler ganz nach rechts.", falsch: "Probier die ander Richtig." },
       hilfe: { knopf: "Hilf mir", msg: "Okay, ich bin doch nett. Wiiter." },
-      ergebnis: { titel: "Zugang verweigert: Zu liebevoll gnervt.", unter: "Ich lah dich trotzdem ine.", knopf: "Wiiter" },
+      ergebnis: { titel: "Zuegriff verweigert, bisch zu liebevoll gnervt worde.", unter: "Ich lah dich trotzdem ine.", knopf: "Wiiter" },
       zaehler: "Bild", naechstes: "Nächschts Bild",
+      bewertung: { frage: "Wie nervig ich das gsii?", tief: "fast gar nöd", hoch: "abartig", auswertung: "Dini Wertig: Ø {n} Nerv-Sterne. Aber 5 vo 5 Herze. ♥" },
       schluss: "Ahh, mängisch nerv ich dich ja scho gern absichtlich. Danke, dass du mich trotzdem immer liebsch, wenn ich mir uf dini Chöste en Spass erlaube. Du wünschisch dir für mich, dass mis innere Chind nie verschwindet, und weisch, dass du dur das au mit dene chline Späss muesch läbe.\n\nMit gaaaanz viel Liebi, min Lieblingsmensch ❤️" }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }

@@ -76,8 +76,15 @@ function capSlider(g, b) {
   tr.addEventListener("pointerup", up); tr.addEventListener("pointercancel", up);
 }
 function capBild(g, b) {
-  const n = b.bilder.length, i = g._b;
-  $(".cap-box", g).innerHTML = `<p class="cap-z">${esc(b.zaehler)} ${i + 1} vo ${n}</p><img class="cap-gross" src="${esc(b.bilder[i])}" alt="">${i < n - 1 ? `<button type="button" class="cap-ok" data-act="cap-next">${esc(b.naechstes)}</button>` : `<p class="cap-schluss">${nl(b.schluss)}</p>`}`;
+  const n = b.bilder.length, i = g._b, last = i === n - 1, r = b.bewertung;
+  g._r = g._r || [];
+  $(".cap-box", g).innerHTML = `<p class="cap-z">${esc(b.zaehler)} ${i + 1} vo ${n}</p><img class="cap-gross" src="${esc(b.bilder[i])}" alt=""><p class="cap-frage">${esc(r.frage)}</p><div class="cap-stars" role="radiogroup" aria-label="${esc(r.frage)}">${[1, 2, 3, 4, 5].map((k) => `<button type="button" class="cap-star" data-act="cap-star" data-v="${k}" role="radio" aria-checked="false" aria-label="${k}">★</button>`).join("")}</div><div class="cap-skala"><span>${esc(r.tief)}</span><span>${esc(r.hoch)}</span></div><button type="button" class="cap-ok cap-nextbtn" data-act="cap-next" hidden>${esc(b.naechstes)}</button><div class="cap-fin" hidden></div>`;
+}
+function capFin(g, b) {
+  const avg = g._r.reduce((x, y) => x + y, 0) / g._r.length;
+  const txt = b.bewertung.auswertung.replace("{n}", avg.toFixed(1).replace(".", ","));
+  const f = $(".cap-fin", g);
+  f.innerHTML = `<p class="cap-wertung">${esc(txt)}</p><p class="cap-schluss">${nl(b.schluss)}</p>`; f.hidden = false;
 }
 function capStage(g, b, st) {
   const box = $(".cap-box", g); $(".cap-flo", g).hidden = true;
@@ -92,7 +99,7 @@ function capStage(g, b, st) {
     capSlider(g, b);
   } else if (st === "ergebnis") {
     box.innerHTML = `<p class="cap-nein">${esc(b.ergebnis.titel)}</p><p class="cap-sub">${esc(b.ergebnis.unter)}</p><div class="cap-btns"><button type="button" class="cap-ok" data-act="cap-weiter">${esc(b.ergebnis.knopf)}</button></div>`;
-  } else { g._b = 0; capBild(g, b); }
+  } else { g._b = 0; g._r = []; capBild(g, b); }
 }
 function dobKarten() {
   const L = [];
@@ -392,7 +399,7 @@ $("#mBody").addEventListener("click", (e) => {
       capSay(g, b.dodge[g._try - 1]);
     } else {
       btn.style.left = "12px"; btn.style.top = "calc(50% - 15px)"; btn.classList.add("ok"); btn.disabled = true;
-      capSay(g, b.dodge[2]); setTimeout(() => capStage(g, b, "grid"), 1200);
+      capSay(g, b.dodge[2]); setTimeout(() => capStage(g, b, "slide"), 1200);
     }
   } else if (a === "cap-cell") {
     btn.classList.toggle("sel");
@@ -409,6 +416,11 @@ $("#mBody").addEventListener("click", (e) => {
     setTimeout(() => capStage(g, b, "ergebnis"), 1500);
   } else if (a === "cap-weiter") {
     capStage(btn.closest(".cap"), b, "finale");
+  } else if (a === "cap-star") {
+    const g = btn.closest(".cap"), v = +btn.dataset.v, last = g._b === b.bilder.length - 1;
+    g._r[g._b] = v;
+    g.querySelectorAll(".cap-star").forEach((x) => { const on = +x.dataset.v <= v; x.classList.toggle("on", on); x.setAttribute("aria-checked", String(+x.dataset.v === v)); });
+    if (last) capFin(g, b); else $(".cap-nextbtn", g).hidden = false;
   } else if (a === "cap-next") {
     const g = btn.closest(".cap"); g._b++; capBild(g, b); g.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (a === "anruf-ja") {
