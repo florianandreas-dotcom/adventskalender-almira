@@ -580,7 +580,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sb-ab{min-height:50px;padding:.7rem 2.2rem;border:0;border-radius:30px;background:var(--wine);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .sb-konf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 .sb-konf span{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;font-size:1.1rem;animation:sbfall linear forwards}
-@keyframes sbfall{to{transform:translateY(760px) rotate(540deg);opacity:.9}}
+@keyframes sbfall{0%{opacity:1}80%{opacity:1}100%{transform:translateY(760px) rotate(540deg);opacity:0}}
 .sb.win .sb-slot.belegt{border-color:var(--gold);background:linear-gradient(160deg,#fff4cf,#f0cf80);animation:sbgold 1s ease}
 @keyframes sbgold{0%,100%{box-shadow:0 0 0 rgba(240,207,128,0)}50%{box-shadow:0 0 26px 8px rgba(240,207,128,.95)}}
 .sb-slot.weg{animation:sbweg .6s ease forwards}

@@ -693,7 +693,8 @@ function sbAct(a, btn) {
   st.classList.add("leer"); st.querySelector("i").textContent = ""; st.querySelector("b").textContent = "0";
   sb.classList.add("win");
   const kf = q(".sb-konf"), cols = ["#b8934a", "#8b2f3c", "#4a7a54", "#f0cf80", "#fffaf0"];
-  for (let k = 0; k < 46; k++) { const p = document.createElement("span"); p.textContent = k % 4 === 0 ? "♥" : ""; p.style.cssText = `left:${Math.random() * 100}%;background:${k % 4 === 0 ? "transparent" : cols[k % cols.length]};color:#c0392b;animation-delay:${Math.random() * 0.9}s;animation-duration:${1.8 + Math.random() * 1.4}s`; kf.appendChild(p); }
+  for (let k = 0; k < 46; k++) { const p = document.createElement("span"); p.textContent = k % 4 === 0 ? "♥" : ""; p.style.cssText = `left:${Math.random() * 100}%;background:${k % 4 === 0 ? "transparent" : cols[k % cols.length]};color:#c0392b;animation-delay:${Math.random() * 0.9}s;animation-duration:${1.8 + Math.random() * 1.4}s`; p.addEventListener("animationend", () => p.remove()); kf.appendChild(p); }
+  setTimeout(() => { kf.innerHTML = ""; }, 5000);
   setTimeout(() => { slot.classList.add("weg"); const w = q(".sb-win"); w.hidden = false; }, 1100);
   setTimeout(() => { const br = q(".sb-brief"); br.hidden = false; br.scrollIntoView({ behavior: "smooth", block: "start" }); }, 3600);
 }
