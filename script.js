@@ -203,10 +203,10 @@ const R = {
     const karte = (z, kl = "") => z === "" ? `<button type="button" class="sb-k leer ${kl}" data-act="sb-falsch" aria-label="Leerer Stapel"></button>` : `<button type="button" class="sb-k ${farbe(z)} ${kl}" data-act="sb-falsch"><i>${z === "S" ? "★" : z}</i>${z === "S" ? "<small>SKIP-BO</small>" : ""}</button>`;
     const n = (b.karten || []).length;
     return `<div class="sb" data-n="${n}" data-i="0"><p class="sb-intro">${esc(b.intro || "")}</p>
-<div class="sb-reihe sb-aufbau">${karte(4)}${karte(7)}${karte(9)}<div class="sb-slot" aria-label="Freier Stapel"><span></span></div></div>
+<div class="sb-reihe sb-aufbau">${karte(4, "mittel")}${karte(7, "mittel")}${karte(9, "mittel")}</div>
 <p class="sb-hinweis" hidden>${esc(b.hinweis || "")}</p>
-<div class="sb-reihe sb-unten"><button type="button" class="sb-stock" data-act="sb-stock" aria-label="Stock"><i>1</i><b>${n}</b></button><div class="sb-abl">${karte(2, "klein")}${karte("", "klein")}${karte(10, "klein")}${karte(5, "klein")}</div></div>
-<div class="sb-hand">${karte(3)}${karte(11)}${karte("S")}${karte(6)}${karte(8)}</div>
+<div class="sb-reihe sb-mitte"><button type="button" class="sb-stock" data-act="sb-stock" aria-label="Stock"><i>1</i><b>${n}</b></button><div class="sb-slot" aria-label="Freier Stapel"><span></span></div><button type="button" class="sb-zieh" data-act="sb-falsch" aria-label="Ziehstapel"></button></div>
+<div class="sb-faecher">${[3, 11, "S", 6, 8].map((z, k) => karte(z, "f" + k)).join("")}<svg class="sb-hand-svg" viewBox="0 0 140 96" aria-hidden="true"><path d="M30 96V70q0-14 14-14h52q14 0 14 14v26z" fill="#8b2f3c"/><rect x="30" y="60" width="80" height="12" rx="6" fill="#a0404c"/><ellipse cx="70" cy="50" rx="38" ry="26" fill="#f1c9a5" stroke="#c9987a" stroke-width="1.5"/><g fill="#f4d2b1" stroke="#c9987a" stroke-width="1.5"><rect x="34" y="14" width="17" height="40" rx="8.5"/><rect x="52" y="8" width="17" height="44" rx="8.5"/><rect x="70" y="8" width="17" height="44" rx="8.5"/><rect x="88" y="14" width="17" height="40" rx="8.5"/></g><path d="M30 60q-14-6-18-20 6-6 14 2l12 14z" fill="#f1c9a5" stroke="#c9987a" stroke-width="1.5"/></svg></div>
 <div class="sb-lese" hidden><div class="sb-gross"><span class="sb-gz"></span><p class="sb-gt"></p><span class="sb-gz u"></span></div><button type="button" class="sb-ab" data-act="sb-ablegen">${esc(b.ablegen || "Ablege")}</button></div>
 <div class="sb-konf" aria-hidden="true"></div>
 <p class="sb-win" hidden>${esc(b.gewinn || "")}</p>
