@@ -328,6 +328,26 @@ const TUERCHEN = {
       { titel: "Besti Fründin vom Jahr", finale: true, text: "Danke viel mal das du mis Jahr so grossartig gmacht hesch. Ich überreich dir vo Herze din Award!" }
     ] }
   ] },
+  23: { titel: "Skip-Bo", inhalt: [
+    { typ: "skipbo", intro: "Zit für e ganz spezielli Rundi Skip-Bo.",
+      hinweis: "Schatz nöd scho wieder... du chasch doch vo dim Stock spiele", ablegen: "Ablege",
+      gewinn: "Wow, dasmal hesch du gunne!",
+      anrede: "Liebi Almira,", signatur: "Din Flo",
+      karten: [
+        { text: "Platzhalter Karte 1: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 2: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 3: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 4: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 5: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 6: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 7: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 8: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 9: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 10: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 11: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." },
+        { text: "Platzhalter Karte 12: Das isch nume en Test-Text, damit du s Spiel gsehsch. Dein richtige Brief chunnt spöter da ine. Er wird uf zwölf Charte verteilt, jedi Charte het öppe vierzg bis sächzg Wörter." }
+      ] }
+  ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };
 

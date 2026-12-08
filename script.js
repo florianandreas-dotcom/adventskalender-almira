@@ -198,6 +198,20 @@ const R = {
     return `<div class="zahlen"><p class="siegel-intro">${esc(b.untertitel || "")}</p>${(b.karten || []).map((k) => `<article class="zahl-karte${k.gold ? " gold" : ""}"><span class="zahl-n${k.teile ? " mehr" : ""}">${zahlHtml(k)}</span><p class="zahl-t">${esc(k.text)}</p>${k.info ? `<p class="zahl-i">${esc(k.info)}</p>` : ""}${k.extra ? `<p class="zahl-x">${esc(k.extra)}</p>` : ""}</article>`).join("")}${b.schluss ? `<p class="zahl-schluss">${esc(b.schluss)}</p>` : ""}</div>`;
   },
   mixtape: (b) => `<div class="mix"><div class="mix-tape"><div class="mix-label"><b>${esc(b.titel || "")}</b><span>${esc(b.seiten || "")}</span></div><div class="mix-fenster"><i class="mix-spule"></i><i class="mix-spule"></i></div></div><div class="mix-zaehler">${(b.zaehler || []).map((z) => `<div class="mix-z"><span class="mix-n" data-n="${z.n}">0</span><small>${esc(z.l)}</small></div>`).join("")}</div><p class="mix-text">${nl(b.text || "")}</p><a class="mix-knopf" href="${esc(b.link || "#")}" target="_blank" rel="noopener">${esc(b.knopf || "Playlist öffne")}</a></div>`,
+  skipbo: (b) => {
+    const farbe = (z) => (z === "S" ? "j" : z <= 4 ? "b" : z <= 8 ? "g" : "r");
+    const karte = (z, kl = "") => z === "" ? `<button type="button" class="sb-k leer ${kl}" data-act="sb-falsch" aria-label="Leerer Stapel"></button>` : `<button type="button" class="sb-k ${farbe(z)} ${kl}" data-act="sb-falsch"><i>${z === "S" ? "★" : z}</i>${z === "S" ? "<small>SKIP-BO</small>" : ""}</button>`;
+    const n = (b.karten || []).length;
+    return `<div class="sb" data-n="${n}" data-i="0"><p class="sb-intro">${esc(b.intro || "")}</p>
+<div class="sb-reihe sb-aufbau">${karte(4)}${karte(7)}${karte(9)}<div class="sb-slot" aria-label="Freier Stapel"><span></span></div></div>
+<p class="sb-hinweis" hidden>${esc(b.hinweis || "")}</p>
+<div class="sb-reihe sb-unten"><button type="button" class="sb-stock" data-act="sb-stock" aria-label="Stock"><i>1</i><b>${n}</b></button><div class="sb-abl">${karte(2, "klein")}${karte("", "klein")}${karte(10, "klein")}${karte(5, "klein")}</div></div>
+<div class="sb-hand">${karte(3)}${karte(11)}${karte("S")}${karte(6)}${karte(8)}</div>
+<div class="sb-lese" hidden><div class="sb-gross"><span class="sb-gz"></span><p class="sb-gt"></p><span class="sb-gz u"></span></div><button type="button" class="sb-ab" data-act="sb-ablegen">${esc(b.ablegen || "Ablege")}</button></div>
+<div class="sb-konf" aria-hidden="true"></div>
+<p class="sb-win" hidden>${esc(b.gewinn || "")}</p>
+<div class="sb-brief" hidden><div class="brief">${nl([b.anrede || "", ...(b.karten || []).map((k) => k.text)].filter(Boolean).join("\n\n"))}<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div></div></div></div>`;
+  },
   captcha: (b) => `<div class="cap"><div class="cap-box"></div><div class="cap-flo" hidden><img class="cap-av" src="${esc(b.kopf)}" alt=""><p class="cap-bubble"></p></div></div>`,
   daneglas: (b) => {
     const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -325,6 +339,7 @@ $("#mBody").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-act], [data-quiz-answer], [data-date-choice]"); if (!btn) return;
   const a = btn.dataset.act;
   if (a === "auf") return btn.classList.add("auf");
+  if (a === "sb-stock" || a === "sb-ablegen" || a === "sb-falsch") return sbAct(a, btn);
   if (a === "siegel") {
     const it = btn.closest(".siegel-item"), card = $(".siegel-card", it), list = it.parentNode, open = card.hidden;
     card.hidden = !open; it.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open));
@@ -654,3 +669,31 @@ setInterval(update, 60000);
     const btn = st.closest(".cmc").querySelector(dx < 0 ? '[data-act="cmc-next"]' : '[data-act="cmc-prev"]'); if (btn && !btn.disabled) btn.click();
   }, { passive: true });
 })();
+
+function sbAct(a, btn) {
+  const sb = btn.closest(".sb"), b = cur.inhalt[btn.closest("[data-b]").dataset.b], n = +sb.dataset.n;
+  let i = +sb.dataset.i;
+  const q = (x) => sb.querySelector(x);
+  if (a === "sb-falsch") {
+    btn.classList.remove("wackel"); void btn.offsetWidth; btn.classList.add("wackel");
+    const h = q(".sb-hinweis"); h.hidden = false; clearTimeout(sb._ht); sb._ht = setTimeout(() => { h.hidden = true; }, 4500);
+    return;
+  }
+  if (a === "sb-stock") {
+    if (i >= n || sb.classList.contains("win")) return;
+    q(".sb-gz").textContent = i + 1; q(".sb-gz.u").textContent = i + 1; q(".sb-gt").innerHTML = nl(b.karten[i].text);
+    q(".sb-lese").hidden = false; return;
+  }
+  q(".sb-lese").hidden = true;
+  const slot = q(".sb-slot"); slot.classList.add("belegt"); slot.firstElementChild.textContent = i + 1;
+  slot.classList.remove("pop"); void slot.offsetWidth; slot.classList.add("pop");
+  i++; sb.dataset.i = i;
+  const st = q(".sb-stock");
+  if (i < n) { st.querySelector("i").textContent = i + 1; st.querySelector("b").textContent = n - i; return; }
+  st.classList.add("leer"); st.querySelector("i").textContent = ""; st.querySelector("b").textContent = "0";
+  sb.classList.add("win");
+  const kf = q(".sb-konf"), cols = ["#b8934a", "#8b2f3c", "#4a7a54", "#f0cf80", "#fffaf0"];
+  for (let k = 0; k < 46; k++) { const p = document.createElement("span"); p.textContent = k % 4 === 0 ? "♥" : ""; p.style.cssText = `left:${Math.random() * 100}%;background:${k % 4 === 0 ? "transparent" : cols[k % cols.length]};color:#c0392b;animation-delay:${Math.random() * 0.9}s;animation-duration:${1.8 + Math.random() * 1.4}s`; kf.appendChild(p); }
+  setTimeout(() => { slot.classList.add("weg"); const w = q(".sb-win"); w.hidden = false; }, 1100);
+  setTimeout(() => { const br = q(".sb-brief"); br.hidden = false; br.scrollIntoView({ behavior: "smooth", block: "start" }); }, 3600);
+}
