@@ -611,3 +611,15 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sb-faecher .sb-k.wackel.f0{animation:none;filter:brightness(1.15)}
 .sb-faecher .sb-k.wackel{animation:none;filter:brightness(1.15)}
 .sb-hand-svg{position:absolute;left:50%;bottom:0;width:140px;height:96px;margin-left:-70px;pointer-events:none}
+
+.sb-aufbau{align-items:center;gap:9px}
+.sb-mitte{gap:56px}
+
+/* skip-bo v3 */
+.sb-slot{width:54px;height:76px;border-width:2px}
+.sb-slot span{font-size:2rem}
+.sb-slot.belegt::after{font-size:.8rem;bottom:4px;right:6px}
+.sb-hinweis{position:absolute;left:50%;top:30%;z-index:4;width:84%;margin:0;padding:.8rem 1rem;transform:translate(-50%,-50%);background:var(--wine);color:#fffaf0;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-style:normal;font-size:.98rem;opacity:0;pointer-events:none}
+.sb-hinweis.zeig{animation:sbtoast 2.6s ease both}
+.sb-hinweis[hidden]{display:none}
+@keyframes sbtoast{0%{opacity:0;transform:translate(-50%,-40%)}12%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-55%)}}
