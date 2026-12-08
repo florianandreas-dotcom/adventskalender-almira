@@ -512,3 +512,20 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .cmc-zoom-sc{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:56px 0 24px}
 .cmc-zoom-sc img{display:block;width:200%;max-width:none;height:auto;margin:0}
 .cmc-zoom-x{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(246,236,214,.95);color:#161b3f;font-size:1.2rem}
+
+/* mixtape */
+.mix{text-align:center}
+.mix-tape{position:relative;margin:.5rem auto 1.2rem;width:92%;max-width:330px;aspect-ratio:1.6;background:linear-gradient(160deg,#6b2d2d,#4a1f1f);border-radius:12px;box-shadow:0 8px 20px rgba(60,30,20,.35);transform:rotate(-2deg);padding:12px}
+.mix-label{background:#fffaf0;border-radius:6px;padding:.5rem .4rem;height:52%;display:flex;flex-direction:column;justify-content:center}
+.mix-label b{font-family:var(--hand);font-size:1.9rem;line-height:1.1;color:var(--wine)}
+.mix-label span{font-size:.72rem;opacity:.7;margin-top:.2rem}
+.mix-fenster{position:absolute;left:22%;right:22%;bottom:12px;height:26%;background:#2a1212;border-radius:30px;display:flex;justify-content:space-around;align-items:center}
+.mix-spule{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#2a1212 28%,#e9dcc0 30% 60%,#b8934a 62%);animation:mixdreh 4s linear infinite}
+@keyframes mixdreh{to{transform:rotate(360deg)}}
+.mix-zaehler{display:flex;gap:12px;justify-content:center;margin-bottom:1.2rem}
+.mix-z{flex:1;padding:.9rem .4rem;background:#fffaf0;border:1px solid rgba(184,147,74,.55);border-radius:12px}
+.mix-n{display:block;font-family:var(--hand);font-size:3.2rem;line-height:1.1;color:var(--wine)}
+.mix-z small{font-size:.85rem}
+.mix-text{line-height:1.6;margin:0 0 1.4rem}
+.mix-knopf{display:inline-block;padding:.8rem 1.6rem;background:var(--wine);color:#fff;border-radius:30px;text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){.mix-spule{animation:none}}

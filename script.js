@@ -197,6 +197,7 @@ const R = {
     const zahlHtml = (k) => k.teile ? k.teile.map((t) => `<span class="zahl-teil"><span data-n="${t.n}">0</span><small>${esc(t.l)}</small></span>`).join("") : `<span data-n="${k.live ? tage(k.live) : k.zahl}">0</span>`;
     return `<div class="zahlen"><p class="siegel-intro">${esc(b.untertitel || "")}</p>${(b.karten || []).map((k) => `<article class="zahl-karte${k.gold ? " gold" : ""}"><span class="zahl-n${k.teile ? " mehr" : ""}">${zahlHtml(k)}</span><p class="zahl-t">${esc(k.text)}</p>${k.info ? `<p class="zahl-i">${esc(k.info)}</p>` : ""}${k.extra ? `<p class="zahl-x">${esc(k.extra)}</p>` : ""}</article>`).join("")}${b.schluss ? `<p class="zahl-schluss">${esc(b.schluss)}</p>` : ""}</div>`;
   },
+  mixtape: (b) => `<div class="mix"><div class="mix-tape"><div class="mix-label"><b>${esc(b.titel || "")}</b><span>${esc(b.seiten || "")}</span></div><div class="mix-fenster"><i class="mix-spule"></i><i class="mix-spule"></i></div></div><div class="mix-zaehler">${(b.zaehler || []).map((z) => `<div class="mix-z"><span class="mix-n" data-n="${z.n}">0</span><small>${esc(z.l)}</small></div>`).join("")}</div><p class="mix-text">${nl(b.text || "")}</p><a class="mix-knopf" href="${esc(b.link || "#")}" target="_blank" rel="noopener">${esc(b.knopf || "Playlist öffne")}</a></div>`,
   captcha: (b) => `<div class="cap"><div class="cap-box"></div><div class="cap-flo" hidden><img class="cap-av" src="${esc(b.kopf)}" alt=""><p class="cap-bubble"></p></div></div>`,
   daneglas: (b) => {
     const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -296,6 +297,7 @@ function show(n, btn) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: $("#overlay"), threshold: 0.15 });
     bg.querySelectorAll(".bogen-item, .zeit-item").forEach((x) => io.observe(x));
   }
+  const mx = $("#mBody .mix"); if (mx) setTimeout(() => countUp(mx), 400);
   const zg = $("#mBody .zahlen");
   if (zg) {
     if ("IntersectionObserver" in window) {

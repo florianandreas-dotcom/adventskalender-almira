@@ -307,6 +307,12 @@ const TUERCHEN = {
       "Z Australie, öppe 50 Kilometer nördlich vo Mackay."
     ] }
   ] },
+  20: { titel: "Euse Soundtrack", inhalt: [
+    { typ: "mixtape", titel: "Euse Soundtrack", seiten: "Seite A: vo dir · Seite B: vo mir",
+      zaehler: [ { n: 42, l: "Lieder vo Flo" }, { n: 17, l: "Lieder vo Almira" } ],
+      text: "Ich han us allne Songs wo mir eus gschickt hend und sottige wo mich ah dich erinnered e Playlist gmacht. Anschienend libs ich meh mini Musig mit dir z teile. Du muesch also im nächste Jahr no meh Lieder vo diir schicke!!\nGnüss euse Soundtrack hüt - I love you",
+      knopf: "Playlist öffne ♥", link: "https://open.spotify.com/playlist/6kxCHrkRs6VHDqwHGgleFb?si=V8-YyjIoThGjqzS-6gp_Dg&utm_source=native-share-menu&pt=c721f21552c9b2e1c7fb9ff37f69d703&pi=cOLLW1x2QhO7t" }
+  ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };
 
