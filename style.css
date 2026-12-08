@@ -529,3 +529,10 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .mix-text{line-height:1.6;margin:0 0 1.4rem}
 .mix-knopf{display:inline-block;padding:.8rem 1.6rem;background:var(--wine);color:#fff;border-radius:30px;text-decoration:none;font-weight:600}
 @media (prefers-reduced-motion:reduce){.mix-spule{animation:none}}
+
+/* awards: symbol + finale */
+.award-icon .emo{font-size:3rem;line-height:1.1}
+.award.finale{background:linear-gradient(160deg,#fff4cf,#f0cf80);border-width:3px;box-shadow:0 8px 26px rgba(150,100,10,.35)}
+.award.finale h3{font-size:2.3rem}
+.award.finale .award-icon svg{stroke:#a87a1a}
+.award-next[hidden]{display:none}

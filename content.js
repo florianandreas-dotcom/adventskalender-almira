@@ -309,9 +309,24 @@ const TUERCHEN = {
   ] },
   20: { titel: "Euse Soundtrack", inhalt: [
     { typ: "mixtape", titel: "Euse Soundtrack",
-      zaehler: [ { n: 42, l: "Lieder vo Flo" }, { n: 17, l: "Lieder vo Almira" } ],
+      zaehler: [ { n: 42, l: "Lieder vo mir" }, { n: 17, l: "Lieder vo dir" } ],
       text: "Ich han us allne Songs wo mir eus gschickt hend und sottige wo mich ah dich erinnered e Playlist gmacht. Anschienend liebs ich meh mini Musig mit dir z teile. Du muesch also im nächste Jahr no meh Lieder vo diir schicke!!\nGnüss euse Soundtrack hüt - I love you",
       knopf: "Playlist öffne ♥", link: "https://open.spotify.com/playlist/6kxCHrkRs6VHDqwHGgleFb?si=V8-YyjIoThGjqzS-6gp_Dg&utm_source=native-share-menu&pt=c721f21552c9b2e1c7fb9ff37f69d703&pi=cOLLW1x2QhO7t" }
+  ] },
+  22: { titel: "Almira-Awards", inhalt: [
+    { typ: "awards", intro: "Es isch Ziit für d Priisverleihig. Es het es paar Nominatione gäh, aber nur öper chan am Schluss günne. Mini Jury hät sich entschiede:", knopf: "Nächsti Uszeichnig", knopfFinale: "Award überreiche ♥",
+      gewinnerin: "Gwünnerin: Almira", schluss: "",
+      awards: [
+      { titel: "Schriibmaschine vom Jahr", icon: "⌨️", zahl: 9001, text: "9'001 Nachrichte hesch du mir gschickt, ich dir nume 7'205. Lieht das echt a de Textlängi?" },
+      { titel: "Die meiste WC-Bsüech", icon: "🚽", text: "Isch e reini Schätzig, aber de hesch safe gunne!" },
+      { titel: "Schatz-Weltrekord", icon: "💛", zahl: 262, text: "262 Mal hesch du mich „Schatz“ gnännt, ich dich 155 Mal. Ich muess ufhole." },
+      { titel: "Die meiste Stir-Fried Vegetables", icon: "🥘", text: "Niemals hett das Gricht in Asie öper so oft bstellt wie du. Wieso au 🤔." },
+      { titel: "Sorry-Meisterin", icon: "🙏", zahl: 97, text: "97 Mal „sorry“ vo dir, 32 vo mir. Gsehsch, sogar i eusem Chatverlauf entschuldigsch dich zuu oft. Nöd eimal für öpis ernsthafts, nur für Spam." },
+      { titel: "Suubersti Bode", icon: "🧽", text: "Niemals isch de Bode imene andere Hushalt uf de Welt so clean wie bi dir." },
+      { titel: "Schnellsti Ihstig ines Telefon", icon: "📞", text: "So schnell wie du stellt niemert i de erste 3 Sekunde so vill Frage." },
+      { titel: "Glace-Ess-Weltmeisterin", icon: "🍨", text: "Gratuliere, das Jahr hesch du die meiste Gelatos weltwiit verdruckt." },
+      { titel: "Besti Fründin vom Jahr", finale: true, text: "Danke viel mal das du mis Jahr so grossartig gmacht hesch. Ich überreich dir vo Herze din Award!" }
+    ] }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
 };
