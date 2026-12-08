@@ -623,3 +623,47 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sb-hinweis.zeig{animation:sbtoast 2.6s ease both}
 .sb-hinweis[hidden]{display:none}
 @keyframes sbtoast{0%{opacity:0;transform:translate(-50%,-40%)}12%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-55%)}}
+
+/* finale */
+.fin{text-align:center}
+.fin-s[hidden]{display:none}
+.fin-start{padding:1.2rem 0 .5rem}
+.fin-start h2{font-family:var(--hand);font-size:3rem;line-height:1.05;color:var(--wine);margin:.4rem 0 1.2rem}
+.fin-start p{font-size:1.15rem;margin:0 0 1.4rem}
+.fin-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.fin-btns button,.fin-a{min-height:48px;padding:.7rem 1.4rem;border-radius:26px;border:2px solid var(--wine);background:#fffaf0;color:var(--wine);font:inherit;font-weight:600;cursor:pointer;width:100%;max-width:300px}
+.fin-btns button:active,.fin-a:active{background:var(--wine);color:#fff}
+.fin-reakt{font-style:italic;color:var(--wine);margin:0 0 1rem;line-height:1.45}
+.fin-wort{display:flex;gap:8px;justify-content:center;margin-bottom:1.1rem}
+.fin-wort span{width:38px;height:48px;border-radius:7px;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:2rem;color:var(--wine);background:#fffaf0}
+.fin-wort span.da{border-style:solid;border-color:var(--wine);animation:sbpop .5s ease}
+.fin-q{font-size:1.15rem;font-weight:600;margin:0 0 1rem;line-height:1.4}
+.fin-antw{display:flex;flex-direction:column;gap:9px;align-items:center}
+.fin-a.richtig{background:#4a7a54;border-color:#4a7a54;color:#fff}
+.fin-a.falsch{opacity:.55}
+.fin-tipp{margin:.9rem 0 0;font-style:italic;color:var(--wine)}
+.fin-tipp[hidden]{display:none}
+.fin-baum h3{font-family:var(--hand);font-size:1.7rem;color:var(--wine);margin:.2rem 0 .4rem;font-weight:400}
+.fin-baum.neu{animation:loveReveal .9s ease both}
+.fin-baumbox{position:relative;width:100%;max-width:340px;aspect-ratio:.82;margin:0 auto;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#1b2a4a,#2c3e66);transition:background 1.2s}
+.fin-baum.licht .fin-baumbox{background:linear-gradient(180deg,#0f1c3a,#27406e)}
+.fin-tree{position:absolute;inset:0;width:100%;height:100%}
+.fin-o{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2px solid #f0cf80;background:#8b2f3c;font-size:1.1rem;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.fin-o.grau{background:#6a7482;border-color:#9aa3b0;filter:grayscale(1);opacity:.7}
+.fin-baum.licht .fin-o.an{animation:fintwinkle 2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes fintwinkle{0%,100%{box-shadow:0 0 4px 1px rgba(240,207,128,.5)}50%{box-shadow:0 0 14px 5px rgba(255,235,160,.95)}}
+.fin-stern{position:absolute;left:50%;top:6%;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;color:#cfae5a;font-size:2.6rem;line-height:1;padding:0;cursor:pointer;z-index:3}
+.fin-stern.blink{animation:finblink 1.1s ease-in-out infinite}
+@keyframes finblink{0%,100%{color:#cfae5a;transform:scale(1);filter:none}50%{color:#fff3b0;transform:scale(1.25);filter:drop-shadow(0 0 10px #ffe58a)}}
+.fin-baum.licht .fin-stern{color:#ffe58a;filter:drop-shadow(0 0 12px #ffe58a)}
+.fin-schnee{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fin-schnee span{position:absolute;top:-20px;color:#fff;opacity:.9;animation:finfall linear infinite}
+@keyframes finfall{to{transform:translateY(420px) translateX(20px)}}
+.fin-sterntext{margin:.9rem 0 0;font-style:italic;color:var(--wine)}
+.fin-satz{margin:1rem 0 0;font-family:var(--hand);font-size:2rem;color:var(--wine);line-height:1.15;animation:pop .6s ease both}
+.fin-satz[hidden],.fin-gift[hidden],.fin-gifttext[hidden]{display:none}
+.fin-gift{margin-top:1rem;font-size:3.4rem;background:none;border:0;cursor:pointer;line-height:1}
+.fin-gift.zeig{animation:sbpop .6s ease both}
+.fin-gift.offen{animation:none}
+.fin-gifttext{margin-top:.6rem;padding:1rem;background:#fffaf0;border:2px dashed var(--gold);border-radius:10px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.fin-schnee{display:none}.fin-stern.blink{animation:none}}

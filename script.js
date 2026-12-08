@@ -212,6 +212,23 @@ const R = {
 <p class="sb-win" hidden>${esc(b.gewinn || "")}</p>
 <div class="sb-brief" hidden><div class="brief">${nl([b.anrede || "", ...(b.karten || []).map((k) => k.text)].filter(Boolean).join("\n\n"))}<div class="sig">${esc(b.signatur || CONFIG.signatur)}</div></div></div></div>`;
   },
+  finale: (b) => {
+    let done = false; try { done = !H.test && localStorage.getItem(KEY + "-finale") === "1"; } catch (e) {}
+    const reihen = [[0.24, 2], [0.34, 3], [0.45, 4], [0.56, 5], [0.67, 4], [0.79, 5]];
+    let nr = 0, kugeln = "";
+    reihen.forEach(([y, c]) => {
+      const half = 0.46 * (y - 0.08) / 0.82 * 0.8;
+      for (let i = 0; i < c; i++) {
+        nr++; const x = 0.5 + (c === 1 ? 0 : (i / (c - 1) - 0.5) * 2 * half);
+        const lit = H.test || seen.includes(nr);
+        kugeln += `<button type="button" class="fin-o${lit ? " an" : " grau"}" data-act="fin-kugel" data-n="${nr}" style="left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%;--d:${(Math.random() * 2).toFixed(2)}s" aria-label="Türli ${nr}">${esc((b.kugeln || [])[nr - 1] || "●")}</button>`;
+      }
+    });
+    return `<div class="fin">
+<div class="fin-s fin-start"${done ? " hidden" : ""}><h2>${esc(b.titel || "")}</h2><p>${esc(b.frage || "")}</p><div class="fin-btns"><button type="button" data-act="fin-start">${esc(b.ja || "Ja")}</button><button type="button" data-act="fin-start">${esc(b.nei || "Nei")}</button></div></div>
+<div class="fin-s fin-quiz" hidden><p class="fin-reakt">${esc(b.reaktion || "")}</p><div class="fin-wort">${"<span>_</span>".repeat((b.fragen || []).length)}</div><p class="fin-q"></p><div class="fin-antw"></div><p class="fin-tipp" hidden></p></div>
+<div class="fin-s fin-baum"${done ? "" : " hidden"}><h3>${esc(b.baumTitel || "")}</h3><div class="fin-baumbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="fin-tree" aria-hidden="true"><rect x="45" y="88" width="10" height="12" fill="#5a3b24"/><polygon points="50,8 18,50 82,50" fill="#2f6b45"/><polygon points="50,28 10,72 90,72" fill="#2a5f3e"/><polygon points="50,50 4,92 96,92" fill="#235235"/></svg>${kugeln}<button type="button" class="fin-stern blink" data-act="fin-stern" aria-label="Stern">★</button><div class="fin-schnee"></div></div><p class="fin-sterntext">${esc(b.stern || "")}</p><p class="fin-satz" hidden>${esc(b.sternText || "")}</p><button type="button" class="fin-gift" data-act="fin-gift" hidden>🎁</button><div class="fin-gifttext" hidden>${nl(b.geschenk || "")}</div></div></div>`;
+  },
   captcha: (b) => `<div class="cap"><div class="cap-box"></div><div class="cap-flo" hidden><img class="cap-av" src="${esc(b.kopf)}" alt=""><p class="cap-bubble"></p></div></div>`,
   daneglas: (b) => {
     const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -324,7 +341,7 @@ function show(n, btn) {
   $("#close").focus();
   $("#overlay").scrollTop = 0;
   if (!seen.includes(n)) { seen.push(n); save(); }
-  btn.classList.remove("opening"); update();
+  if (btn) btn.classList.remove("opening"); update();
 }
 function close() {
   document.querySelectorAll("#mBody audio,#mBody video").forEach((m) => m.pause());
@@ -339,6 +356,7 @@ $("#mBody").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-act], [data-quiz-answer], [data-date-choice]"); if (!btn) return;
   const a = btn.dataset.act;
   if (a === "auf") return btn.classList.add("auf");
+  if (a.startsWith("fin-")) return finAct(a, btn);
   if (a === "sb-stock" || a === "sb-ablegen" || a === "sb-falsch") return sbAct(a, btn);
   if (a === "siegel") {
     const it = btn.closest(".siegel-item"), card = $(".siegel-card", it), list = it.parentNode, open = card.hidden;
@@ -697,4 +715,48 @@ function sbAct(a, btn) {
   setTimeout(() => { kf.innerHTML = ""; }, 5000);
   setTimeout(() => { slot.classList.add("weg"); const w = q(".sb-win"); w.hidden = false; }, 1100);
   setTimeout(() => { const br = q(".sb-brief"); br.hidden = false; br.scrollIntoView({ behavior: "smooth", block: "start" }); }, 3600);
+}
+
+function finAct(a, btn) {
+  const f = btn.closest(".fin"), b = cur.inhalt[btn.closest("[data-b]").dataset.b], q = (x) => f.querySelector(x);
+  const fr = b.fragen || [];
+  const frage = () => {
+    const i = +f.dataset.i || 0, fq = fr[i];
+    q(".fin-q").textContent = fq.frage;
+    q(".fin-antw").innerHTML = shuffle(fq.antworten.map((t, k) => ({ t, k }))).map((x) => `<button type="button" class="fin-a" data-act="fin-ant" data-k="${x.k}">${esc(x.t)}</button>`).join("");
+  };
+  if (a === "fin-start") { q(".fin-start").hidden = true; q(".fin-quiz").hidden = false; f.dataset.i = 0; frage(); return; }
+  if (a === "fin-ant") {
+    const i = +f.dataset.i || 0, fq = fr[i];
+    if (+btn.dataset.k !== (fq.richtig || 0)) {
+      btn.classList.remove("wackel"); void btn.offsetWidth; btn.classList.add("wackel", "falsch");
+      const t = q(".fin-tipp"); t.textContent = fq.tipp || ""; t.hidden = !fq.tipp; clearTimeout(f._t); f._t = setTimeout(() => { t.hidden = true; }, 3000);
+      return;
+    }
+    btn.classList.add("richtig"); f.querySelectorAll(".fin-a").forEach((x) => { x.disabled = true; });
+    q(".fin-tipp").hidden = true;
+    const letters = q(".fin-wort").children; if (letters[i]) { letters[i].textContent = (b.wort || "")[i] || "♥"; letters[i].classList.add("da"); }
+    f.dataset.i = i + 1;
+    setTimeout(() => {
+      if (i + 1 < fr.length) return frage();
+      try { if (!H.test) localStorage.setItem(KEY + "-finale", "1"); } catch (e) {}
+      q(".fin-quiz").hidden = true; const bm = q(".fin-baum"); bm.hidden = false; bm.classList.add("neu"); bm.scrollIntoView({ block: "start" });
+    }, 900);
+    return;
+  }
+  if (a === "fin-kugel") {
+    const n = +btn.dataset.n;
+    if (btn.classList.contains("an") || frei(n)) return show(n, null);
+    const t = btn.closest(".fin-baum").querySelector(".fin-sterntext"); t.textContent = "Dis Türli wartet no …"; return;
+  }
+  if (a === "fin-stern") {
+    const bm = q(".fin-baum"); if (bm.classList.contains("licht")) return;
+    bm.classList.add("licht"); btn.classList.remove("blink");
+    q(".fin-sterntext").hidden = true; q(".fin-satz").hidden = false;
+    const sn = q(".fin-schnee");
+    for (let k = 0; k < 40; k++) { const p = document.createElement("span"); p.textContent = "❄"; p.style.cssText = `left:${Math.random() * 100}%;font-size:${10 + Math.random() * 12}px;animation-delay:${Math.random() * 2}s;animation-duration:${3 + Math.random() * 3}s`; sn.appendChild(p); }
+    setTimeout(() => { const g = q(".fin-gift"); g.hidden = false; g.classList.add("zeig"); }, 1800);
+    return;
+  }
+  if (a === "fin-gift") { q(".fin-gifttext").hidden = false; btn.classList.add("offen"); q(".fin-gifttext").scrollIntoView({ behavior: "smooth", block: "center" }); }
 }
