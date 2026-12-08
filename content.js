@@ -105,18 +105,18 @@ const TUERCHEN = {
       { titel: "Dini Hilfsbereitschaft", text: "Ich finds schön, wie du für anderi da bisch. Du luegsch nöd nur uf dich, sondern hesch au es Auge für die Mensche um dich ume." }
     ] }
   ] },
-  17: { titel: "10 Sache, wo ich a dir liebe ❤️", inhalt: [
+  17: { titel: "10 wiiteri Sache wo ich ah dir liebe ❤️", inhalt: [
     { typ: "briefbogen", punkte: [
-      { titel: "Dini Offenheit", text: "Ich finds schön, dass du Menschen und anderi Sichtwise nöd vorschnell beurteilsch. Du bisch offe für anderi Meinige und lahsch dich uf verschiedeni Mensche und Perspektive ii." },
-      { titel: "Dini soziale Art", text: "Ich bewundere, wie du uf Mensche zuegahsch und es schaffsch, dass sich Lüüt i dinere Umgebig wohlfühled. Du bringsch Lüüt zäme und machsch es dir eifach, mit andere in Kontakt z cho." },
-      { titel: "Wie ich bi dir cha sii", text: "Ich finds schön, dass ich bi dir eifach mich selber cha sii. Ich muess mich nie verstelle und chan de Mensch sii woni bin." },
-      { titel: "Dini Art, mir Sicherheit z geh", text: "Bi dir fühl ich mich wohl und ufghobe. Es git mir es guets Gfühl z wüsse, dass ich dich a minere Siite ha." },
-      { titel: "Wie mir zäme funktioniered", text: "Ich finds schön, wie mir eus ergänzed. Mir sind nöd immer gliich, aber genau das macht eus als Team us und ich finde, mir funktioniered zäme richtig guet." },
-      { titel: "Dini chline Gesten", text: "Ich lieb die chline Sache, wo du machsch, ohni gross drüber nachzdänke. Oft sind genau die Momänt, wo mir am meiste bedütet." },
-      { titel: "Wie gern du Sache erlebsch", text: "Ich finds schön, dass du nöd nume vom Läbe redsch, sondern würkli öppis drus machsch. Du wetsch öppis erlebe, Neues entdecke und Erinnerige sammle." },
-      { titel: "Dini Art, mini Welt schöner z'mache", text: "Mit dir werded au ganz gwöhnlichi Täg zu schöne Momänt. Es brucht nöd immer öppis Bsunndrigs, demit ich gern Ziit mit dir verbringe." },
-      { titel: "Dini Unterstützig", text: "Ich weiss, dass du hinter mir stahsch und mich bi mine Idee und Plän unterstützisch. Es isch schön, öpper a minere Siite zha, wo a mich glaubt." },
-      { titel: "Wie du mich motiviersch", text: "Du bringsch mich dezue, Sache ahzpacke, Neues zprobiere und über mich usezwachse" }
+      { titel: "Dini Offeheit", text: "Ich finds mega mega schön wie  du Mensche und anderi Sichtwise nöd vorschnell beurteilsch. Das isch öpis wo ich no vill vo dir chan lerne. Du bisch offe für anderi Meinige und lahsch dich uf verschiedeni Mensche und Perspektive ii." },
+      { titel: "Dini soziali Art", text: "Ich bewundere wie du uf Mensche zuegahsch unds schaffsch, dass sich Lüüt i dinere Umgebig wohlfühled. Du bringsch Lüüt zäme und es isch für dich keis Problem mit andere in Kontakt z cho. Scho klar liebed dich alli Arbeitgeber und Gäst so sehr. " },
+      { titel: "Wie ich bi dir sii chan", text: "Ich liebs dass ich bi dir eifach ich selber chan sii. Ich muess mich nie verstelle und chan de Mensch sii woni bin. Amigs übermüetig und chindisch, oder ruhig und glasse. Du nimmsch mich so wie ich bin. " },
+      { titel: "Dini Art, mir Sicherheit z geh", text: "Bi dir fühl ich mich wohl und ufghobe. Es git mir so es guets Gfühl z wüsse, dass ich dich a minere Siite ha. Au uf Distanz gspühr ich die Sicherheit sehr sehr starch." },
+      { titel: "Wie mir zäme funktioniered", text: "Ich finds schön wie mir eus zeme ergänzed. Mir sind nöd immer gliich, aber genau das macht eus als Team us und ich finde, mir funktioniered zäme richtig guet. Egal ob mer uf engstem Ruum zeme lebe oder  mehreri tusig Kilometer entfernt sind. " },
+      { titel: "Dini chline Geste", text: "Ich lieb die chline Sache, wo du machsch, ohni gross drüber nachzdänke. Oft sinds genau die Momänt, wo mir am meiste bedütet. Packsch mis Zügs ii für mich, luegsch das mer am Morge ufstönd, übernimmsch s rede mit fremde, machsch mer chlini Gschänkli und und und. Danke!" },
+      { titel: "Wie gern du Sache erlebsch", text: "Ich finds schön, dass du nöd nume vom Läbe redsch, sondern würkli öppis drus machsch. Du wetsch öppis erlebe, Neues entdecke und Erinnerige sammle. Viellicht übernimsch dich au mängisch es bizli, aber bliibsch immer dra und das macht mich mega stolz." },
+      { titel: "Dini Art, mini Welt schöner z'mache", text: "Mit dir werded au ganz gwöhnlichi Täg zu schöne Momänt. Es brucht nöd immer öppis Bsunndrigs, demit ich gern Ziit mit dir verbringe. Au wenn bis jetzt wahrschinlich s meiste sehr bsundrigs gsii isch 😄. Freu mich ufs eifach zeme sii i de Lenzerheid." },
+      { titel: "Dini Unterstützig", text: "Ich weiss dass du immer hinter mir stahsch und mich bi mine Idee und Plän unterstützisch. Es isch schön, öpper a minere Siite zha, wo a mich glaubt." },
+      { titel: "Wie du mich motiviersch", text: "Weiss gar nöd ob das weisch, aber du bringsch mich dezue Sache ahzpacke, Neus zprobiere und über mich usezwachse. Gahn go Snowboarde, laufe ufs Lenzerhorn, mach doch Social Host im Cinema. Danke au für das." }
     ] }
   ] },
   8: { titel: "Euses Winter-Date", inhalt: [
@@ -308,9 +308,9 @@ const TUERCHEN = {
     ] }
   ] },
   20: { titel: "Euse Soundtrack", inhalt: [
-    { typ: "mixtape", titel: "Euse Soundtrack", seiten: "Seite A: vo dir · Seite B: vo mir",
+    { typ: "mixtape", titel: "Euse Soundtrack",
       zaehler: [ { n: 42, l: "Lieder vo Flo" }, { n: 17, l: "Lieder vo Almira" } ],
-      text: "Ich han us allne Songs wo mir eus gschickt hend und sottige wo mich ah dich erinnered e Playlist gmacht. Anschienend libs ich meh mini Musig mit dir z teile. Du muesch also im nächste Jahr no meh Lieder vo diir schicke!!\nGnüss euse Soundtrack hüt - I love you",
+      text: "Ich han us allne Songs wo mir eus gschickt hend und sottige wo mich ah dich erinnered e Playlist gmacht. Anschienend liebs ich meh mini Musig mit dir z teile. Du muesch also im nächste Jahr no meh Lieder vo diir schicke!!\nGnüss euse Soundtrack hüt - I love you",
       knopf: "Playlist öffne ♥", link: "https://open.spotify.com/playlist/6kxCHrkRs6VHDqwHGgleFb?si=V8-YyjIoThGjqzS-6gp_Dg&utm_source=native-share-menu&pt=c721f21552c9b2e1c7fb9ff37f69d703&pi=cOLLW1x2QhO7t" }
   ] },
   24: { titel: "Es grosses Finale", inhalt: [ { typ: "text", text: "Das Finale chunnt no…" } ] }
