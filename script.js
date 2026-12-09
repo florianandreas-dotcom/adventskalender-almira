@@ -225,8 +225,8 @@ const R = {
       }
     });
     return `<div class="fin">
-<div class="fin-s fin-start"${done ? " hidden" : ""}><h2>${esc(b.titel || "")}</h2><p>${esc(b.frage || "")}</p><div class="fin-btns"><button type="button" data-act="fin-start">${esc(b.ja || "Ja")}</button><button type="button" data-act="fin-start">${esc(b.nei || "Nei")}</button></div></div>
-<div class="fin-s fin-quiz" hidden><p class="fin-reakt">${esc(b.reaktion || "")}</p><div class="fin-wort">${"<span>_</span>".repeat((b.fragen || []).length)}</div><p class="fin-q"></p><div class="fin-antw"></div><p class="fin-tipp" hidden></p></div>
+<div class="fin-s fin-start"${done ? " hidden" : ""}><div class="fin-pop" hidden><div class="fin-popbox"><p></p><button type="button" data-act="fin-los">${esc(b.los || "Los gahts")}</button></div></div><h2>${esc(b.titel || "")}</h2><p>${esc(b.frage || "")}</p><div class="fin-btns"><button type="button" data-act="fin-start" data-w="ja">${esc(b.ja || "Ja")}</button><button type="button" data-act="fin-start" data-w="nei">${esc(b.nei || "Nei")}</button></div></div>
+<div class="fin-s fin-quiz" hidden><p class="fin-reakt">${esc(b.reaktion || "")}</p><div class="fin-kacheln">${"<button type=\"button\" class=\"fin-kachel\" data-act=\"fin-kachel\" disabled>?</button>".repeat((b.wort || "").length)}</div><div class="fin-wort" hidden>${"<span>_</span>".repeat((b.wort || "").length)}</div><p class="fin-ord" hidden>${esc(b.ordnen || "")}</p><p class="fin-q"></p><div class="fin-antw"></div><p class="fin-tipp" hidden></p></div>
 <div class="fin-s fin-baum"${done ? "" : " hidden"}><h3>${esc(b.baumTitel || "")}</h3><div class="fin-baumbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="fin-tree" aria-hidden="true"><rect x="45" y="88" width="10" height="12" fill="#5a3b24"/><polygon points="50,8 18,50 82,50" fill="#2f6b45"/><polygon points="50,28 10,72 90,72" fill="#2a5f3e"/><polygon points="50,50 4,92 96,92" fill="#235235"/></svg>${kugeln}<button type="button" class="fin-stern blink" data-act="fin-stern" aria-label="Stern">★</button><div class="fin-schnee"></div></div><p class="fin-sterntext">${esc(b.stern || "")}</p><p class="fin-satz" hidden>${esc(b.sternText || "")}</p><button type="button" class="fin-gift" data-act="fin-gift" hidden>🎁</button><div class="fin-gifttext" hidden>${nl(b.geschenk || "")}</div></div></div>`;
   },
   captcha: (b) => `<div class="cap"><div class="cap-box"></div><div class="cap-flo" hidden><img class="cap-av" src="${esc(b.kopf)}" alt=""><p class="cap-bubble"></p></div></div>`,
@@ -719,13 +719,20 @@ function sbAct(a, btn) {
 
 function finAct(a, btn) {
   const f = btn.closest(".fin"), b = cur.inhalt[btn.closest("[data-b]").dataset.b], q = (x) => f.querySelector(x);
-  const fr = b.fragen || [];
+  const fr = b.fragen || [], wort = b.wort || "";
   const frage = () => {
     const i = +f.dataset.i || 0, fq = fr[i];
     q(".fin-q").textContent = fq.frage;
     q(".fin-antw").innerHTML = shuffle(fq.antworten.map((t, k) => ({ t, k }))).map((x) => `<button type="button" class="fin-a" data-act="fin-ant" data-k="${x.k}">${esc(x.t)}</button>`).join("");
   };
-  if (a === "fin-start") { q(".fin-start").hidden = true; q(".fin-quiz").hidden = false; f.dataset.i = 0; frage(); return; }
+  if (a === "fin-start") {
+    const p = q(".fin-pop"); p.querySelector("p").textContent = btn.dataset.w === "ja" ? (b.popJa || "") : (b.popNei || ""); p.hidden = false; return;
+  }
+  if (a === "fin-los") {
+    q(".fin-start").hidden = true; q(".fin-quiz").hidden = false; f.dataset.i = 0;
+    let L; do { L = shuffle(wort.split("")); } while (L.join("") === wort);
+    f._L = L; f._R = shuffle(L.map((_, k) => k)); f._pos = 0; frage(); return;
+  }
   if (a === "fin-ant") {
     const i = +f.dataset.i || 0, fq = fr[i];
     if (+btn.dataset.k !== (fq.richtig || 0)) {
@@ -735,13 +742,26 @@ function finAct(a, btn) {
     }
     btn.classList.add("richtig"); f.querySelectorAll(".fin-a").forEach((x) => { x.disabled = true; });
     q(".fin-tipp").hidden = true;
-    const letters = q(".fin-wort").children; if (letters[i]) { letters[i].textContent = (b.wort || "")[i] || "♥"; letters[i].classList.add("da"); }
+    const kk = q(".fin-kacheln").children[f._R[i]]; if (kk) { kk.textContent = f._L[f._R[i]]; kk.classList.add("da"); }
     f.dataset.i = i + 1;
     setTimeout(() => {
       if (i + 1 < fr.length) return frage();
-      try { if (!H.test) localStorage.setItem(KEY + "-finale", "1"); } catch (e) {}
-      q(".fin-quiz").hidden = true; const bm = q(".fin-baum"); bm.hidden = false; bm.classList.add("neu"); bm.scrollIntoView({ block: "start" });
+      q(".fin-q").hidden = true; q(".fin-antw").hidden = true; q(".fin-reakt").hidden = true;
+      q(".fin-wort").hidden = false; q(".fin-ord").hidden = false;
+      [...q(".fin-kacheln").children].forEach((x) => { x.disabled = false; x.classList.add("aktiv"); });
     }, 900);
+    return;
+  }
+  if (a === "fin-kachel") {
+    const k = [...btn.parentElement.children].indexOf(btn), pos = f._pos || 0;
+    if (btn.disabled || btn.classList.contains("weg")) return;
+    if (f._L[k] !== wort[pos]) { btn.classList.remove("wackel"); void btn.offsetWidth; btn.classList.add("wackel"); return; }
+    const sl = q(".fin-wort").children[pos]; sl.textContent = wort[pos]; sl.classList.add("da");
+    btn.classList.add("weg"); btn.disabled = true; f._pos = pos + 1;
+    if (f._pos >= wort.length) {
+      try { if (!H.test) localStorage.setItem(KEY + "-finale", "1"); } catch (e) {}
+      setTimeout(() => { q(".fin-quiz").hidden = true; const bm = q(".fin-baum"); bm.hidden = false; bm.classList.add("neu"); bm.scrollIntoView({ block: "start" }); }, 1100);
+    }
     return;
   }
   if (a === "fin-kugel") {

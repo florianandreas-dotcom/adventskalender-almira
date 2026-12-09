@@ -667,3 +667,19 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .fin-gift.offen{animation:none}
 .fin-gifttext{margin-top:.6rem;padding:1rem;background:#fffaf0;border:2px dashed var(--gold);border-radius:10px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.fin-schnee{display:none}.fin-stern.blink{animation:none}}
+
+/* finale v2 */
+.fin-start{position:relative}
+.fin-pop{position:absolute;inset:0;z-index:5;background:rgba(40,20,20,.55);display:flex;align-items:center;justify-content:center;padding:14px;animation:loveReveal .35s ease both;border-radius:10px}
+.fin-pop[hidden]{display:none}
+.fin-popbox{background:#fffaf0;border:2px solid var(--wine);border-radius:14px;padding:1.4rem 1.2rem;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.fin-popbox p{margin:0 0 1.2rem;line-height:1.55;font-size:1.05rem}
+.fin-popbox button{min-height:48px;padding:.7rem 2rem;border:0;border-radius:26px;background:var(--wine);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.fin-kacheln{display:flex;gap:7px;justify-content:center;margin:0 0 1rem}
+.fin-kachel{width:44px;height:54px;border-radius:7px;border:2px solid var(--gold);background:#fffaf0;color:var(--wine);font-family:var(--hand);font-size:2rem;line-height:1;padding:0}
+.fin-kachel.da{border-color:var(--wine);animation:sbpop .5s ease}
+.fin-kachel.aktiv{cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.fin-kachel.weg{visibility:hidden}
+.fin-wort[hidden],.fin-ord[hidden],.fin-q[hidden],.fin-antw[hidden],.fin-reakt[hidden]{display:none}
+.fin-ord{margin:0 0 1rem;font-style:italic;color:var(--wine)}
+.fin-wort{margin-bottom:.8rem}
