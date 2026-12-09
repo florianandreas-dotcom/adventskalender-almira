@@ -683,3 +683,10 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .fin-wort[hidden],.fin-ord[hidden],.fin-q[hidden],.fin-antw[hidden],.fin-reakt[hidden]{display:none}
 .fin-ord{margin:0 0 1rem;font-style:italic;color:var(--wine)}
 .fin-wort{margin-bottom:.8rem}
+
+/* finale: gezeichnete Kugel-Symbole */
+.fin-o{width:38px;height:38px;margin:-19px 0 0 -19px}
+.fin-o svg{width:26px;height:26px;fill:none;stroke:#fffaf0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.fin-o svg .f{fill:#fffaf0}
+.fin-o svg .k rect,.fin-o svg .k path{fill:#8b2f3c}
+.fin-o svg .k circle,.fin-o svg .k ellipse{fill:#8b2f3c}
