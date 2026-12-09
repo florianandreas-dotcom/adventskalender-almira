@@ -221,13 +221,13 @@ const R = {
       for (let i = 0; i < c; i++) {
         nr++; const x = 0.5 + (c === 1 ? 0 : (i / (c - 1) - 0.5) * 2 * half);
         const lit = H.test || seen.includes(nr);
-        kugeln += `<button type="button" class="fin-o${lit ? " an" : " grau"}" data-act="fin-kugel" data-n="${nr}" style="left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%;--d:${(Math.random() * 2).toFixed(2)}s" aria-label="Türli ${nr}">${FINICONS[(b.kugeln || [])[nr - 1]] ? `<svg viewBox="0 0 48 48" aria-hidden="true">${FINICONS[(b.kugeln || [])[nr - 1]]}</svg>` : esc((b.kugeln || [])[nr - 1] || "●")}</button>`;
+        kugeln += `<span role="img" class="fin-o${lit ? " an" : " grau"}" data-n="${nr}" style="left:${(x * 100).toFixed(1)}%;top:${(y * 100).toFixed(1)}%;--d:${(Math.random() * 2).toFixed(2)}s" aria-label="Türli ${nr}">${FINICONS[(b.kugeln || [])[nr - 1]] ? `<svg viewBox="0 0 48 48" aria-hidden="true">${FINICONS[(b.kugeln || [])[nr - 1]]}</svg>` : esc((b.kugeln || [])[nr - 1] || "●")}</span>`;
       }
     });
     return `<div class="fin">
 <div class="fin-s fin-start"${done ? " hidden" : ""}><div class="fin-pop" hidden><div class="fin-popbox"><p></p><button type="button" data-act="fin-los">${esc(b.los || "Los gahts")}</button></div></div><h2>${esc(b.titel || "")}</h2><p>${esc(b.frage || "")}</p><div class="fin-btns"><button type="button" data-act="fin-start" data-w="ja">${esc(b.ja || "Ja")}</button><button type="button" data-act="fin-start" data-w="nei">${esc(b.nei || "Nei")}</button></div></div>
 <div class="fin-s fin-quiz" hidden><p class="fin-reakt">${esc(b.reaktion || "")}</p><div class="fin-kacheln">${"<button type=\"button\" class=\"fin-kachel\" data-act=\"fin-kachel\" disabled>?</button>".repeat((b.wort || "").length)}</div><div class="fin-wort" hidden>${"<span>_</span>".repeat((b.wort || "").length)}</div><p class="fin-ord" hidden>${esc(b.ordnen || "")}</p><p class="fin-q"></p><div class="fin-antw"></div><p class="fin-tipp" hidden></p></div>
-<div class="fin-s fin-baum"${done ? "" : " hidden"}><h3>${esc(b.baumTitel || "")}</h3><div class="fin-baumbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="fin-tree" aria-hidden="true"><rect x="45" y="88" width="10" height="12" fill="#5a3b24"/><polygon points="50,8 18,50 82,50" fill="#2f6b45"/><polygon points="50,28 10,72 90,72" fill="#2a5f3e"/><polygon points="50,50 4,92 96,92" fill="#235235"/></svg>${kugeln}<button type="button" class="fin-stern blink" data-act="fin-stern" aria-label="Stern">★</button><div class="fin-schnee"></div></div><p class="fin-sterntext">${esc(b.stern || "")}</p><p class="fin-satz" hidden>${esc(b.sternText || "")}</p><button type="button" class="fin-gift" data-act="fin-gift" hidden>🎁</button><div class="fin-gifttext" hidden>${nl(b.geschenk || "")}</div></div></div>`;
+<div class="fin-s fin-baum"${done ? "" : " hidden"}><h3>${esc(b.baumTitel || "")}</h3><div class="fin-baumbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none" class="fin-tree" aria-hidden="true"><rect x="45" y="88" width="10" height="12" fill="#5a3b24"/><polygon points="50,8 18,50 82,50" fill="#2f6b45"/><polygon points="50,28 10,72 90,72" fill="#2a5f3e"/><polygon points="50,50 4,92 96,92" fill="#235235"/></svg>${kugeln}<button type="button" class="fin-stern blink" data-act="fin-stern" aria-label="Stern">★</button><div class="fin-schnee"></div></div><p class="fin-sterntext">${esc(b.stern || "")}</p><p class="fin-satz" hidden>${esc(b.sternText || "")}</p><button type="button" class="fin-gift" data-act="fin-gift" aria-label="Geschenk" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><g class="gb"><rect x="14" y="44" width="72" height="46" rx="3" fill="#8b2f3c"/><rect x="45" y="44" width="10" height="46" fill="#f0cf80"/></g><g class="gl"><rect x="10" y="33" width="80" height="15" rx="3" fill="#a0404c"/><rect x="45" y="33" width="10" height="15" fill="#f0cf80"/></g><g class="gs"><path d="M50 33C38 13 22 19 32 31 38 35 46 34 50 33ZM50 33C62 13 78 19 68 31 62 35 54 34 50 33Z" fill="#f0cf80" stroke="#b8934a" stroke-width="2"/><circle cx="50" cy="33" r="5" fill="#f0cf80" stroke="#b8934a" stroke-width="2"/></g></svg></button><div class="fin-gifttext" hidden>${nl(b.geschenk || "")}</div></div></div>`;
   },
   captcha: (b) => `<div class="cap"><div class="cap-box"></div><div class="cap-flo" hidden><img class="cap-av" src="${esc(b.kopf)}" alt=""><p class="cap-bubble"></p></div></div>`,
   daneglas: (b) => {
@@ -779,5 +779,10 @@ function finAct(a, btn) {
     setTimeout(() => { const g = q(".fin-gift"); g.hidden = false; g.classList.add("zeig"); }, 1800);
     return;
   }
-  if (a === "fin-gift") { q(".fin-gifttext").hidden = false; btn.classList.add("offen"); q(".fin-gifttext").scrollIntoView({ behavior: "smooth", block: "center" }); }
+  if (a === "fin-gift") {
+    if (btn.classList.contains("offen")) return;
+    btn.classList.add("offen"); btn.classList.remove("zeig");
+    for (let k = 0; k < 16; k++) { const p = document.createElement("span"); p.className = "fin-funke"; p.textContent = k % 3 ? "✦" : "♥"; p.style.cssText = `--x:${Math.round((Math.random() - 0.5) * 220)}px;--y:${-60 - Math.round(Math.random() * 120)}px;animation-delay:${(0.3 + Math.random() * 0.4).toFixed(2)}s`; btn.appendChild(p); setTimeout(() => p.remove(), 2600); }
+    setTimeout(() => { const g = q(".fin-gifttext"); g.hidden = false; g.classList.add("zeig"); g.scrollIntoView({ behavior: "smooth", block: "center" }); }, 1100);
+  }
 }

@@ -690,3 +690,22 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .fin-o svg .f{fill:#fffaf0}
 .fin-o svg .k rect,.fin-o svg .k path{fill:#8b2f3c}
 .fin-o svg .k circle,.fin-o svg .k ellipse{fill:#8b2f3c}
+
+.fin-o{cursor:default}
+.fin-gift.zeig{animation:sbpop .6s ease both,fingift 1.6s ease-in-out .7s infinite}
+@keyframes fingift{0%,100%{filter:drop-shadow(0 0 0 rgba(255,229,138,0));transform:scale(1)}50%{filter:drop-shadow(0 0 14px rgba(255,200,80,.95));transform:scale(1.1)}}
+.fin-gift.offen{animation:none;filter:none}
+@media (prefers-reduced-motion:reduce){.fin-gift.zeig{animation:none}}
+
+/* geschenk A */
+.fin-gift{position:relative;width:130px;height:130px;padding:0;font-size:1rem}
+.fin-gift svg{width:100%;height:100%;overflow:visible}
+.fin-gift .gl,.fin-gift .gs{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .7s}
+.fin-gift.zeig:not(.offen) svg{animation:fingwiggle 3.2s ease-in-out 1.5s infinite}
+@keyframes fingwiggle{0%,86%,100%{transform:none}90%{transform:rotate(-6deg)}94%{transform:rotate(6deg)}98%{transform:rotate(-3deg)}}
+.fin-gift.offen .gs{transform:translate(-26px,-60px) rotate(-40deg);opacity:0}
+.fin-gift.offen .gl{transform:translate(18px,-34px) rotate(14deg)}
+.fin-funke{position:absolute;left:50%;top:35%;color:#ffe58a;font-size:1.3rem;pointer-events:none;opacity:0;animation:finfunke 1.6s ease-out forwards}
+.fin-funke:nth-child(3n){color:#e0546a}
+@keyframes finfunke{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+.fin-gifttext.zeig{animation:loveReveal .8s ease both}
