@@ -709,3 +709,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .fin-funke:nth-child(3n){color:#e0546a}
 @keyframes finfunke{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
 .fin-gifttext.zeig{animation:loveReveal .8s ease both}
+/* Lange Briefkarte: Overlay scrollt statt abschneiden */
+.sb-lese{overflow-y:auto;justify-content:safe center;overscroll-behavior:contain}
+.sb-lese>*{flex-shrink:0}
+.sb-gross{padding:2.4rem 1.1rem 2rem}
+.sb-gt{font-size:1rem;line-height:1.5}
