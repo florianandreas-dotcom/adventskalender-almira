@@ -714,3 +714,6 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .sb-lese>*{flex-shrink:0}
 .sb-gross{padding:2.4rem 1.1rem 2rem}
 .sb-gt{font-size:1rem;line-height:1.5}
+
+/* Link zum Geschenk in Türli 24 */
+.fin-link{display:inline-block;margin-top:.9rem;padding:.6rem 1.3rem;border-radius:999px;background:var(--wine);color:#fffaf0;text-decoration:none;font-weight:700}
